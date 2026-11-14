@@ -222,6 +222,12 @@ export default {
     const $ = (id) => document.getElementById(id)
     let isRegister = false
     let busy = false
+    /* 被登录闸门送过来时带着 ?next=原页面，登录成功后直接送回去 */
+    let nextPath = ''
+    try {
+      const n = new URLSearchParams(location.search).get('next') || ''
+      if (n.charAt(0) === '/' && n.charAt(1) !== '/' && !n.startsWith('/login')) nextPath = n
+    } catch (e) {}
 
     function say(msg, kind) {
       const el = $('authMsg')
@@ -322,6 +328,13 @@ export default {
   ? ' 邀请奖励 ' + r.data.inviteReward + ' 光尘已到账，去发布第一幅作品吧'
             : ''
         showLoggedIn(r.data.username || username, note)
+        if (nextPath) {
+          setTimeout(() => {
+            if (window.__lwRouter) window.__lwRouter.push(nextPath)
+            else location.href = nextPath
+          }, 250)
+          return
+        }
       } catch (e) {
         say('网络异常，请检查连接', 'err')
       } finally {

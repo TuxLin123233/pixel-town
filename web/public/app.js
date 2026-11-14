@@ -249,6 +249,91 @@ const router = createRouter({
   linkExactActiveClass: 'active',
 })
 
+/* ---------- 登录闸门 ----------
+   没有登录凭证、或凭证已经过期时，直接把人送到 /login（登录 / 注册都在那一页）。
+   公开页例外，否则条款、版权这些没人能看。
+   凭证校验结果在内存里缓存 60 秒，避免每切一次页面都打一次 /api/auth；
+   切回标签页时清掉缓存，重新确认一次。 */
+const PUBLIC_PATHS = ['/login', '/terms', '/copyright', '/faq', '/changelog']
+const TOKEN_KEY = 'lw-token'
+const USER_KEY = 'lw-user'
+
+function authToken() {
+  try {
+    return localStorage.getItem(TOKEN_KEY) || ''
+  } catch (e) {
+    return ''
+  }
+}
+
+function clearAuth() {
+  try {
+    localStorage.removeItem(TOKEN_KEY)
+    localStorage.removeItem(USER_KEY)
+  } catch (e) {}
+}
+
+let authOk = false
+let authCheckedAt = 0
+let authPending = null
+
+function checkAuth() {
+  const t = authToken()
+  if (!t) return Promise.resolve(false)
+  if (authOk && Date.now() - authCheckedAt < 60000) return Promise.resolve(true)
+  if (authPending) return authPending
+  authPending = fetch('/api/auth', {
+    headers: { Authorization: 'Bearer ' + t },
+    cache: 'no-store',
+  })
+    .then((r) => {
+      // 服务端配置错误 / 网络异常时返回 null，先放行，别把所有人踢下线
+      if (!r.ok) return null
+      return r.json().catch(() => null)
+    })
+    .then((d) => {
+      if (!d) return !!t
+      authOk = !!d.loggedIn
+      authCheckedAt = Date.now()
+      if (!authOk) clearAuth()
+      return authOk
+    })
+    .catch(() => {
+      // 网络异常时别把人踢下线：保留凭证，让页面自己报网络错误
+      return !!t
+    })
+    .finally(() => {
+      authPending = null
+    })
+  return authPending
+}
+
+router.beforeEach((to) => {
+  const path = to.path || '/'
+  if (PUBLIC_PATHS.indexOf(path) >= 0) return true
+  if (!authToken()) {
+    return { path: '/login', query: to.fullPath && to.fullPath !== '/' ? { next: to.fullPath } : {} }
+  }
+  return checkAuth().then((ok) => {
+    if (ok) return true
+    return { path: '/login', query: to.fullPath && to.fullPath !== '/' ? { next: to.fullPath } : {} }
+  })
+})
+
+// 从后台切回来时重新确认一次登录态（凭证可能在这期间过期）
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden) {
+    authOk = false
+    authCheckedAt = 0
+  }
+})
+
+// 登录 / 退出后让下一次路由重新校验
+window.addEventListener('lw-auth-changed', function () {
+  authOk = false
+  authCheckedAt = 0
+})
+
 // 切页：换样式、换标题、导航果冻弹一下
 router.afterEach((to) => {
   /* 账本是全局的，但各页只在自己挂载时读它。
