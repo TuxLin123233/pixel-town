@@ -1,8 +1,8 @@
 import fs from 'fs'
-const SRCT = '/home/tux/编程/光域/web/public/views/town.js'
+const SRCT = '/home/tux/编程/归档/光域/web/public/views/town.js'
 const CSS = fs.readFileSync('.spec/all.css', 'utf8')
-const { defaultPixels } = await import('/home/tux/编程/光域/web/functions/api/_avatar.js')
-const { FURNITURE, SURFACES, PAL, THEMES, THEME_PAL } = await import('/home/tux/编程/光域/web/functions/api/_town.js')
+const { defaultPixels } = await import('/home/tux/编程/归档/光域/web/functions/api/_avatar.js')
+const { FURNITURE, SURFACES, PAL, THEMES, THEME_PAL } = await import('/home/tux/编程/归档/光域/web/functions/api/_town.js')
 
 const NAMES = ('alice bob carol dave erin frank grace heidi ivan judy mallory niaj olivia peggy quinn rupert ' +
   'sybil trent uma victor wendy xavier yuki zara 阿光 小林 星野 墨白 青禾 长风 拾光 半夏 木鱼 山茶 ' +
@@ -29,7 +29,7 @@ const roomCode = [blockAt(src.indexOf('const artSize =')), blockAt(src.indexOf('
   blockAt(src.indexOf('const surfaceOf =')), grab('surfaceTile'), grab('drawArt'), grab('drawRoom')].join('\n')
 
 // 小屋的摆位：用服务端校验过，保证不越界不重叠
-const { sanitizeItems, emptyHouse } = await import('/home/tux/编程/光域/web/functions/api/_town.js')
+const { sanitizeItems, emptyHouse } = await import('/home/tux/编程/归档/光域/web/functions/api/_town.js')
 const LAYOUT = [
   { id: 'poster__gold', x: 1, y: 1 }, { id: 'clock__ink', x: 6, y: 1 }, { id: 'banner__sakura', x: 1, y: 5 },
   { id: 'bed2__sea', x: 1, y: 9 }, { id: 'nightstand__sea', x: 8, y: 9 }, { id: 'lamp__gold', x: 12, y: 9 },

@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
-const V = '/home/tux/编程/光域/web/public/views'
-const IDX = '/home/tux/编程/光域/web/public/index.html'
+const V = '/home/tux/编程/归档/光域/web/public/views'
+const IDX = '/home/tux/编程/归档/光域/web/public/index.html'
 
 const html = fs.readFileSync(IDX, 'utf8')
 // 1) index.html 里的全局 <style>

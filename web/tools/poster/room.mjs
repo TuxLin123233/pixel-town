@@ -1,8 +1,8 @@
 import fs from 'fs'
 import zlib from 'zlib'
-import { FURNITURE, SURFACES, PAL, sanitizeItems, emptyHouse } from '/home/tux/编程/光域/web/functions/api/_town.js'
+import { FURNITURE, SURFACES, PAL, sanitizeItems, emptyHouse } from '/home/tux/编程/归档/光域/web/functions/api/_town.js'
 
-const src = fs.readFileSync('/home/tux/编程/光域/web/public/views/town.js', 'utf8')
+const src = fs.readFileSync('/home/tux/编程/归档/光域/web/public/views/town.js', 'utf8')
 function blockAt(i) {
   const b = src.indexOf('{', i); let d = 0
   for (let j = b; j < src.length; j++) {

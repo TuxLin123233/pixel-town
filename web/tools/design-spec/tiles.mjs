@@ -7,11 +7,11 @@
  *  - 正方形，微信朋友圈九宫格直接用
  */
 import fs from 'fs'
-const SRCT = '/home/tux/编程/光域/web/public/views/town.js'
+const SRCT = '/home/tux/编程/归档/光域/web/public/views/town.js'
 const CSS = fs.readFileSync('.tiles/all.css', 'utf8')
-const { defaultPixels } = await import('/home/tux/编程/光域/web/functions/api/_avatar.js')
+const { defaultPixels } = await import('/home/tux/编程/归档/光域/web/functions/api/_avatar.js')
 const { FURNITURE, SURFACES, PAL, THEMES, THEME_PAL, sanitizeItems, emptyHouse } =
-  await import('/home/tux/编程/光域/web/functions/api/_town.js')
+  await import('/home/tux/编程/归档/光域/web/functions/api/_town.js')
 
 const NAMES = ('alice bob carol dave erin frank grace heidi ivan judy mallory niaj olivia peggy quinn rupert ' +
   'sybil trent uma victor wendy xavier yuki zara 阿光 小林 星野 墨白 青禾 长风 拾光 半夏 木鱼 山茶 ' +

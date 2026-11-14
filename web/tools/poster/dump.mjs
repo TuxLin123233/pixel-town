@@ -1,6 +1,6 @@
 import fs from 'fs'
-import { defaultPixels } from '/home/tux/编程/光域/web/functions/api/_avatar.js'
-import { FURNITURE, PAL, SURFACES } from '/home/tux/编程/光域/web/functions/api/_town.js'
+import { defaultPixels } from '/home/tux/编程/归档/光域/web/functions/api/_avatar.js'
+import { FURNITURE, PAL, SURFACES } from '/home/tux/编程/归档/光域/web/functions/api/_town.js'
 
 // 头像：挑 60 个名字
 const NAMES = ('alice bob carol dave erin frank grace heidi ivan judy mallory niaj olivia peggy quinn rupert ' +
