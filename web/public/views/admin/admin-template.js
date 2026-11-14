@@ -69,6 +69,8 @@ export const adminTemplate = `<div class="page-head">
       <div class="card">
         <div class="card-title">违规作品清理（最新 10 条）</div>
         <div id="entryList"></div>
+        <button class="clean-blank" id="cleanBlankBtn" type="button">清理空白作品</button>
+        <div class="hint">空白作品是整幅纯白、什么都没画的画。清理会从社区历史里永久删除它们，不可恢复。</div>
       </div>
 
       <div class="card">

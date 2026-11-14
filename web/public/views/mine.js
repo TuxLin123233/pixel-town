@@ -522,6 +522,13 @@ export default {
           toast('今天已经签过啦')
           return
         }
+        /* 服务端没给 ok 就不要再走成功分支了。
+           令牌过期时以前会落到下面，streak 是 undefined，
+           于是弹出一句「报到成功，连着第 undefined 天」。 */
+        if (!d.ok) {
+          toast(d.error || '没签上，待会儿再试')
+          return
+        }
         renderDustBalance()
         renderSign()
         // 签到也会解锁「签到常客」这类成就

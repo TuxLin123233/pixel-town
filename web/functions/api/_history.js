@@ -4,6 +4,8 @@
 // key 命名：hmeta（元数据）、h:c0 / h:c1 / ...（作品块，最旧→最新的顺序）。
 // 旧单 key `history` 会在第一次访问时懒迁移成分块。
 
+import { isBlankEntry } from './_blank.js'
+
 export const HISTORY_MAX = 5000
 export const CHUNK_SIZE = 300
 
@@ -78,7 +80,8 @@ export async function readAllHistory(kv) {
   for (const name of meta.chunks) {
     const arr = await readChunk(kv, name)
     for (const e of arr) {
-      if (e && Array.isArray(e.pixels)) entries.push(e)
+      // 空白作品没有内容，不参与列表、统计、成就和奖励
+      if (e && Array.isArray(e.pixels) && !isBlankEntry(e)) entries.push(e)
     }
   }
   return { entries, count: meta.count }
@@ -97,6 +100,8 @@ export async function recentHistory(
     for (let j = arr.length - 1; j >= 0; j--) {
       const e = arr[j]
       if (!e || !Array.isArray(e.pixels)) continue
+      // 空白作品直接从列表里跳过
+      if (isBlankEntry(e)) continue
       if (mineAuthor && String(e.author || '').toLowerCase() !== mineAuthor.toLowerCase()) continue
       if (mineTimes && !mineTimes.has(e.time || 0)) continue
       out.push(e)
@@ -250,6 +255,53 @@ export async function markByTime(kv, time, key, value) {
 export async function removeByTime(kv, time) {
   const res = await findAndUpdate(kv, time, null)
   return { found: res.found, last: res.last }
+}
+
+/**
+ * 批量删除空白作品。管理端「清理空白作品」用。
+ * 直接扫原始分块（readAllHistory 已经过滤空白，靠它找不到要删的条目），
+ * 有删除才重写分块和元数据，最后把「最新作品」指针修到仍有内容的那一条。
+ */
+export async function removeBlankEntries(kv) {
+  const meta = await ensureIndexed(kv)
+  let removed = 0
+  let scanned = 0
+  const keptArrays = []
+  // 先全部读出来再写，避免边读边改写坏还没读到的分块
+  for (const name of meta.chunks) {
+    const arr = await readChunk(kv, name)
+    const kept = arr.filter((e) => {
+      scanned++
+      if (e && isBlankEntry(e)) {
+        removed++
+        return false
+      }
+      return true
+    })
+    if (kept.length) keptArrays.push(kept)
+  }
+  if (!removed) return { removed, scanned }
+
+  // 重新按 c0 / c1 / ... 连续编号，避免删掉中间分块后留下空档 ——
+  // appendEntry 是按 chunks.length 推下一个名字的，空档会导致它覆盖已有分块。
+  const oldChunks = meta.chunks.slice()
+  const newChunks = []
+  for (let i = 0; i < keptArrays.length; i++) {
+    const name = 'c' + i
+    await kv.put(PREFIX + name, JSON.stringify(keptArrays[i]))
+    newChunks.push(name)
+  }
+  for (const name of oldChunks) {
+    if (!newChunks.includes(name)) await kv.delete(PREFIX + name)
+  }
+
+  meta.chunks = newChunks
+  meta.count = Math.max(0, meta.count - removed)
+  await writeMeta(kv, meta)
+  const latest = await lastEntry(kv, meta)
+  if (latest) await kv.put('pixels', JSON.stringify(latest))
+  else await kv.delete('pixels')
+  return { removed, scanned }
 }
 
 // 清空全部

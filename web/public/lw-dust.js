@@ -23,6 +23,19 @@
             return ''
           }
         }
+        /* 令牌过期或被服务端判定失效时，把本机登录态清干净。
+           否则 logged() 还会返回 true，签到按钮继续走「已登录」分支，
+           服务端 401 之后前端却当成签到成功，弹出「连着第 undefined 天」。 */
+        function clearAuth() {
+          try {
+            localStorage.removeItem(KEY_TOKEN)
+            localStorage.removeItem('lw-user')
+          } catch (e) {}
+          // 让「我的」等页面立刻切回未登录态，而不是继续显示旧用户名
+          try {
+            window.dispatchEvent(new CustomEvent('lw-auth-changed', { detail: { username: '' } }))
+          } catch (e) {}
+        }
         var listeners = []
         function applyBook(book) {
           var prevBal = server && typeof server.bal === 'number' ? server.bal : null
@@ -72,6 +85,7 @@
           return fetch('/api/dust', { headers: { Authorization: 'Bearer ' + t }, cache: 'no-store' })
             .then(function (r) {
               if (r.status === 401) {
+                clearAuth()
                 applyBook(null)
                 return null
               }
@@ -119,13 +133,21 @@
               body: JSON.stringify({ action: 'sign' }),
             })
               .then(function (r) {
+                if (r.status === 401) {
+                  clearAuth()
+                  applyBook(null)
+                  return { ok: false, needLogin: true, code: 'noauth' }
+                }
                 return r.json().catch(function () {
                   return {}
                 })
               })
               .then(function (d) {
                 if (d && d.ok && d.book) applyBook(d.book)
-                if (d && d.code === 'noauth') applyBook(null)
+                if (d && d.code === 'noauth') {
+                  clearAuth()
+                  applyBook(null)
+                }
                 return d
               })
               .catch(function () {
@@ -145,13 +167,21 @@
               body: JSON.stringify({ action: 'give', time: time }),
             })
               .then(function (r) {
+                if (r.status === 401) {
+                  clearAuth()
+                  applyBook(null)
+                  return { ok: false, needLogin: true, code: 'noauth' }
+                }
                 return r.json().catch(function () {
                   return {}
                 })
               })
               .then(function (d) {
                 if (d && d.book) applyBook(d.book)
-                if (d && d.code === 'noauth') applyBook(null)
+                if (d && d.code === 'noauth') {
+                  clearAuth()
+                  applyBook(null)
+                }
                 return d
               })
               .catch(function () {

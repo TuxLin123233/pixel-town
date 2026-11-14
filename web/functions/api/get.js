@@ -1,6 +1,7 @@
 import { recentHistory, readAllHistory, findIndexByTime, historyCount } from './_history.js'
 import { readActiveUser } from './_auth.js'
 import { readHiddenMap, readMods, readModBan } from './_mod.js'
+import { isBlankEntry } from './_blank.js'
 
 /* 被审核员暂时下架的作品，正常列表里不显示；审核员自己看得到（好操作「恢复」）。
    下架记录存在一个键里，这里一次读出来，不是每件作品读一次。 */
@@ -98,6 +99,11 @@ export async function onRequestGet(context) {
     }
   }
   latest = latest ? normalizeEntry(latest) : null
+  // 「最新作品」指针可能还停在一条空白画上，换成仍有内容的最新一条
+  if (latest && isBlankEntry(latest)) {
+    const { entries } = await recentHistory(env.LIGHTFIELD_KV, { limit: 1 })
+    latest = entries.length ? normalizeEntry(entries[0]) : null
+  }
 
   const mineParam = (url.searchParams.get('mine') || '').trim()
   const mineAuthor = mineParam ? mineParam : null

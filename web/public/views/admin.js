@@ -20,6 +20,7 @@ export default {
       const reportList = document.getElementById('reportList')
       const reportCount = document.getElementById('reportCount')
       const clearAllBtn = document.getElementById('clearAllBtn')
+      const cleanBlankBtn = document.getElementById('cleanBlankBtn')
       // 老版本把口令存在 sessionStorage 里，清掉，别留着
       try { sessionStorage.removeItem('adminKey') } catch (e) {}
 
@@ -977,6 +978,37 @@ export default {
           refresh()
         } catch (err) {
           toast('网络错误')
+        }
+      })
+
+      cleanBlankBtn.addEventListener('click', async () => {
+        if (!(await lwConfirm('确定删除社区里所有空白作品吗？此操作不可恢复。', { danger: true }))) return
+
+        const key = getKey()
+        if (!key) {
+          toast('请先登录')
+          return
+        }
+        cleanBlankBtn.disabled = true
+        const old = cleanBlankBtn.textContent
+        cleanBlankBtn.textContent = '清理中…'
+        try {
+          const res = await fetch('/api/admin/cleanblank', {
+            method: 'POST',
+            headers: { 'x-admin-key': key },
+          })
+          const d = await res.json().catch(() => ({}))
+          if (!res.ok || !d.ok) {
+            toast((d && d.error) || '清理失败')
+            return
+          }
+          toast(d.removed ? '已删除 ' + d.removed + ' 件空白作品' : '没有空白作品')
+          refresh()
+        } catch (err) {
+          toast('网络错误')
+        } finally {
+          cleanBlankBtn.disabled = false
+          cleanBlankBtn.textContent = old
         }
       })
 

@@ -7,6 +7,7 @@ import { readActiveUser, pickToken, BANNED_ERROR } from './_auth.js'
 import { creditDust, dayStamp } from './_dust.js'
 import { inspectArtwork } from './_camera.js'
 import { rewardInviterFirstWork } from './_invite.js'
+import { isBlankFrames, isBlankPixels } from './_blank.js'
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -107,6 +108,12 @@ export async function onRequestPost(context) {
     if (!isValid) {
       return json({ error: `pixels 必须是 ${expected}×3 的二维数组（每个元素是 [r,g,b]）` }, 400)
     }
+  }
+
+  /* 空白作品（一格都没动过的纯白画布）没有内容，社区里就是一张白纸。
+     以前这里不拦，谁都能发一张全白的图占着历史容量；现在直接拒收。 */
+  if (animObj ? isBlankFrames(animObj.frames) : isBlankPixels(pixels)) {
+    return json({ error: '画布还是空的，先画点什么再发布吧' }, 400)
   }
 
   const bodyName = body && typeof body.name === 'string' ? body.name : ''

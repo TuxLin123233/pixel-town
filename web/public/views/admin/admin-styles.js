@@ -481,6 +481,19 @@ export const adminStyles = `      /* hidden 属性兜底：避免类选择器里
         cursor: pointer;
       }
 
+      .clean-blank {
+        width: 100%;
+        height: 44px;
+        margin-top: 12px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
       .logout {
         margin-top: 12px;
         width: 100%;
