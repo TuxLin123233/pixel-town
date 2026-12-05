@@ -19,6 +19,9 @@ window.LWWorkMenu = (function () {
   var mask = null
   var box = null
   var current = null
+  /* 长按刚弹过菜单的时间戳：用来吞掉手指抬起时浏览器补的那一次 click。
+     放在模块级是因为 close() 也要把它清掉。 */
+  var holdClickAt = 0
 
   var CSS = [
     '.lwwm-mask{position:fixed;inset:0;z-index:100000;background:rgba(20,14,8,.32);',
@@ -94,6 +97,8 @@ window.LWWorkMenu = (function () {
   function close() {
     if (mask) mask.hidden = true
     current = null
+    // 菜单一关，之后的下一次点击就该是正常点击了（见 bind 里的长按吞点击）
+    holdClickAt = 0
   }
 
   /* ---------- 把一幅画导出成 PNG ----------
@@ -219,6 +224,8 @@ window.LWWorkMenu = (function () {
   }
 
   function open(info) {
+    // 卡片信息取不到（列表还没填好、或别人的画没有可操作项）就别开空菜单
+    if (!info || !info.time) return
     ensure()
     current = info
     box.innerHTML = ''
@@ -258,7 +265,8 @@ window.LWWorkMenu = (function () {
 
     var tip = document.createElement('div')
     tip.className = 'lwwm-tip'
-    tip.textContent = '画是别人上传的，仅供预览'
+    // 自己的画（带删除项）别说成「别人的、仅供预览」
+    tip.textContent = info.onDelete ? '删除后无法恢复，请想清楚' : '画是别人上传的，仅供预览'
     box.appendChild(tip)
 
     var cancel = document.createElement('button')
@@ -309,6 +317,21 @@ window.LWWorkMenu = (function () {
     var timer = 0
     var startX = 0
     var startY = 0
+    /* 长按弹出菜单后，手指抬起时浏览器还会给卡片补一个 click。
+       不拦住的话，菜单刚出来，底下的卡片同时跳去作品详情 —— 用户看到的是
+       「长按想删画，结果画被打开、菜单还浮在上面」。
+       只吞掉长按之后 800ms 内的那一次 click，之后正常点击不受影响。 */
+    container.addEventListener('click', function (e) {
+      if (!holdClickAt) return
+      if (Date.now() - holdClickAt > 800) {
+        holdClickAt = 0
+        return
+      }
+      holdClickAt = 0
+      e.preventDefault()
+      e.stopPropagation()
+    }, true)
+
     container.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse') return // 鼠标用右键，别跟拖拽打架
       var el = e.target.closest ? e.target.closest(sel) : null
@@ -319,7 +342,10 @@ window.LWWorkMenu = (function () {
       timer = setTimeout(function () {
         timer = 0
         // 手上已经挪开了就别弹了
-        open(infoOf(el))
+        var info = infoOf(el)
+        if (!info) return
+        holdClickAt = Date.now()
+        open(info)
         if (navigator.vibrate) { try { navigator.vibrate(12) } catch (e) {} }
       }, 500)
     })

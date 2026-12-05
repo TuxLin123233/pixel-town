@@ -496,21 +496,20 @@ export default {
     }
 
     $('signBtn').addEventListener('click', () => {
-      // 签到是互动行为，必须登录；未登录直接跳登录页
+      // 签到是互动行为，必须登录；未登录直接去登录页。
+      // 按钮上已经写着「登录后就能报到」，这里再弹一句「报到得先登录」
+      // 属于废话，还长得像报错 —— 直接跳转就够了。
       if (!window.dust || !window.dust.logged()) {
-        toast('报到得先登录')
         if (window.sfx) window.sfx('no')
         setTimeout(() => {
           location.href = '/login'
-        }, 700)
+        }, 300)
         return
       }
 
       window.dust.sign().then((d) => {
-        if (!d) {
-          toast('没签上，待会儿再试')
-          return
-        }
+        /* 连点两下：上一单还在路上。这不是失败，不要弹「没签上」。 */
+        if (!d || d.busy) return
         if (d.needLogin) {
           toast('登录状态已失效，请重新登录')
           setTimeout(() => {
@@ -518,15 +517,19 @@ export default {
           }, 700)
           return
         }
+        /* 服务端说今天已经签过：把按钮/天数同步一下就好。
+           以前这里会弹「今天已经签过啦」，点一下按钮就挨一句提示，
+           用户以为出错了 —— 已签是正常状态，不该当成错误提示。 */
         if (d.already) {
-          toast('今天已经签过啦')
+          renderDustBalance()
+          renderSign()
           return
         }
         /* 服务端没给 ok 就不要再走成功分支了。
            令牌过期时以前会落到下面，streak 是 undefined，
            于是弹出一句「报到成功，连着第 undefined 天」。 */
         if (!d.ok) {
-          toast(d.error || '没签上，待会儿再试')
+          toast('签到没成功，稍后再试')
           return
         }
         renderDustBalance()
@@ -1040,10 +1043,9 @@ export default {
       }
     }
 
-    /* 这里**故意不挂长按菜单**。
-       用户反馈：手机上滑动列表时手指稍微停一下就弹菜单，很烦、还容易误触。
-       长按在「列表页」本来就是个坏交互 —— 列表的第一用途是滚动。
-       改成卡片右上角一个「⋯」按钮，点了才弹。 */
+    /* 作品菜单的绑定点在下面的 bindWorkMenus()。
+       长按只对「我的作品」有用（别人的画没有可操作项），
+       而且容器上做了 10px 位移判定，滑动列表不会误触。 */
 
     /* own：这张画是不是我自己发布的。
        「送过光尘的」列表里是**别人的作品**，绝不能给删除入口 ——
@@ -1116,7 +1118,7 @@ export default {
          糊一脸，1.2 秒到了菜单上面又盖一个删除确认框。两个弹层叠着，
          底下那个还能点穿。合并成一处才不会这样。
 
-         这里只挂信息，事件交给下面的 bindWorkMenu 统一委托 ——
+         这里只挂信息，事件交给下面的 bindWorkMenus() 统一委托 ——
          作品列表是重建的，逐个卡片绑事件的话每次刷新都得重绑一遍，
          漏一个就有一个点不开。 */
       item.dataset.workTime = String(w.time)
@@ -1131,6 +1133,30 @@ export default {
       })
       item.addEventListener('dragstart', (e) => e.preventDefault())
       return item
+    }
+
+    /* 把「右键 / 长按 → 作品菜单」绑到三个网格上。
+       之前这里只有卡片上的「⋯」按钮能开菜单，LWWorkMenu.bind 一次都没调，
+       于是长按整张卡片毫无反应 —— 用户反馈的「长按删不掉作品」就是这段
+       漏掉的绑定。bind 是事件委托，网格重建、加载更多都不用重绑。 */
+    function bindWorkMenus() {
+      if (!window.LWWorkMenu) return
+      ;['mineGrid', 'likedGrid', 'favGrid'].forEach((id) => {
+        const box = $(id)
+        if (!box) return
+        window.LWWorkMenu.bind(box, {
+          selector: '[data-work-time]',
+          getInfo(el) {
+            if (!el) return null
+            // 卡片自己在 buildWorkItem 里挂了完整的菜单信息（含删除回调）
+            if (typeof el.__lwwmInfo === 'function') return el.__lwwmInfo()
+            const time = Number(el.getAttribute('data-work-time'))
+            return Number.isFinite(time) && time > 0
+              ? { time, title: el.getAttribute('data-work-title') || '' }
+              : null
+          },
+        })
+      })
     }
 
     /* ---------- 送过光尘的：页内列表 ---------- */
@@ -1318,6 +1344,8 @@ export default {
     renderBio()
     renderMyAvatar()
     renderSign()
+    /* 三个网格（作品 / 送出的 / 收藏）的长按菜单一次性绑好 */
+    bindWorkMenus()
     /* 切页面不自动刷新：第一次进来请求一次（stats+list 两次 POST），
        之后切回来直接拿内存缓存重画，不发请求。想更新点「我的作品」右边的刷新。 */
     const C = window.LWCache || {}

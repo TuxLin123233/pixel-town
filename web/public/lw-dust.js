@@ -125,7 +125,10 @@
           sign: function () {
             var t = token()
             if (!t) return Promise.resolve({ ok: false, needLogin: true })
-            if (inflight) return Promise.resolve(null)
+            /* 上一单还没回来（手机上很容易连点两下）。
+               返回一个 busy 标记，而不是 null —— null 在调用方和
+               「网络失败」长得一模一样，会被当成签到失败弹报错。 */
+            if (inflight) return Promise.resolve({ ok: false, busy: true })
             inflight = true
             return fetch('/api/dust', {
               method: 'POST',
@@ -151,7 +154,7 @@
                 return d
               })
               .catch(function () {
-                return null
+                return { ok: false, error: '网络错误' }
               })
               .finally(function () {
                 inflight = false

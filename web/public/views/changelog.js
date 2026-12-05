@@ -274,6 +274,21 @@ export default {
       <section class="group">
         <div class="ver red">
           <div class="ver-body">
+            <div class="ver-title"><span class="ver-tag">v1.7.7</span> 长按能删作品了 · 签到不再误报 · 宣传期谢礼 <span class="ver-date">2026-12</span></div>
+            <ul class="ver-list">
+              <li><span class="li-tag tag-fix">修复</span><b>长按删不掉自己的作品</b>。长按弹出的那套菜单（转发 / 保存 / 删除）其实早就写好了，卡片上也挂好了信息，<b>但唯独漏了「把列表容器接上菜单」这一步</b> —— 于是长按整张卡片毫无反应，只剩右上角那个「⋯」能点。现在「我的 → 作品」里<b>长按任意一幅</b>都会弹出菜单，自己的画可以直接删（别人的画没有删除这一项，后端也会再挡一道）</li>
+              <li><span class="li-tag tag-fix">修复</span><b>长按菜单刚弹出来，底下的画却同时被打开了</b>。手指抬起时浏览器会补一个点击事件，菜单和「跳到作品详情」一起响应。现在长按之后的这一次点击会被吃掉，菜单稳稳停在那儿</li>
+              <li><span class="li-tag tag-fix">修复</span><b>签到会弹出不该有的报错</b>。两种情况：连点两下时第二下被当成失败（上一单还没回来），以及今天已经签过还要挨一句「今天已经签过啦」。前者现在安静等上一次的结果，后者只把按钮和天数同步成已签，<b>不再把它当错误提示</b>。只有真的没签上才说话</li>
+              <li><span class="li-tag tag-announce">公告</span><b>宣传期谢礼：30 个光尘</b>。75 秒宣传片上了 B 站，这几天来小镇的人多了不少 —— 谢谢还在的每一位。所有注册用户（含之后注册的新号）打开信箱就能收到这封带着 30 光尘的信，<b>每人只发一次</b></li>
+              <li><span class="li-tag tag-update">更新</span>这封谢礼信里也把上面两个 bug 说清楚了，没收到的话去「我的 → 📬 信箱」看一眼，或者重新登录一次</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="ver red">
+          <div class="ver-body">
             <div class="ver-title"><span class="ver-tag">v1.4.10</span> 画板换成 Pixel Studio 风格 <span class="ver-date">2026-10</span></div>
             <ul class="ver-list">
               <li><span class="li-tag tag-update">更新</span><b>画板界面改版</b>：顶部是两排 32 色常驻色板，中间画布，底部收成两行方块工具 —— 第一行画笔/橡皮/颜料桶/吸管/移动/拖锁/当前色，第二行撤销/清空/相机/镜像/下载/上传，参考了 Pixel Studio 的布局</li>
