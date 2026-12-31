@@ -1,3 +1,4 @@
+import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 我的：签到 + 创作数据 + 我的作品
 // 身份就是登录账号（令牌），作品归属靠账号 uid。
 import { mineStyles } from './mine/mine-styles.js'

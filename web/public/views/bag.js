@@ -1,3 +1,4 @@
+import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 家具商店（原来叫「背包与合成台」）
 //
 //   /town/bag

@@ -1,3 +1,4 @@
+import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 光尘流水：每一笔收入和支出的来龙去脉。
 // 数据就是 /api/dust 返回的 book.ledger（服务端已按最新在前排好）。
 export default {

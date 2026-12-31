@@ -1,3 +1,4 @@
+import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 由 changelog.html 自动转换为 Vue 3 视图（无构建）
 export default {
   name: 'changelog',
@@ -270,6 +271,25 @@ export default {
           <div class="header-sub">像素小镇 · 每次更新都有迹可循</div>
         </div>
       </div>
+
+      <section class="group">
+        <div class="ver red">
+          <div class="ver-body">
+            <div class="ver-title"><span class="ver-tag">v1.8.0</span> 设计语言 V2：全新界面 <span class="ver-date">2026-12</span></div>
+            <ul class="ver-list">
+              <li><span class="li-tag tag-ui">界面</span><b>全站换成新的设计语言 V2</b>：亮色是「纸」、暗色是「夜」两套配色，像素字只用在标题和数字上，正文还是系统字。间距、圆角、阴影都收敛成有限的几档</li>
+              <li><span class="li-tag tag-ui">界面</span><b>社区改成双列瀑布流</b>：两张小卡片并排，谁矮谁接新画；搜索和筛选也重新放了出来（之前被旧样式藏起来了）</li>
+              <li><span class="li-tag tag-ui">界面</span><b>画板整体重排</b>：画布放最上面、色板紧贴在下面，工具条和操作行紧跟其后；作品名、标签、参赛改成可折叠的「作品信息」，不占版面</li>
+              <li><span class="li-tag tag-new">新增</span><b>画板设置抽屉</b>：画板顶栏多了个设置按钮，画板布局、进阶功能、深色模式都在里面，改完立刻生效，不用再去设置页里翻</li>
+              <li><span class="li-tag tag-update">更新</span><b>「我的」和画师主页也按同一套重排</b>：个人条 → 三栏数字 → 操作按钮 → 分段控件 → 作品格，样式全部跟着主题走</li>
+              <li><span class="li-tag tag-fix">修复</span><b>导航栏切页面时会飘一下</b>：旧版居中胶囊的动画写死了位移，导航条改成通栏之后位置就错了</li>
+              <li><span class="li-tag tag-fix">修复</span><b>通知页和光尘明细右上角的刷新按钮是空白的</b>，现在图标和文字都在了</li>
+              <li><span class="li-tag tag-update">更新</span><b>20 套配色主题重新生效</b>，设置页里切换会立刻变色；导航栏的 6 款旧样式随新版下线</li>
+              <li><span class="li-tag tag-fix">修复</span><b>更新后页面「布局对了但样式全没」</b>：推送前就开着的页面缺了新样式表，现在会自动补上，不用手动清缓存</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <section class="group">
         <div class="ver red">

@@ -1,3 +1,4 @@
+import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 个人简介
 // 存在服务端，公开可读；每修改一次 10 个光尘（内容没变不扣）。
 export default {

@@ -7,7 +7,7 @@
 //     表现为「改了但没变化」。代码正确性比离线速度重要。
 //   - 图标、图片：缓存优先（体积大、变动少）
 
-const VERSION = 'lw-v1.26.0'
+const VERSION = 'lw-v1.26.1'
 const SHELL_CACHE = 'lw-shell-' + VERSION
 
 /* 预缓存清单。
@@ -19,6 +19,7 @@ const SHELL = [
   '/index.html',
   '/404.html',
   '/app.js',
+  '/pl-v2-ensure.js',
   '/manifest.webmanifest',
   '/vue.global.prod.js',
   '/vue-router.global.prod.js',

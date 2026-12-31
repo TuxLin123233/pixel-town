@@ -1,3 +1,4 @@
+import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 版权声明与侵权投诉 /copyright
 //
 // 这一页的作用是**让权利人能找到你**。

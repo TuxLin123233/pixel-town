@@ -1,3 +1,4 @@
+import './pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 像素小镇 · Vue 3 + Vue Router 单页应用（无构建，push 即部署）
 // 视图放在 /views/*.js，路由懒加载，按需下载
 

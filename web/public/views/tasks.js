@@ -1,3 +1,4 @@
+import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 每日任务（/tasks）
 //
 // 每天派 5 个任务，达成后手动领光尘。

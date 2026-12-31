@@ -1,6 +1,27 @@
 // 轻量音效 —— 由 index.html 的内联 <script> 拆分而来。
 // 内容原样搬移（只去掉了首尾换行）。
 
+/* ---------- 设计语言 V2 样式自愈 ----------
+   有些页面还是旧版 index.html（推送前就开着的页面 / 被 Service Worker 或浏览器
+   缓存的旧 HTML），里面没有 V2 那三条 <link>（pixel-font / pl-tokens / pl-ui）。
+   但 JS 模块是新的（切页时懒加载拿到新版），于是新模板出来了、--pl-* 变量却没定义，
+   页面会变成「布局对了，颜色、字体、边框全丢」。这里补一次：缺哪条补哪条，幂等。 */
+;(function () {
+  try {
+    var need = ['/styles/pixel-font.css', '/styles/pl-tokens.css', '/styles/pl-ui.css']
+    var have = {}
+    var links = document.querySelectorAll('link[rel="stylesheet"]')
+    for (var i = 0; i < links.length; i++) have[links[i].getAttribute('href')] = 1
+    for (var j = 0; j < need.length; j++) {
+      if (have[need[j]]) continue
+      var l = document.createElement('link')
+      l.rel = 'stylesheet'
+      l.href = need[j]
+      ;(document.head || document.documentElement).appendChild(l)
+    }
+  } catch (e) {}
+})()
+
       /* ---------- 轻量音效（WebAudio 实时合成，无音频文件） ---------- */
       ;(function () {
         let ac = null

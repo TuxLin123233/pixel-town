@@ -24,7 +24,7 @@
     <script>
       /* 前端版本号。设置页的「检查更新」靠它和服务器上 index.html 里的值对比，
          判断当前这个页面是不是旧版；每次发版记得同时改这里和更新日志。 */
-      window.__LW_VER = '1.7.7'
+      window.__LW_VER = '1.8.0'
     </script>
     <script>
       /* 设置页的「刷新到最新版」会带一个一次性参数（_u）跳过来 —— 那是用来
@@ -267,6 +267,11 @@
   必须放在 #view-style **之后** —— 视图 CSS 是运行时注入到
            #view-style 里的，同优先级下后出现的赢。放前面就白写了。 -->
     <link rel="stylesheet" href="/styles/detail.css">
+    <!-- 设计语言 V2：像素字体分片（按 unicode-range 按需下载）+ token。
+         只定义 --pl-* 变量，不覆盖旧主题的同名变量，旧页面不受影响。 -->
+    <link rel="stylesheet" href="/styles/pixel-font.css">
+    <link rel="stylesheet" href="/styles/pl-tokens.css">
+    <link rel="stylesheet" href="/styles/pl-ui.css">
 
     <script src="/lw-sfx.js"></script>
 

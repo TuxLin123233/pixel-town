@@ -1,3 +1,4 @@
+import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 通知中心：谁给我的作品送了光尘、谁评论了我、谁关注了我。
 // 进页面自动把红点清掉（POST /api/notify {action:'read'}）。
 export default {

@@ -1,3 +1,4 @@
+import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 常见问题 / 争议说明页：解释一些看起来"应该支持"但暂时没做的功能
 export default {
   name: 'faq',

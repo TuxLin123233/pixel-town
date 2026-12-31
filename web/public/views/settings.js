@@ -1,3 +1,4 @@
+import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 由 settings.html 自动转换为 Vue 3 视图（无构建）
 import { settingsStyles } from './settings/settings-styles.js'
 import { settingsTemplate } from './settings/settings-template.js'

@@ -1,3 +1,4 @@
+import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 由 admin.html 自动转换为 Vue 3 视图（无构建）
 import { adminStyles } from './admin/admin-styles.js'
 import { adminTemplate } from './admin/admin-template.js'
