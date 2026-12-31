@@ -1,0 +1,21 @@
+/* mock 页面共享的骨架（不属于设计语言本身，只是把 430px 手机框立起来） */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+}
+.screen {
+  display: flex;
+  flex-direction: column;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--bg);
+}
+.screen-main { flex: 1; padding: 0 var(--sp-4) var(--sp-5); }
+.screen .tabbar { position: sticky; bottom: 0; margin-top: auto; }

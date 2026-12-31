@@ -129,7 +129,8 @@ export default {
       }
     }
 
-    $('dlRefresh').addEventListener('click', load)
+    /* 同上：用 bindRefresh 填充按钮内容 */
+    ;(window.LWCache.bindRefresh || (() => {}))($('dlRefresh'), load, () => {}, true)
     load()
   },
 }

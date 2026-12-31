@@ -175,7 +175,9 @@ export default {
       }
     }
 
-    $('ntfRefresh').addEventListener('click', () => load(false))
+    /* 用站里的 bindRefresh：它会往按钮里填图标和「刷新」文字。
+       之前这里是裸 addEventListener，按钮内容是空的 —— 右上角只有一个空方块。 */
+    ;(window.LWCache.bindRefresh || (() => {}))($('ntfRefresh'), () => load(false), () => {}, true)
     // 打开通知页即视为已读
     load(true)
   },

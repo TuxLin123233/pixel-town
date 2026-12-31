@@ -1,12 +1,14 @@
 // 由 gallery.html 自动转换为 Vue 3 视图（无构建）
 import { galleryStyles } from './gallery/gallery-styles.js'
+import { galleryV2Styles } from './gallery/gallery-v2-styles.js'
 import { galleryTemplate } from './gallery/gallery-template.js'
 import { HOLD_MS, CMT_PAGE, EXTRA_DEFS, SORT_DEFS, RANGE_DEFS, SIZE_DEFS, METHOD_DEFS, PAGE, PX_STAR, PX_HEART } from './gallery/gallery-constants.js'
 
 export default {
   name: 'gallery',
   title: '社区',
-  css: galleryStyles,
+  // V2 样式接在后面：同权重时后出现的赢，覆盖旧皮肤
+  css: galleryStyles + '\n' + galleryV2Styles,
   template: galleryTemplate,
   mounted() {
 
@@ -67,6 +69,31 @@ export default {
       const statusEl = document.getElementById('status')
       const countEl = document.getElementById('count')
       const likedMap = loadLiked()
+
+      /* ---------- 双列瀑布流 ----------
+         #gallery 里常驻两个 .pl-col 列容器，卡片放进当前较矮的那一列；
+         等高时放左列，阅读顺序保持「先左后右」。
+         分列放在 JS 而不是 CSS columns：columns 会「先填满第一列再开第二列」，
+         翻页追加时列还会重新平衡，卡片会跳列。 */
+      const galCols = []
+      function resetCols() {
+        gallery.innerHTML = ''
+        galCols.length = 0
+        for (let i = 0; i < 2; i++) {
+          const col = document.createElement('div')
+          col.className = 'pl-col'
+          gallery.appendChild(col)
+          galCols.push(col)
+        }
+      }
+      function placeCard(card) {
+        if (!galCols.length) resetCols()
+        const a = galCols[0]
+        const b = galCols[1]
+        /* offsetHeight 会强制一次布局；卡片数量级是几十张，开销可以忽略 */
+        ;(a.offsetHeight <= b.offsetHeight ? a : b).appendChild(card)
+        return card
+      }
 
       function loadLiked() {
         try {
@@ -1053,9 +1080,10 @@ export default {
           const cv = document.createElement('canvas')
           cv.width = cv.height = 44
           const x = cv.getContext('2d')
-          x.fillStyle = '#eef3fd'
+          // 配色跟设计语言 V2 走（金系）
+          x.fillStyle = '#f7ecd1'
           x.fillRect(0, 0, 44, 44)
-          x.fillStyle = '#5b8def'
+          x.fillStyle = '#d9901a'
           x.fillRect(10, 10, 24, 3); x.fillRect(10, 16, 16, 3)
           x.fillRect(10, 22, 20, 3); x.fillRect(10, 28, 12, 3)
           h.appendChild(cv)
@@ -1065,9 +1093,9 @@ export default {
           const cv = document.createElement('canvas')
           cv.width = cv.height = 44
           const x = cv.getContext('2d')
-          x.fillStyle = '#fdf3e0'
+          x.fillStyle = '#eae5d5'
           x.fillRect(0, 0, 44, 44)
-          x.fillStyle = '#c08b3e'
+          x.fillStyle = '#5f5847'
           x.fillRect(12, 12, 8, 8); x.fillRect(26, 12, 8, 8)
           x.fillRect(12, 26, 8, 8); x.fillRect(26, 26, 8, 8)
           h.appendChild(cv)
@@ -1088,9 +1116,9 @@ export default {
               const x = cv.getContext('2d')
               let s = 0
               for (let i = 0; i < p.name.length; i++) s = (s * 31 + p.name.charCodeAt(i)) & 0xffff
-              x.fillStyle = ['#f5be64', '#e8786e', '#78c4a0', '#9678c8', '#5b8def'][s % 5]
+              x.fillStyle = ['#d9901a', '#c0392b', '#2e7d4f', '#5f5847', '#8f8773'][s % 5]
               x.fillRect(0, 0, 44, 44)
-              x.fillStyle = '#fff'
+              x.fillStyle = '#fffdf8'
               x.font = '700 22px sans-serif'
               x.textAlign = 'center'; x.textBaseline = 'middle'
               x.fillText(p.name.slice(0, 1), 22, 24)
@@ -1270,7 +1298,7 @@ export default {
             }
           })
           cardsByTime.set(String(rec.time), card)
-          gallery.appendChild(card)
+          placeCard(card)
         })
 
         // 批量取作者头像，回来后重绘（默认头像先顶着，所以这一步不阻塞内容）
@@ -1413,7 +1441,7 @@ export default {
         done = false
         loading = false
         cards = []
-        gallery.innerHTML = ''
+        resetCols()
         countEl.textContent = msg
         sentinel.hidden = false
         sentinel.innerHTML = '<span class="lw-load"></span>加载中…'
@@ -1558,7 +1586,10 @@ export default {
         else if (filter.sort === 'dust') arr.sort((a, b) => (Number((b.__rec||{}).dust)||0) - (Number((a.__rec||{}).dust)||0) || timeOf(b) - timeOf(a))
         else if (filter.sort === 'big') arr.sort((a, b) => sizeOf(b) - sizeOf(a) || timeOf(b) - timeOf(a))
         else arr.sort((a, b) => timeOf(b) - timeOf(a))
-        arr.forEach((c) => gallery.appendChild(c))
+        /* 重新分列：旧列高会干扰「放较矮那列」的判断，先清空 */
+        if (!galCols.length) resetCols()
+        else galCols.forEach((col) => { col.innerHTML = '' })
+        arr.forEach((c) => placeCard(c))
       }
 
       /* 初始化：所有 const 都声明完了，这里才能安全地画过滤器 UI。

@@ -40,7 +40,7 @@ const THEMES = [
   /* ============ 浅色系（导航光晕用白光） ============ */
   {
     id: 'light', name: '暖白', group: 'light',
-    navBase: '255, 253, 250', sw: ['#fdf8f2', '#f2ece2', '#5b8def'],
+    navBase: '255, 253, 248', sw: ['#f4f1e7', '#fffdf8', '#d9901a'],
   },
   {
     id: 'sakura', name: '樱粉', group: 'light',
@@ -171,7 +171,7 @@ const THEMES = [
   /* ============ 深色系（光晕用黑光） ============ */
   {
     id: 'dark', name: '夜间', group: 'dark',
-    navBase: '42, 38, 33', sw: ['#211c17', '#18140f', '#76a3ff'],
+    navBase: '29, 32, 41', sw: ['#14161c', '#1d2029', '#f2b441'],
     v: {
       bg: '#211c17',
       surface: '#2a251f', 'surface-2': '#38312a', 'surface-3': '#322c25', 'art-bg': '#f6f2ea',
@@ -268,6 +268,31 @@ const THEMES = [
 
 /* ---------- 生成 CSS ---------- */
 ;(function buildThemeCSS() {
+  /* 设计语言 V2 的组件只认 --pl-*（见 styles/pl-tokens.css）。
+     主题色板除了写旧变量（--bg / --surface …），还要同步映射一份到 --pl-*，
+     否则主题选了也不生效（V2 全用 --pl-* 取值）。
+     选择器带上 [data-mood] 提高权重：要压过 pl-tokens 里的
+     :root[data-mood='dark']（权重 0,2,0）。 */
+  function v2Vars(t) {
+    const v = t.v || {}
+    const dark = t.group === 'dark'
+    const out = []
+    const add = (k, val) => { if (val) out.push('        ' + k + ': ' + val + ';') }
+    add('--pl-bg', v.bg)
+    add('--pl-surface', v.surface)
+    add('--pl-surface-2', v['surface-2'])
+    add('--pl-line', v.border)
+    add('--pl-line-2', v['border-strong'])
+    add('--pl-text', v.text)
+    add('--pl-text-2', v['text-muted'])
+    add('--pl-text-3', v['text-faint'] || v['text-muted2'])
+    const accent = v.accent || (dark ? '#f2b441' : '#d9901a')
+    add('--pl-gold', accent)
+    add('--pl-gold-ink', dark ? '#22190a' : '#1f1c17')
+    out.push('        --pl-gold-soft: color-mix(in srgb, ' + accent + ' 14%, transparent);')
+    return out
+  }
+
   const lines = []
   THEMES.forEach((t) => {
     lines.push('      html[data-theme="' + t.id + '"] {')
@@ -288,6 +313,14 @@ const THEMES = [
       "        --nav-halo: " + (t.group === 'dark' ? '0, 0, 0' : '255, 255, 255') + ';'
     )
     lines.push('      }')
+
+    // V2 映射（主题带 v 才写；'light' 与 'dark' 分别就是 V2 的「纸 / 夜」，
+    // 不写映射直接吃 pl-tokens 里的默认色板，暗色才是 V2 的蓝黑而不是旧暖棕）
+    if (t.v && t.id !== 'dark') {
+      lines.push('      html[data-theme="' + t.id + '"][data-mood] {')
+      v2Vars(t).forEach((l) => lines.push(l))
+      lines.push('      }')
+    }
   })
   const style = document.createElement('style')
   style.id = 'theme-gen'

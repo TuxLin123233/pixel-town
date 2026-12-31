@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画板 · 结构重设计</title>
+<link rel="stylesheet" href="../../../public/styles/pixel-font.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+  /* 画布：全站最大的视觉面积，只给它留白和一条 1px 边 */
+  .stage {
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 0 16px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--art-bg, #fff);
+  }
+  .stage canvas {
+    width: 100%; aspect-ratio: 1; image-rendering: pixelated; display: block;
+    background: #fff; border: 1px solid var(--line);
+  }
+
+  /* 色板：两行 16 格，格子之间 4px */
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .palette i {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: var(--r-xs);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+  .palette i.on { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+  /* 工具条：一组等宽按钮，选中项金底 */
+  .tools { display: flex; gap: 6px; margin-bottom: 16px; }
+  .tool {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    height: 44px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    color: var(--text-2);
+    cursor: pointer;
+  }
+  .tool svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tool.on { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+
+  /* 底栏：尺寸在一行，主操作在右 */
+  .foot { display: flex; align-items: center; gap: 8px; }
+  .segs { display: flex; gap: 4px; }
+  .seg {
+    height: 40px; padding: 0 12px;
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--line-2); border-radius: var(--r-sm);
+    background: var(--surface); color: var(--text-2);
+    font: var(--fs-cap) / 1 var(--font-ui); cursor: pointer;
+  }
+  .seg.on { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+  .foot .btn { margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <header class="bar">
+    <h1 class="bar-title">画板</h1>
+    <span class="bar-sub">自由模式 · 16×16</span>
+    <span class="bar-spacer"></span>
+    <button class="btn btn-ghost btn-sm">切换模式</button>
+  </header>
+
+  <main class="screen-main">
+
+    <div class="stage">
+      <canvas id="art" width="16" height="16"></canvas>
+    </div>
+
+    <div class="palette" aria-hidden="true">
+      <i style="background:#e5574b"></i><i style="background:#b4342c"></i>
+      <i style="background:#f5a84f"></i><i style="background:#f6d34e"></i>
+      <i style="background:#5db05c"></i><i style="background:#3a803c"></i>
+      <i style="background:#7ce0c0"></i><i style="background:#2fae8c"></i>
+      <i style="background:#5b8def"></i><i style="background:#365aaa"></i>
+      <i style="background:#8b6cc4"></i><i style="background:#d68cc4"></i>
+      <i style="background:#8b6c4e"></i><i style="background:#60483a"></i>
+      <i style="background:#c8c8cd"></i><i style="background:#3b342c"></i>
+      <i style="background:#ffffff"></i><i style="background:#f2c9b4"></i>
+      <i style="background:#a8d8e8"></i><i style="background:#4a7c59"></i>
+      <i style="background:#1f1c17"></i><i style="background:#8f8773"></i>
+      <i style="background:#f4f1e7"></i><i style="background:#eae5d5"></i>
+      <i style="background:#dad3c0"></i><i style="background:#f2b441"></i>
+      <i style="background:#d9901a"></i><i style="background:#c0392b"></i>
+      <i style="background:#2e7d4f"></i><i style="background:#2f6f9f"></i>
+      <i style="background:#6a4c93"></i><i style="background:#e07a9a" class="on"></i>
+    </div>
+
+    <div class="tools">
+      <button class="tool on" aria-label="画笔">
+        <svg viewBox="0 0 24 24"><path d="M13 3 3 13l7 7 10-10-7-7Z"/><path d="m16 7 2 2"/><path d="M2 22s1.5-1 4-2.5S11 17 11 17"/></svg>
+      </button>
+      <button class="tool" aria-label="橡皮">
+        <svg viewBox="0 0 24 24"><path d="m7 21 14-14-4-4L3 17l4 4Z"/><path d="M5 19h16"/></svg>
+      </button>
+      <button class="tool" aria-label="填充">
+        <svg viewBox="0 0 24 24"><path d="m5 11 7-7 7 7-7 7-7-7Z"/><path d="M4 11h16"/><path d="M16.5 15c1 0 1.8.8 1.8 1.8 0 1.2-1.8 2.7-1.8 2.7s-1.8-1.5-1.8-2.7c0-1 .8-1.8 1.8-1.8Z"/></svg>
+      </button>
+      <button class="tool" aria-label="取色">
+        <svg viewBox="0 0 24 24"><path d="m14 2 8 8-3 3-8-8 3-3Z"/><path d="m11 5-8 8v4h4l8-8"/><path d="m7 17 4 4"/></svg>
+      </button>
+      <button class="tool" aria-label="撤销">
+        <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a6 6 0 0 1 0 12h-3"/></svg>
+      </button>
+      <button class="tool" aria-label="清空">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg>
+      </button>
+    </div>
+
+    <div class="foot">
+      <div class="segs">
+        <button class="seg on">16×16</button>
+        <button class="seg">32×32</button>
+        <button class="seg">64×64</button>
+      </div>
+      <button class="btn btn-primary">上传</button>
+    </div>
+
+  </main>
+
+  <nav class="tabbar">
+    <a href="#" class="active">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/><path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/></svg>
+      画板
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zm-4 8h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2zm-8 0h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2z"/><path d="M20 16h2v2h-2zM8 16h2v2H8zm-2 2h2v2H6zM8 6h2v2H8zM6 8h2v2H6zm2 2h2v2H8zm2-2h2v2h-2z"/></svg>
+      社区
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M4 20h16v2H4zm16-10h2v10h-2zM2 10h2v10H2zm2-2h2v2H4zm2-2h2v2H6zm2-2h2v2H8zm2-2h4v2h-4zm4 2h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2zM8 14h2v6H8zm2-2h4v2h-4zm4 2h2v6h-2z"/></svg>
+      小镇
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM7 11h2v6H7zm4-4h2v10h-2zm4 6h2v4h-2z"/></svg>
+      数据
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M9 2h6v2H9zm0 8h6v2H9zm6-6h2v6h-2zM7 4h2v6H7zM4 18h2v4H4zm14 0h2v4h-2zM8 14h8v2H8zm-2 2h2v2H6zm10 0h2v2h-2z"/></svg>
+      我的
+    </a>
+  </nav>
+
+</div>
+
+<script>
+const PAL = {
+  r: [229, 87, 75], R: [180, 52, 44], g: [93, 176, 92], G: [58, 128, 60],
+  y: [246, 205, 92], o: [224, 148, 60], b: [91, 141, 239], B: [54, 90, 170],
+  w: [255, 255, 255], k: [59, 52, 44], p: [214, 140, 196], c: [126, 200, 220],
+  n: [139, 108, 78], N: [96, 72, 50], s: [200, 200, 205], '.': null,
+}
+const ROWS = ['..rr....rr..', '.rRRr..rRRr.', 'rRRRRrrRRRRr', 'rRRRRRRRRRRr', 'rRRRRRRRRRRr', '.rRRRRRRRRr.', '..rRRRRRRr..', '...rRRRRr...', '....rRRr....', '.....rr.....']
+const cv = document.getElementById('art')
+const ctx = cv.getContext('2d')
+const n = cv.width
+for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+  const ch = ROWS[Math.floor(y * ROWS.length / n)][Math.floor(x * ROWS.length / n)]
+  const c = PAL[ch]; if (!c) continue
+  ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`
+  ctx.fillRect(x, y, 1, 1)
+}
+</script>
+</body>
+</html>

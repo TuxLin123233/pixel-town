@@ -10,6 +10,7 @@
 // 物品库（家具 / 墙纸 / 地板）由服务端下发，前端不自己维护一份。
 // 墙纸和地板只给「图案名 + 配色」，房间里的花纹是现画的。
 import { townStyles } from './town/town-styles.js'
+import { townV2Styles } from './town/town-v2-styles.js'
 
 /* 纯字面量、全程只读的常量放在模块级即可，不必塞进 mounted()。 */
 const TRAY_MAX = 40
@@ -36,7 +37,8 @@ const ROOFS = [
 export default {
   name: 'town',
   title: '小镇',
-  css: townStyles,
+  // V2 样式接在后面：同权重时后出现的赢，覆盖旧皮肤
+  css: townStyles + '\n' + townV2Styles,
   template: `
     <div class="tw-wrap">
       <div class="tw-bar">

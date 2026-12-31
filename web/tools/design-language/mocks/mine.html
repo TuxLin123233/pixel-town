@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的 · 结构重设计</title>
+<link rel="stylesheet" href="../../../public/styles/pixel-font.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+  /* 个人条：头像 + 名字 + 简介，一行说完 */
+  .me { display: flex; align-items: center; gap: 16px; padding: 4px 0 24px; }
+  .me-av {
+    width: 64px; height: 64px; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); border-radius: var(--r-md);
+    background: var(--surface);
+  }
+  .me-av canvas { width: 48px; height: 48px; image-rendering: pixelated; }
+  .me-name { font-size: var(--fs-head); font-weight: 600; line-height: 1.2; }
+  .me-bio { margin-top: 2px; color: var(--text-2); font-size: var(--fs-body); }
+  .me-lv { margin-top: 6px; }
+
+  /* 三栏数字：数字用像素字，标签用系统字 */
+  .nums { display: flex; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+  .num-cell { flex: 1; padding: 16px 0; text-align: center; }
+  .num-cell + .num-cell { border-left: 1px solid var(--line); }
+  .num-cell .num { color: var(--text); }
+  .num-cell .lab { margin-top: 6px; font-size: var(--fs-cap); color: var(--text-3); }
+
+  /* 分段控件：三段，选中项金色 */
+  .seg-bar { display: flex; gap: 4px; margin-bottom: 16px; }
+  .seg-bar a {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    height: 36px; border-radius: var(--r-sm);
+    color: var(--text-2); font-size: var(--fs-body); text-decoration: none;
+  }
+  .seg-bar a.on { background: var(--gold-soft); color: var(--gold); font-weight: 600; }
+
+  /* 作品格：3 列，格子只管放图 */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .grid .cell {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); border-radius: var(--r-sm);
+    background: #fff; overflow: hidden;
+  }
+  .grid canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <header class="bar">
+    <h1 class="bar-title">我的</h1>
+    <span class="bar-spacer"></span>
+    <button class="icon-btn" aria-label="通知">
+      <svg viewBox="0 0 24 24"><path d="M9 2h6v2H9zM8 4h2v2H8zM6 6h2v8H6zm12-2h2v10h-2zM4 16h2v4H4zm14 0h2v4h-2zM7 19h10v2H7zM12 10h2v2h-2z"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="设置">
+      <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+    </button>
+  </header>
+
+  <main class="screen-main">
+
+    <div class="me">
+      <div class="me-av"><canvas data-sprite="笑脸" data-size="16"></canvas></div>
+      <div>
+        <div class="me-name">小林同学</div>
+        <div class="me-bio">喜欢画像素画 · 小镇常驻民</div>
+        <div class="me-lv"><span class="tag">Lv.2</span> <span class="muted">连续签到 5 天</span></div>
+      </div>
+    </div>
+
+    <div class="nums">
+      <div class="num-cell"><div class="num">4</div><div class="lab">作品</div></div>
+      <div class="num-cell"><div class="num">328</div><div class="lab">光尘</div></div>
+      <div class="num-cell"><div class="num">48</div><div class="lab">天</div></div>
+    </div>
+
+    <nav class="seg-bar">
+      <a href="#" class="on">作品</a>
+      <a href="#">收藏</a>
+      <a href="#">送出</a>
+    </nav>
+
+    <div class="grid">
+      <div class="cell"><canvas data-sprite="爱心" data-size="16"></canvas></div>
+      <div class="cell"><canvas data-sprite="小树" data-size="16"></canvas></div>
+      <div class="cell"><canvas data-sprite="蘑菇" data-size="16"></canvas></div>
+      <div class="cell"><canvas data-sprite="笑脸" data-size="16"></canvas></div>
+    </div>
+
+  </main>
+
+  <nav class="tabbar">
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/><path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/></svg>
+      画板
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zm-4 8h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2zm-8 0h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2z"/><path d="M20 16h2v2h-2zM8 16h2v2H8zm-2 2h2v2H6zM8 6h2v2H8zM6 8h2v2H6zm2 2h2v2H8zm2-2h2v2h-2z"/></svg>
+      社区
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M4 20h16v2H4zm16-10h2v10h-2zM2 10h2v10H2zm2-2h2v2H4zm2-2h2v2H6zm2-2h2v2H8zm2-2h4v2h-4zm4 2h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2zM8 14h2v6H8zm2-2h4v2h-4zm4 2h2v6h-2z"/></svg>
+      小镇
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM7 11h2v6H7zm4-4h2v10h-2zm4 6h2v4h-2z"/></svg>
+      数据
+    </a>
+    <a href="#" class="active">
+      <svg viewBox="0 0 24 24"><path d="M9 2h6v2H9zm0 8h6v2H9zm6-6h2v6h-2zM7 4h2v6H7zM4 18h2v4H4zm14 0h2v4h-2zM8 14h8v2H8zm-2 2h2v2H6zm10 0h2v2h-2z"/></svg>
+      我的
+    </a>
+  </nav>
+
+</div>
+
+<script>
+const PAL = {
+  r: [229, 87, 75], R: [180, 52, 44], g: [93, 176, 92], G: [58, 128, 60],
+  y: [246, 205, 92], o: [224, 148, 60], b: [91, 141, 239], B: [54, 90, 170],
+  w: [255, 255, 255], k: [59, 52, 44], p: [214, 140, 196], c: [126, 200, 220],
+  n: [139, 108, 78], N: [96, 72, 50], s: [200, 200, 205], '.': null,
+}
+const SPRITES = {
+  '爱心': ['..rr....rr..', '.rRRr..rRRr.', 'rRRRRrrRRRRr', 'rRRRRRRRRRRr', 'rRRRRRRRRRRr', '.rRRRRRRRRr.', '..rRRRRRRr..', '...rRRRRr...', '....rRRr....', '.....rr.....'],
+  '小树': ['....gg....', '...gggg...', '..gggggg..', '.gggggggg.', 'gggggggggg', '..gggggg..', '....nn....', '....nn....', '...NnnN...', '..NNNNNN..'],
+  '蘑菇': ['..rrrr..', '.rwwwwr.', 'rwwrrwwr', 'rrrrrrrr', '..wwww..', '..wwww..', '.wwwwww.', 'wwwwwwww'],
+  '笑脸': ['.yyyyyy.', 'yyyyyyyy', 'ykyyyyky', 'ykyyyyky', 'yyyyyyyy', 'yyyyyyyy', 'yykkkkyy', '.yyyyyy.'],
+}
+document.querySelectorAll('canvas[data-sprite]').forEach((cv) => {
+  const rows = SPRITES[cv.dataset.sprite]; if (!rows) return
+  const size = Number(cv.dataset.size) || 16
+  cv.width = cv.height = size
+  const ctx = cv.getContext('2d')
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const ch = rows[Math.floor(y * rows.length / size)][Math.floor(x * rows.length / size)]
+    const c = PAL[ch]; if (!c) continue
+    ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`
+    ctx.fillRect(x, y, 1, 1)
+  }
+})
+</script>
+</body>
+</html>

@@ -1,4 +1,6 @@
 // 数据统计：展示网站所有数据
+import { statsV2Styles } from './stats-v2-styles.js'
+
 export default {
   name: 'stats',
   title: '数据统计',
@@ -308,7 +310,7 @@ export default {
       color: var(--accent);
     }
     .tag-chip.hot { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
-  `,
+  ` + statsV2Styles,
   template: `
     <div class="container">
       <div class="stats-wrap">

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社区 · 结构重设计</title>
+<link rel="stylesheet" href="../../../public/styles/pixel-font.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+  /* 画师条 */
+  .stories { display: flex; gap: 16px; overflow: hidden; padding: 0 16px 20px; }
+  .story { flex: none; width: 56px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: inherit; }
+  .story-ring {
+    display: flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px; border-radius: var(--r-md);
+    background: var(--surface-2); border: 1px solid var(--line);
+  }
+  .story-ring.is-key { background: var(--gold-soft); border-color: var(--gold); }
+  .story-ring canvas { width: 36px; height: 36px; image-rendering: pixelated; }
+  .story b { font-size: var(--fs-cap); font-weight: 400; color: var(--text-2); white-space: nowrap; }
+
+  /* 作品流：一图一卡，卡只负责把图托住 */
+  .feed { display: flex; flex-direction: column; gap: 24px; }
+  .post {
+    margin: 0; padding: var(--sp-3);
+    border: 1px solid var(--line); border-radius: var(--r-md);
+    background: var(--surface);
+    box-shadow: var(--sh-1);
+  }
+  .post-art {
+    display: flex; align-items: center; justify-content: center;
+    aspect-ratio: 1; overflow: hidden;
+    border-radius: var(--r-sm);
+    background: var(--art-bg, #fff);
+    border: 1px solid var(--line);
+  }
+  .post-art canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+  .post-body { padding: 12px 4px 2px; }
+  .post-head { display: flex; align-items: baseline; gap: 8px; }
+  .post-title { font-size: var(--fs-title); font-weight: 600; }
+  .post-like { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--text-3); font-size: var(--fs-cap); font-family: var(--font-pixel); }
+  .post-like.on { color: var(--gold); }
+  .post-like svg { width: 14px; height: 14px; fill: currentColor; }
+  .post-meta { margin-top: 2px; color: var(--text-3); font-size: var(--fs-cap); }
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <header class="bar">
+    <h1 class="bar-title">社区</h1>
+    <span class="bar-sub">6 件作品</span>
+    <span class="bar-spacer"></span>
+    <button class="icon-btn" aria-label="通知">
+      <svg viewBox="0 0 24 24"><path d="M9 2h6v2H9zM8 4h2v2H8zM6 6h2v8H6zm12-2h2v10h-2zM4 16h2v4H4zm14 0h2v4h-2zM7 19h10v2H7zM12 10h2v2h-2z"/></svg>
+    </button>
+  </header>
+
+  <div class="stories">
+    <a class="story" href="#">
+      <span class="story-ring is-key">
+        <svg viewBox="0 0 24 24" style="width:26px;height:26px;fill:var(--gold)"><path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM7 8h10v2H7zm0 4h10v2H7zm0 4h6v2H7z"/></svg>
+      </span>
+      <b>今日一题</b>
+    </a>
+    <a class="story" href="#"><span class="story-ring"><canvas data-sprite="爱心"></canvas></span><b>小林同学</b></a>
+    <a class="story" href="#"><span class="story-ring"><canvas data-sprite="小树"></canvas></span><b>墨白</b></a>
+    <a class="story" href="#"><span class="story-ring"><canvas data-sprite="蘑菇"></canvas></span><b>星野</b></a>
+    <a class="story" href="#"><span class="story-ring"><canvas data-sprite="笑脸"></canvas></span><b>青禾</b></a>
+  </div>
+
+  <main class="screen-main">
+    <div class="feed">
+
+      <article class="post">
+        <div class="post-art"><canvas data-sprite="爱心" data-size="16"></canvas></div>
+        <div class="post-body">
+          <div class="post-head">
+            <span class="post-title">爱心</span>
+            <span class="post-like on">
+              <svg viewBox="0 0 24 24"><path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4z"/></svg>
+              12
+            </span>
+          </div>
+          <div class="post-meta">小林同学 · 16×16 · 10-27 11:33</div>
+        </div>
+      </article>
+
+      <article class="post">
+        <div class="post-art"><canvas data-sprite="小树" data-size="16"></canvas></div>
+        <div class="post-body">
+          <div class="post-head">
+            <span class="post-title">小树</span>
+            <span class="post-like">
+              <svg viewBox="0 0 24 24"><path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4z"/></svg>
+              19
+            </span>
+          </div>
+          <div class="post-meta">墨白 · 32×32 · 10-26 11:33</div>
+        </div>
+      </article>
+
+      <article class="post">
+        <div class="post-art"><canvas data-sprite="蘑菇" data-size="16"></canvas></div>
+        <div class="post-body">
+          <div class="post-head">
+            <span class="post-title">蘑菇</span>
+            <span class="post-like">
+              <svg viewBox="0 0 24 24"><path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4z"/></svg>
+              26
+            </span>
+          </div>
+          <div class="post-meta">星野 · 16×16 · 10-25 11:33</div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <nav class="tabbar">
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/><path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/></svg>
+      画板
+    </a>
+    <a href="#" class="active">
+      <svg viewBox="0 0 24 24"><path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zm-4 8h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2zm-8 0h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2z"/><path d="M20 16h2v2h-2zM8 16h2v2H8zm-2 2h2v2H6zM8 6h2v2H8zM6 8h2v2H6zm2 2h2v2H8zm2-2h2v2h-2z"/></svg>
+      社区
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M4 20h16v2H4zm16-10h2v10h-2zM2 10h2v10H2zm2-2h2v2H4zm2-2h2v2H6zm2-2h2v2H8zm2-2h4v2h-4zm4 2h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2zM8 14h2v6H8zm2-2h4v2h-4zm4 2h2v6h-2z"/></svg>
+      小镇
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM7 11h2v6H7zm4-4h2v10h-2zm4 6h2v4h-2z"/></svg>
+      数据
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M9 2h6v2H9zm0 8h6v2H9zm6-6h2v6h-2zM7 4h2v6H7zM4 18h2v4H4zm14 0h2v4h-2zM8 14h8v2H8zm-2 2h2v2H6zm10 0h2v2h-2z"/></svg>
+      我的
+    </a>
+  </nav>
+
+</div>
+
+<script>
+/* 把字符网格画成像素图（和站点里的作品同一套写法） */
+const PAL = {
+  r: [229, 87, 75], R: [180, 52, 44], g: [93, 176, 92], G: [58, 128, 60],
+  y: [246, 205, 92], o: [224, 148, 60], b: [91, 141, 239], B: [54, 90, 170],
+  w: [255, 255, 255], k: [59, 52, 44], p: [214, 140, 196], c: [126, 200, 220],
+  n: [139, 108, 78], N: [96, 72, 50], s: [200, 200, 205], '.': null,
+}
+const SPRITES = {
+  '爱心': ['..rr....rr..', '.rRRr..rRRr.', 'rRRRRrrRRRRr', 'rRRRRRRRRRRr', 'rRRRRRRRRRRr', '.rRRRRRRRRr.', '..rRRRRRRr..', '...rRRRRr...', '....rRRr....', '.....rr.....'],
+  '小树': ['....gg....', '...gggg...', '..gggggg..', '.gggggggg.', 'gggggggggg', '..gggggg..', '....nn....', '....nn....', '...NnnN...', '..NNNNNN..'],
+  '蘑菇': ['..rrrr..', '.rwwwwr.', 'rwwrrwwr', 'rrrrrrrr', '..wwww..', '..wwww..', '.wwwwww.', 'wwwwwwww'],
+  '笑脸': ['.yyyyyy.', 'yyyyyyyy', 'ykyyyyky', 'ykyyyyky', 'yyyyyyyy', 'yyyyyyyy', 'yykkkkyy', '.yyyyyy.'],
+}
+function paint(cv) {
+  const rows = SPRITES[cv.dataset.sprite]; if (!rows) return
+  const size = Number(cv.dataset.size) || 16
+  cv.width = cv.height = size
+  const ctx = cv.getContext('2d')
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const ch = rows[Math.floor(y * rows.length / size)][Math.floor(x * rows.length / size)]
+    const c = PAL[ch]; if (!c) continue
+    ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`
+    ctx.fillRect(x, y, 1, 1)
+  }
+}
+document.querySelectorAll('canvas[data-sprite]').forEach(paint)
+</script>
+</body>
+</html>

@@ -128,6 +128,7 @@ export const paintTemplate = `<div class="consent-overlay" id="consentOverlay" h
 
     <div class="mode-bar" id="modeBar" hidden>
       <span class="mode-chip" id="modeChip"></span>
+      <button id="paintSetBtn" type="button" title="画板设置" aria-label="画板设置"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M11 2h2v4h-2zm0 16h2v4h-2zM2 11h4v2H2zm16 0h4v2h-4zM6 6h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm10 0h2v2h-2zM10 9h4v2h-4zm0 4h4v2h-4z"/></svg></button>
       <button id="switchModeBtn" type="button">切换模式</button>
     </div>
 
@@ -325,6 +326,13 @@ export const paintTemplate = `<div class="consent-overlay" id="consentOverlay" h
 
     <router-link id="moreBtn" class="more-btn" to="/gallery" hidden>去社区看更多作品 →</router-link>
 
+    <details class="pub-box" id="pubBox">
+      <summary>
+        <span class="pub-title">作品信息</span>
+        <span class="pub-sub">作品名 · 标签 · 参加活动</span>
+        <span class="pub-arrow">▾</span>
+      </summary>
+      <div class="pub-body">
     <div class="join-card" id="joinCard" hidden>
       <div class="join-title">参加活动（只能选一个）</div>
 
@@ -365,6 +373,8 @@ export const paintTemplate = `<div class="consent-overlay" id="consentOverlay" h
       <span class="recent-label">草稿</span>
       <div class="draft-slots" id="draftSlots"></div>
     </div>
+      </div>
+    </details>
 
     <div class="anim-editor" id="animEditor" hidden>
       <div class="anim-head">
@@ -415,6 +425,33 @@ export const paintTemplate = `<div class="consent-overlay" id="consentOverlay" h
       </div>
     </div>
 
+    </div>
+
+    <div class="ps-overlay" id="paintSetOverlay" hidden>
+      <div class="ps-sheet">
+        <div class="ps-head">
+          <span class="ps-title">画板设置</span>
+          <button class="ps-close" id="paintSetClose" type="button">完成</button>
+        </div>
+        <div class="ps-body">
+          <div class="ps-group">
+            <div class="ps-group-h">外观</div>
+            <label class="ps-row">
+              <span class="ps-row-body"><b>深色模式</b><i>适合在夜里画画，保护眼睛</i></span>
+              <input class="switch" id="paintDarkSwitch" type="checkbox" role="switch">
+            </label>
+          </div>
+          <div class="ps-group">
+            <div class="ps-group-h">画板布局</div>
+            <div class="ps-list" id="psLay"></div>
+          </div>
+          <div class="ps-group">
+            <div class="ps-group-h">进阶功能</div>
+            <div class="ps-list" id="psFeat"></div>
+          </div>
+          <div class="ps-note">设置只影响这台设备，改动立即生效。</div>
+        </div>
+      </div>
     </div>
 
     <div class="preview-overlay" id="previewOverlay" hidden>

@@ -107,38 +107,6 @@ export const settingsTemplate = `<div class="container">
         </div>
       </div>
 
-      <section class="group fold">
-        <button class="fold-head" id="layFold" type="button" aria-expanded="false">
-          <span class="fold-title">画板布局</span>
-          <span class="fold-count" id="layCount"></span>
-          <span class="fold-arrow">⌄</span>
-        </button>
-        <div class="fold-body" id="layFoldBody" hidden>
-          <div class="group-hint">调整画板上显示哪些区域，让画布更大、界面更清爽。</div>
-          <label class="lay-row">
-            <input type="checkbox" id="layAllOn">
-            <span class="lay-body"><b>全部显示</b><i>一键恢复默认</i></span>
-          </label>
-          <div class="lay-child" id="layBox"></div>
-        </div>
-      </section>
-
-      <section class="group fold">
-        <button class="fold-head" id="featFold" type="button" aria-expanded="false">
-          <span class="fold-title">进阶功能</span>
-          <span class="fold-count" id="featCount"></span>
-          <span class="fold-arrow">⌄</span>
-        </button>
-        <div class="fold-body" id="featFoldBody" hidden>
-          <div class="group-hint">这些功能默认都是关闭的，用不到就保持关闭，画板会更简单。只影响你这台设备。</div>
-          <div id="featBox"></div>
-          <div class="feat-all">
-            <button class="feat-btn" id="featAllOff" type="button">全部关闭</button>
-            <button class="feat-btn" id="featAllOn" type="button">全部开启</button>
-          </div>
-        </div>
-      </section>
-
       <section class="group foldx">
         <button class="group-fold" id="foldLook" type="button" aria-expanded="true">
           <span class="group-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/> <path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/> </svg>  外观</span>
@@ -170,30 +138,6 @@ export const settingsTemplate = `<div class="container">
             <button class="radio-chip" type="button" data-animlv="rich">丰富</button>
           </div>
           <div class="anim-lv-tip" id="animLvTip"></div>
-        </div>
-        <div class="row row-col">
-          <div class="slider-head">
-            <div>
-              <div class="row-label">底部导航透明度</div>
-              <div class="row-desc">拖动即可实时预览，越低越通透</div>
-            </div>
-            <span class="slider-val" id="navOpVal">66%</span>
-          </div>
-          <input class="slider" id="navOpSlider" type="range" min="0" max="100" step="1" value="66"
-                 aria-label="底部导航透明度">
-          <div class="slider-presets" id="navOpPresets">
-            <button type="button" data-v="0">全透明</button>
-            <button type="button" data-v="35">很透</button>
-            <button type="button" data-v="66">默认</button>
-            <button type="button" data-v="88">偏实</button>
-            <button type="button" data-v="100">完全不透明</button>
-          </div>
-          <div class="nav-preview" id="navPreview">
-            <span class="np-bar">
-              <i class="np-dot"></i><i class="np-dot"></i><i class="np-dot"></i><i class="np-dot"></i>
-            </span>
-            <span class="np-note">这就是底部导航的样子</span>
-          </div>
         </div>
         <div class="row">
           <div>
@@ -232,13 +176,37 @@ export const settingsTemplate = `<div class="container">
           <div class="theme-groups" id="themePicks"></div>
           <div class="theme-hint" id="themeNameHint">点一下即可切换</div>
         </div>
-        <div class="row">
-          <div>
-            <div class="row-label">玻璃导航</div>
-            <div class="row-desc">底部导航使用苹果风的毛玻璃质感</div>
-          </div>
-          <input class="switch" id="glassSwitch" type="checkbox" role="switch">
         </div>
+      </section>
+
+      <section class="group fold">
+        <button class="fold-head" id="layFold" type="button" aria-expanded="false">
+          <span class="fold-title">画板布局</span>
+          <span class="fold-count" id="layCount"></span>
+          <span class="fold-arrow">⌄</span>
+        </button>
+        <div class="fold-body" id="layFoldBody" hidden>
+          <div class="group-hint">调整画板上显示哪些区域，让画布更大、界面更清爽。</div>
+          <label class="lay-row">
+            <input type="checkbox" id="layAllOn">
+            <span class="lay-body"><b>全部显示</b><i>一键恢复默认</i></span>
+          </label>
+          <div class="lay-child" id="layBox"></div>
+        </div>
+      </section>
+      <section class="group fold">
+        <button class="fold-head" id="featFold" type="button" aria-expanded="false">
+          <span class="fold-title">进阶功能</span>
+          <span class="fold-count" id="featCount"></span>
+          <span class="fold-arrow">⌄</span>
+        </button>
+        <div class="fold-body" id="featFoldBody" hidden>
+          <div class="group-hint">这些功能默认都是关闭的，用不到就保持关闭，画板会更简单。只影响你这台设备。</div>
+          <div id="featBox"></div>
+          <div class="feat-all">
+            <button class="feat-btn" id="featAllOff" type="button">全部关闭</button>
+            <button class="feat-btn" id="featAllOn" type="button">全部开启</button>
+          </div>
         </div>
       </section>
 
@@ -261,13 +229,6 @@ export const settingsTemplate = `<div class="container">
             <div class="row-desc">摆在屏幕下边还是上边，切完立刻生效</div>
           </div>
           <div class="radio-row" id="navPosRow"></div>
-        </div>
-        <div class="row row-col">
-          <div>
-            <div class="row-label">导航栏样式</div>
-            <div class="row-desc">除了毛玻璃还有 5 种样子，切完立刻生效</div>
-          </div>
-          <div class="nav-style-row" id="navStyleRow"></div>
         </div>
         <div class="row row-col">
           <div>

@@ -13,7 +13,9 @@
  */
 
 import { paintStyles } from './paint/paint-styles.js'
+import { paintV2Styles } from './paint/paint-v2-styles.js'
 import { paintTemplate } from './paint/paint-template.js'
+import { initPaintSettings } from './paint/paint-settings.js'
 import {
   PRESET_COLORS,
   TOOL_HINTS,
@@ -30,7 +32,8 @@ export default {
   name: 'paint',
   title: '画板',
   noZoom: true,
-  css: paintStyles,
+  // V2 样式接在后面：同权重时后出现的赢，覆盖旧皮肤
+  css: paintStyles + '\n' + paintV2Styles,
   template: paintTemplate,
   mounted() {
       ;(function () {
@@ -3003,5 +3006,9 @@ export default {
         }
         openStartMenu()
       }
+
+      /* 画板设置抽屉（布局 / 进阶功能 / 深色模式）：只改 localStorage，
+         改完调 applyFeatureVisibility 立刻生效 */
+      initPaintSettings(applyFeatureVisibility)
   },
 }

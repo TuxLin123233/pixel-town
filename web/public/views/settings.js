@@ -282,26 +282,30 @@ export default {
         darkSwitch.checked = document.documentElement.getAttribute('data-theme') === 'dark'
       }
 
+      /* 「玻璃导航」开关随 V2 tabbar 一起下线（V2 的底部导航是通栏实色条，
+         没有毛玻璃），模板里那块已删；这里做判空，别让旧代码抛错。 */
       const glassSwitch = document.getElementById('glassSwitch')
-      glassSwitch.checked = localStorage.getItem('lw-glass') !== '0'
-      function applyGlass() {
-        document.documentElement.classList.toggle('glass-off', !glassSwitch.checked)
-      }
-      glassSwitch.addEventListener('change', () => {
-        try {
-          localStorage.setItem('lw-glass', glassSwitch.checked ? '1' : '0')
-        } catch (e) {}
-        applyGlass()
-        document.querySelectorAll('.bottom-nav').forEach((nav) => {
-          nav.classList.remove('jelly')
-          void nav.offsetWidth
-          nav.classList.add('jelly')
+      if (glassSwitch) {
+        glassSwitch.checked = localStorage.getItem('lw-glass') !== '0'
+        function applyGlass() {
+          document.documentElement.classList.toggle('glass-off', !glassSwitch.checked)
+        }
+        glassSwitch.addEventListener('change', () => {
+          try {
+            localStorage.setItem('lw-glass', glassSwitch.checked ? '1' : '0')
+          } catch (e) {}
+          applyGlass()
+          document.querySelectorAll('.bottom-nav').forEach((nav) => {
+            nav.classList.remove('jelly')
+            void nav.offsetWidth
+            nav.classList.add('jelly')
+          })
+          glassSwitch.classList.remove('jelly')
+          void glassSwitch.offsetWidth
+          glassSwitch.classList.add('jelly')
         })
-        glassSwitch.classList.remove('jelly')
-        void glassSwitch.offsetWidth
-        glassSwitch.classList.add('jelly')
-      })
-      applyGlass()
+        applyGlass()
+      }
 
       /* ---------- 折叠分组 ---------- */
       function setupFold(headId, bodyId, countId, items, isOn) {

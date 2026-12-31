@@ -406,13 +406,11 @@
         window.addEventListener('lw-achieve-changed', function () {})
       })()
 
-      /* ---------- 导航栏样式/位置：尽早应用，避免刷新后闪一下默认值 ---------- */
-      ;(function () {
-        try {
-          var st = localStorage.getItem('lw-nav-style')
-          if (st) document.documentElement.setAttribute('data-nav-style', st)
-        } catch (e) {}
-      })()
+      /* ---------- 导航栏样式：已随设计语言 V2 下线 ----------
+         V2 的底部导航是固定的通栏 tabbar（1px 顶线 + 金色指示条），
+         旧的 6 款样式（玻璃/实心/描边/药丸/分段/渐变）不再使用。
+         这里不再恢复 data-nav-style，避免老用户 localStorage 里的旧值
+         把 V2 导航盖回旧样子。 */
 
       /* ---------- 导航栏位置：尽早应用 ---------- */
       ;(function () {

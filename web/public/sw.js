@@ -7,7 +7,7 @@
 //     表现为「改了但没变化」。代码正确性比离线速度重要。
 //   - 图标、图片：缓存优先（体积大、变动少）
 
-const VERSION = 'lw-v1.25.10'
+const VERSION = 'lw-v1.26.0'
 const SHELL_CACHE = 'lw-shell-' + VERSION
 
 /* 预缓存清单。
@@ -29,16 +29,22 @@ const SHELL = [
   '/icons/icon-512.png',
   '/styles/site.css',
   '/styles/detail.css',
+  '/styles/pixel-font.css',
+  '/styles/pl-tokens.css',
+  '/styles/pl-ui.css',
   '/lw-sfx.js',
   '/lw-dust.js',
   '/views/paint.js',
   '/views/paint/paint-styles.js',
   '/views/paint/paint-template.js',
   '/views/paint/paint-constants.js',
+  '/views/paint/paint-v2-styles.js',
+  '/views/paint/paint-settings.js',
   '/views/gallery.js',
   '/views/gallery/gallery-styles.js',
   '/views/gallery/gallery-template.js',
   '/views/gallery/gallery-constants.js',
+  '/views/gallery/gallery-v2-styles.js',
   '/views/settings.js',
   '/views/settings/settings-styles.js',
   '/views/settings/settings-template.js',
@@ -56,6 +62,7 @@ const SHELL = [
   '/views/chat/chat-styles.js',
   '/views/town.js',
   '/views/town/town-styles.js',
+  '/views/town/town-v2-styles.js',
   '/views/bag.js',
   '/views/mine.js',
   '/views/mine/mine-styles.js',
@@ -69,6 +76,7 @@ const SHELL = [
   '/views/notifications.js',
   '/views/dustlog.js',
   '/views/stats.js',
+  '/views/stats-v2-styles.js',
   '/views/card.js',
   '/views/hotpot.js',
   '/views/mod.js',

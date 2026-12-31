@@ -1,386 +1,324 @@
 /**
- * 画师主页的 CSS —— 和「我的」页同一套 IG 版式
+ * 画师主页的 CSS —— 设计语言 V2（与「我的」页同构）
  *
- * 顶栏 → 78px 圆头像 + 三项数据 → 粗体名字 + 两行简介
- * → 等宽描边按钮 → 作品 / 收藏 标签 → 通栏 3 列作品墙
- *
- * 设计原则和全站一致：透明底、1px 分隔线、单一强调色 var(--accent)，
- * 图标一律 currentColor；不画卡片、不叠阴影。
+ * 变量来自 styles/pl-tokens.css；pl-* 类名与 styles/pl-ui.css 通用组件同名，
+ * 这里是本页作用域内的孪生定义（user 页的样式表独立于 mine）。
  */
 
 export const userStyles = `
-      /* ============ 页面骨架 ============ */
+      [hidden] { display: none !important; }
+
       .u-wrap {
         width: 100%;
-        max-width: 460px;
+        max-width: 430px;
         margin: 0 auto;
-        padding: 0 0 calc(10px + env(safe-area-inset-bottom, 0px));
-        color: var(--text);
-        background: transparent;
+        padding: 0 0 24px;
+        box-sizing: border-box;
+        color: var(--pl-text);
+        font-family: var(--pl-font-ui);
+        font-size: var(--pl-fs-body);
+        line-height: var(--pl-lh-normal);
       }
-      .u-wrap [hidden] { display: none !important; }
 
+      /* ---- 屏幕阅读器专用 ---- */
       .u-sr-only {
         position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
+        width: 1px; height: 1px;
+        margin: -1px; padding: 0;
         overflow: hidden;
         clip: rect(0 0 0 0);
         white-space: nowrap;
         border: 0;
       }
 
-      /* ============ 1. 顶栏 ============ */
-      .ig-top {
+      /* ============ 顶栏 ============ */
+      .u-wrap .pl-bar {
         display: flex;
         align-items: center;
-        justify-content: space-between;
         gap: 12px;
-        padding: 2px 0 6px;
+        padding: 0 0 12px;
       }
-      .ig-user {
+      .u-wrap .pl-bar-title {
         margin: 0;
         min-width: 0;
-        max-width: 68%;
-        font-size: 22px;
-        font-weight: 800;
-        line-height: 1.25;
-        letter-spacing: .01em;
-        color: var(--text);
+        font-family: var(--pl-font-pixel);
+        font-size: var(--pl-fs-px-m);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.02em;
+        color: var(--pl-text);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .ig-user.guest { color: var(--text-muted); }
-
-      .ig-top-actions {
-        flex: none;
-        display: flex;
-        align-items: center;
-        gap: 18px;
-      }
-      .ig-ico-btn {
+      .u-wrap .pl-bar-title.guest { color: var(--pl-text-3); }
+      .u-wrap .pl-bar-spacer { flex: 1; }
+      .u-wrap .pl-icon-btn {
         position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 24px;
-        height: 24px;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--text);
-        font-family: inherit;
-        cursor: pointer;
-        -webkit-appearance: none;
-        appearance: none;
-      }
-      .ig-ico-btn svg { width: 22px; height: 22px; display: block; }
-      .ig-ico-btn:active { opacity: .65; }
-      .ig-ico-btn[disabled] { opacity: .55; cursor: default; }
-      .ig-ico-btn.busy svg { animation: u-spin .8s linear infinite; }
-      @keyframes u-spin { to { transform: rotate(360deg); } }
-      @media (prefers-reduced-motion: reduce) {
-        .ig-ico-btn.busy svg { animation: none; }
-      }
-
-      /* ============ 2. 头像 + 三项数据 ============ */
-      .ig-hero {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 10px 0 14px;
-      }
-      .me-av {
         flex: none;
-        display: flex;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 78px;
-        height: 78px;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        color: var(--text-faint);
-        font-size: 26px;
-        font-weight: 800;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: var(--pl-r-sm);
+        background: transparent;
+        color: var(--pl-text-2);
+        cursor: pointer;
       }
-      .me-av canvas {
+      .u-wrap .pl-icon-btn svg { width: 20px; height: 20px; display: block; fill: currentColor; }
+      .u-wrap .pl-icon-btn:active { background: var(--pl-surface-2); }
+
+      /* ============ 个人条 ============ */
+      .u-wrap .pl-me {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 4px 0 20px;
+      }
+      .u-wrap .me-av {
+        flex: none;
+        display: block;
+        width: 64px;
+        height: 64px;
+        box-sizing: border-box;
+        border: 1px solid var(--pl-line);
+        border-radius: var(--pl-r-md);
+        background: var(--pl-surface);
+        overflow: hidden;
+      }
+      .u-wrap .me-av canvas {
         display: block;
         width: 100% !important;
         height: 100% !important;
         image-rendering: pixelated;
-        border-radius: 50%;
       }
-
-      .ig-stats {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .ig-stat {
-        flex: 1 1 0;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-      }
-      .ig-stat .stat-num {
-        font-size: 22px;
-        font-weight: 800;
-        line-height: 1.15;
-        letter-spacing: -.01em;
-        color: var(--text);
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-      }
-      .ig-stat .stat-lab {
-        margin-top: 4px;
-        font-size: 11px;
-        line-height: 1.2;
-        color: var(--text-muted);
-        white-space: nowrap;
-      }
-
-      /* ============ 3. 简介 ============ */
-      .ig-bio { padding: 2px 0 14px; }
-      .u-bio-name {
+      .u-wrap .pl-me-main { flex: 1; min-width: 0; }
+      .u-wrap .u-bio-name {
         display: flex;
         align-items: center;
         gap: 6px;
+        font-size: var(--pl-fs-head);
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--pl-text);
         min-width: 0;
-        font-size: 13px;
-        font-weight: 800;
-        line-height: 1.4;
-        color: var(--text);
       }
-      .u-bio-name > span:first-child {
-        min-width: 0;
+      .u-wrap .u-bio-name > span:first-child {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
-      .mod-badge {
+      .u-wrap .mod-badge {
         flex: none;
-        padding: 1px 6px;
-        border: 1px solid var(--accent);
-        border-radius: 999px;
-        font-size: 10px;
-        font-weight: 700;
-        line-height: 1.5;
-        color: var(--accent);
-        white-space: nowrap;
-      }
-
-      .u-bio {
-        margin-top: 5px;
-        font-size: 12.5px;
-        line-height: 1.65;
-        color: var(--text-muted);
-        white-space: pre-wrap;
-        word-break: break-word;
-        /* 「两行简介」：多了就收起来，别把版面推长 */
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .u-bio.empty { color: var(--text-faint); }
-
-      .u-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        margin-top: 5px;
-        font-size: 11px;
-        line-height: 1.7;
-        color: var(--text-faint);
-      }
-      .u-meta > span {
+        height: 20px;
+        padding: 0 6px;
         display: inline-flex;
         align-items: center;
-        min-width: 0;
+        border-radius: var(--pl-r-xs);
+        background: var(--pl-surface-2);
+        color: var(--pl-text-2);
+        font-size: 10px;
+        font-weight: 400;
       }
-      .u-meta > span + span::before {
-        content: '·';
-        margin: 0 7px;
-        color: var(--text-faint);
+      .u-wrap .pl-me-bio {
+        margin-top: 4px;
+        font-size: var(--pl-fs-body);
+        line-height: 1.5;
+        color: var(--pl-text-2);
+        white-space: pre-wrap;
+        word-break: break-word;
       }
-      .u-meta .u-friend-tip {
-        color: var(--accent);
-        font-weight: 700;
-      }
-
-      /* ============ 4. 两三个等宽描边按钮 ============ */
-      .ig-actions {
-        display: flex;
-        gap: 10px;
-        padding: 0 0 12px;
-      }
-      .ig-actions > .u-act {
-        flex: 1 1 0;
-        min-width: 0;
-        height: 36px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        padding: 0 10px;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        background: transparent;
-        color: var(--text);
-        font-family: inherit;
-        font-size: 12.5px;
-        font-weight: 700;
-        line-height: 1;
-        text-align: center;
-        text-decoration: none;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        cursor: pointer;
-        -webkit-appearance: none;
-        appearance: none;
-      }
-      .ig-actions > .u-act:active { opacity: .75; }
-      .ig-actions > .u-act[disabled] { opacity: .55; cursor: default; }
-      #uGiveBtn {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      #uGiveBtn.done {
-        border-color: var(--border);
-        color: var(--text-faint);
-      }
-      #uFollowBtn.on {
-        border-color: var(--border);
-        color: var(--text-muted);
+      .u-wrap .pl-me-bio.empty { color: var(--pl-text-3); }
+      .u-wrap .pl-me-sub {
+        margin-top: 2px;
+        font-size: var(--pl-fs-cap);
+        color: var(--pl-text-3);
       }
 
-      /* ============ 5. 标签页 ============ */
-      .ig-works { display: block; }
-      .ig-tabs {
-        display: flex;
-        margin: 0 -16px;
-        border-top: 1px solid var(--border);
-      }
-      .ig-tab {
-        flex: 1 1 0;
-        height: 48px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        padding: 0;
-        border: 0;
-        border-bottom: 2px solid transparent;
-        background: transparent;
-        color: var(--text-faint);
-        font-family: inherit;
-        cursor: pointer;
-        -webkit-appearance: none;
-        appearance: none;
-      }
-      .ig-tab svg { width: 22px; height: 22px; display: block; }
-      .ig-tab.on {
-        color: var(--text);
-        border-bottom-color: var(--text);
-      }
-      .ig-tab:active { opacity: .65; }
-
-      /* ============ 6. 作品墙：3 列方格，通栏，无文字 ============ */
-      .u-grid {
+      /* ============ 三栏数字 ============ */
+      .u-wrap .pl-nums {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 3px;
-        width: calc(100% + 32px);
-        margin: 0 -16px;
+        margin: 0 0 20px;
+        border-top: 1px solid var(--pl-line);
+        border-bottom: 1px solid var(--pl-line);
       }
-      .u-grid[hidden] { display: none !important; }
-      .u-work {
+      .u-wrap .pl-num {
+        padding: 16px 0;
+        text-align: center;
+      }
+      .u-wrap .pl-num + .pl-num { border-left: 1px solid var(--pl-line); }
+      .u-wrap .pl-num-v {
+        display: block;
+        font-family: var(--pl-font-pixel);
+        font-size: var(--pl-fs-px-m);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.02em;
+        color: var(--pl-text);
+      }
+      .u-wrap .pl-num-l {
+        display: block;
+        margin-top: 8px;
+        font-size: var(--pl-fs-cap);
+        color: var(--pl-text-3);
+      }
+
+      /* ============ 操作按钮 ============ */
+      .u-wrap .pl-actions {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .u-wrap .pl-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        padding: 0 12px;
+        border: 1px solid transparent;
+        border-radius: var(--pl-r-sm);
+        font-family: var(--pl-font-ui);
+        font-size: var(--pl-fs-body);
+        font-weight: 600;
+        line-height: 1;
+        text-align: center;
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        transition: background 0.12s, transform 0.06s;
+      }
+      .u-wrap .pl-btn:active { transform: translateY(1px); }
+      .u-wrap .u-act[hidden] { display: none !important; }
+      .u-wrap .pl-btn-primary { background: var(--pl-gold); color: var(--pl-gold-ink); }
+      .u-wrap .pl-btn-ghost {
+        background: var(--pl-surface);
+        border-color: var(--pl-line-2);
+        color: var(--pl-text);
+      }
+      .u-wrap .pl-btn-ghost:active { background: var(--pl-surface-2); }
+      .u-wrap #uGiveBtn.done {
+        background: var(--pl-surface-2);
+        border-color: var(--pl-line);
+        color: var(--pl-text-3);
+      }
+      .u-wrap #uFollowBtn.on {
+        background: var(--pl-surface-2);
+        border-color: var(--pl-line);
+        color: var(--pl-text-2);
+      }
+
+      /* ============ 分段控件 ============ */
+      .u-wrap .pl-segs {
+        display: flex;
+        gap: 4px;
+        margin: 0 0 12px;
+      }
+      .u-wrap .pl-seg {
+        flex: 1 1 0;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: var(--pl-r-sm);
+        background: transparent;
+        color: var(--pl-text-2);
+        font-family: var(--pl-font-ui);
+        font-size: var(--pl-fs-body);
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      .u-wrap .pl-seg.on {
+        background: var(--pl-gold-soft);
+        color: var(--pl-gold);
+        font-weight: 600;
+      }
+
+      /* ============ 作品格 ============ */
+      .u-wrap .pl-grid,
+      .u-wrap .u-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        width: 100%;
+        margin: 0;
+      }
+      .u-wrap .u-grid[hidden] { display: none !important; }
+      .u-wrap .u-work {
         position: relative;
         display: block;
         aspect-ratio: 1 / 1;
         min-width: 0;
+        border: 1px solid var(--pl-line);
+        border-radius: var(--pl-r-sm);
         overflow: hidden;
-        background: var(--art-bg);
+        background: var(--pl-surface);
+        cursor: pointer;
         -webkit-touch-callout: none;
         -webkit-user-select: none;
         user-select: none;
-        cursor: pointer;
       }
-      .u-work.u-hidden { display: none; }
-      .u-work img {
+      .u-wrap .u-work.u-hidden { display: none; }
+      .u-wrap .u-work img {
         display: block;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         image-rendering: pixelated;
         border-radius: 0;
       }
-      /* 每幅画上原本的「送光尘」小按钮：IG 版式里方格上不写字，
-         按钮留在 DOM 里（id / class / 事件都不动），只是不参与版面。 */
-      .u-work .u-give { display: none; }
+      .u-wrap .u-work .u-give { display: none; }
 
-      .u-empty {
-        padding: 22px 0 24px;
-        font-size: 12px;
-        line-height: 1.8;
+      /* ============ 空态 / 更多 ============ */
+      .u-wrap .u-empty {
+        padding: 16px 0;
+        font-size: var(--pl-fs-cap);
+        line-height: 1.7;
         text-align: center;
-        color: var(--text-faint);
+        color: var(--pl-text-3);
       }
-      .u-empty:empty { display: none; padding: 0; }
-      .u-empty[hidden] { display: none !important; }
-      .u-empty .lw-load { vertical-align: -3px; }
-
-      .u-more {
+      .u-wrap .u-empty:empty { display: none; padding: 0; }
+      .u-wrap .u-empty[hidden] { display: none !important; }
+      .u-wrap .u-empty a { color: var(--pl-gold); text-decoration: none; }
+      .u-wrap .u-more {
         display: block;
         width: 100%;
-        margin: 10px 0 0;
-        padding: 11px;
-        border: 0;
-        background: transparent;
-        color: var(--accent);
-        font-family: inherit;
-        font-size: 12.5px;
-        font-weight: 700;
-        text-align: center;
-        cursor: pointer;
+        margin: 12px 0 0;
+        height: 40px;
+        flex: none;
       }
-      .u-more:active { opacity: .7; }
-      .u-more[hidden] { display: none !important; }
+      .u-wrap .u-more[hidden] { display: none !important; }
 
-      /* ============ 提示条：浮在导航上方，不占版面 ============ */
-      .u-msg {
+      /* ============ 提示条 ============ */
+      .u-wrap .u-msg {
         position: fixed;
         left: 50%;
         bottom: calc(96px + env(safe-area-inset-bottom, 0px));
         z-index: 90;
         max-width: min(360px, calc(100% - 48px));
         transform: translateX(-50%);
-        padding: 0;
-        border: 0;
-        background: transparent;
-        box-shadow: none;
-        color: var(--accent);
-        font-size: 12px;
-        font-weight: 700;
-        line-height: 1.6;
+        padding: 8px 16px;
+        border-radius: var(--pl-r-sm);
+        background: var(--pl-text);
+        color: var(--pl-bg);
+        font-size: var(--pl-fs-body);
+        font-weight: 600;
+        line-height: 1.5;
         text-align: center;
         pointer-events: none;
+        box-shadow: var(--pl-sh-2);
       }
-      .u-msg.bad { color: var(--like, #c0392b); }
-      .u-msg[hidden] { display: none !important; }
-
-      /* ============ 深色模式 ============ */
-      [data-mood="dark"] .me-av { background: var(--surface-2); }
-      [data-mood="dark"] .u-work { background: var(--surface-2); }
-    `
+      .u-wrap .u-msg.bad { background: var(--pl-red); color: #fff; }
+      .u-wrap .u-msg[hidden] { display: none !important; }
+    `;

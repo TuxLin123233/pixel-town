@@ -121,17 +121,50 @@ function api(u) {
       liked: false, homes: 3, peerLastAt: 0 }
   }
   if (p === '/api/avatar') return { ok: true, uid: 'u1', size: 16, cost: { pixel: 20, spray: 30 }, modes: ['pixel', 'spray'], has: true, hasDrawing: true, useDefault: false, currentMode: 'pixel', pixels: null, default: defaultPixels('u1'), book: { bal: 328 } }
-  if (p === '/api/challenge' || p === '/api/contest') return { ok: true, items: [], top: [], total: 0 }
+  if (p === '/api/challenge') return { ok: true, items: [], top: [], total: 0 }
+  /* 社区页两个活动区：佳作榜读 /api/like，本周大赛读 /api/contest。
+     给几条假数据，截图时能看到这两块的真实排版。 */
+  if (p === '/api/like') return { ok: true, works: works.slice(0, 5) }
+  if (p === '/api/contest') {
+    return {
+      ok: true, week: '第 12 周', open: true, voted: [], entries: works.length,
+      start: Date.now() - 3 * 864e5, end: Date.now() + 4 * 864e5,
+      theme: { zh: '春天', prompt: '画一个你心里的春天' },
+      works: works.slice(0, 4),
+    }
+  }
   if (p === '/api/mine') return { ok: true, works: works.slice(0, 4), stats: { works: 4, likes: 46, dust: 328 } }
   if (p === '/api/mail') return { ok: true, mails: [] }
   if (p === '/api/achieve') return { ok: true, unlocked: 42, total: 154, list: [] }
+  /* 数据页（/stats）：stats.js 读 data.stats，字段和线上接口对齐，够渲染全部分块就行。 */
+  if (p === '/api/stats') return { ok: true, stats: {
+    totalUsers: 128, totalWorks: 6, totalLikes: 46, totalComments: 12,
+    totalPixels: 2847, creatorCount: 6, animWorks: 1, cameraWorks: 1, zeroLikeWorks: 1,
+    townDays: 63, avgLikes: 7.7, busiestTime: '20:00-22:00',
+    trend: Array.from({ length: 14 }, (_, i) => ({ label: String(i + 1), count: (i * 3 + 2) % 5 })),
+    trendMax: 5, recent7: 14, prev7: 11,
+    methodDistribution: [
+      { key: 'pixel', label: '逐格', count: 4, percent: 67 },
+      { key: 'spray', label: '喷漆', count: 1, percent: 17 },
+      { key: 'gravity', label: '重力', count: 1, percent: 16 },
+    ],
+    sizeDistribution: [
+      { size: 16, count: 4, percent: 67 },
+      { size: 32, count: 2, percent: 33 },
+    ],
+    topTags: [{ name: '像素', count: 5 }, { name: '爱心', count: 3 }, { name: '小树', count: 2 }],
+    contest: { week: '第 12 周', theme: '春天', prompt: '画一个你心里的春天', joined: 3, votes: 9,
+      top: [{ time: 1730000000000, name: '爱心', author: '小林同学', votes: 12 }] },
+  } }
   if (p === '/api/profile') return { ok: true, uid: 'u1', username: '小林同学', bio: '喜欢画像素画', avatar: null,
     createdAt: 1726000000000, gender: '', birthday: '', todayBirthday: false, birthdayLockLeft: 0, received: 46,
     works: 6, followers: 3, following: 5 }
   if (p === '/api/follow') return { ok: true, followers: 3, following: 5, iFollow: false, friend: false }
   if (p === '/api/dailytask') return { ok: true, claimable: 2, tasks: [] }
   if (p === '/api/chat') return { ok: true, me: 'u1', list: [], items: [] }
-  if (p === '/api/auth') return { ok: true, uid: 'u1', username: '我' }
+  /* app.js 的登录闸门读的是 d.loggedIn（不是 ok）—— 少了这个字段 mock 会被当成"没登录"，
+     每个页面都会被重定向到 /login。 */
+  if (p === '/api/auth') return { ok: true, loggedIn: true, uid: 'u1', username: '我' }
   /* 收藏夹：主页「收藏」标签和 /mine/fav 子页共用同一份数据 */
   if (p === '/api/fav') {
     const times = [works[2].time, works[4].time, works[5].time]
@@ -151,6 +184,99 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 
 http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x')
+  /* 预览页：一次看多个页面，支持亮/暗切换。
+     先注入登录态（同源 localStorage 对 iframe 也生效），再给 iframe 填 src。 */
+  if (u.pathname === '/__preview') {
+    const draft = JSON.stringify({ size: 16, pixels: art(SPRITES['爱心'], 16) })
+    const pages = [
+      ['/paint', '画板'], ['/gallery', '社区'], ['/town', '小镇'],
+      ['/mine', '我的'], ['/stats', '数据'], ['/settings', '设置'],
+    ]
+    const cards = pages.map(([p, n]) =>
+      `<figure class="pv-card"><figcaption>${n} <code>${p}</code></figcaption>` +
+      `<iframe data-src="${p}" title="${n}"></iframe></figure>`).join('')
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
+    res.end(`<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素小镇 · 本地预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 28px 48px; background: #f4f1e7; color: #1f1c17;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  header .sub { color: #8f8773; font-size: 13px; }
+  .spacer { flex: 1; }
+  .seg { display: inline-flex; border: 1px solid #b8af98; border-radius: 4px; overflow: hidden; }
+  .seg button { height: 32px; padding: 0 14px; border: 0; background: #fffdf8; color: #5f5847;
+    font: inherit; font-size: 13px; cursor: pointer; }
+  .seg button.on { background: #d9901a; color: #1f1c17; font-weight: 600; }
+  .grid { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .pv-card { margin: 0; background: #fffdf8; border: 1px solid #dad3c0; border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(31,28,23,.07); padding: 10px; }
+  .pv-card figcaption { margin: 0 0 8px 2px; font-size: 13px; font-weight: 600; }
+  .pv-card code { margin-left: 6px; font-size: 11px; font-weight: 400; color: #8f8773; }
+  .pv-card iframe { display: block; width: 390px; height: 844px; border: 1px solid #dad3c0;
+    border-radius: 4px; background: #f4f1e7; }
+  .note { margin-top: 20px; font-size: 12px; color: #8f8773; line-height: 1.8; }
+  .note a { color: #d9901a; }
+</style></head>
+<body>
+<header>
+  <h1>像素小镇 · 本地预览</h1>
+  <span class="sub">设计语言 V2 已迁移：社区 / 我的</span>
+  <span class="spacer"></span>
+  <div class="seg" role="group" aria-label="配色">
+    <button type="button" data-theme="light">亮色</button>
+    <button type="button" data-theme="dark">暗色</button>
+  </div>
+</header>
+<div class="grid">${cards}</div>
+<p class="note">每个框里是完整可交互的页面（mock 假数据）。单独打开：
+  <a href="/__boot?to=/gallery" target="_blank">社区</a> ·
+  <a href="/__boot?to=/mine" target="_blank">我的</a> ·
+  <a href="/__boot?to=/paint" target="_blank">画板</a>
+</p>
+<script>
+  // 登录态 + 画板草稿（同源，iframe 里也读得到）
+  try {
+    localStorage.setItem('lw-token', 'mock-token-for-screenshot');
+    localStorage.setItem('lw-user', '小林同学');
+    localStorage.setItem('lw-pwa-hint-dismissed', '1');
+    localStorage.setItem('paintDraft', ${JSON.stringify(draft)});
+    document.cookie = 'paint_consent=1; path=/; max-age=86400';
+  } catch (e) {}
+
+  var frames = document.querySelectorAll('.pv-card iframe');
+  function loadAll() {
+    for (var i = 0; i < frames.length; i++) frames[i].src = frames[i].dataset.src;
+  }
+  // 支持 /__preview?theme=dark 直接进暗色
+  try {
+    var qs = new URLSearchParams(location.search).get('theme');
+    if (qs === 'dark' || qs === 'light') localStorage.setItem('lw-theme', qs);
+  } catch (e) {}
+  var btns = document.querySelectorAll('.seg button');
+  function mark(t) {
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].dataset.theme === t);
+  }
+  function setTheme(t) {
+    try { localStorage.setItem('lw-theme', t); } catch (e) {}
+    mark(t);
+    loadAll();
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () { setTheme(this.dataset.theme); });
+  }
+  var cur = 'light';
+  try { cur = localStorage.getItem('lw-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+  mark(cur);
+  loadAll();
+</script>
+</body></html>`)
+    return
+  }
   // 登录态注入页：设好 localStorage 再跳到目标
   if (u.pathname === '/__boot') {
     const to = u.searchParams.get('to') || '/paint'
@@ -159,6 +285,9 @@ http.createServer((req, res) => {
     const draft = to.indexOf('/paint') === 0
       ? `localStorage.setItem('paintDraft', ${JSON.stringify(JSON.stringify({ size: 16, pixels: art(SPRITES['爱心'], 16) }))});`
       : ''
+    /* ?theme=dark / sakura … 让截图能指定配色主题（不传就跟着系统走）。 */
+    const theme = u.searchParams.get('theme')
+    const themeJs = theme ? `localStorage.setItem('lw-theme', ${JSON.stringify(theme)});` : ''
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
     res.end(`<!doctype html><meta charset="utf-8"><script>
 localStorage.setItem('lw-token','mock-token-for-screenshot');
@@ -168,6 +297,7 @@ document.cookie = 'paint_consent=1; path=/; max-age=86400';
 // 「装到桌面」横幅会压在底部导航上，宣传图里八张各挂一条太吵。
 // 这等价于用户自己点过那个 ×，是正常状态。
 localStorage.setItem('lw-pwa-hint-dismissed','1');
+${themeJs}
 ${draft}
 location.replace(${JSON.stringify(to)});
 </script>`)

@@ -1,38 +1,32 @@
 /**
- * Gallery 视图的HTML 模板
+ * Gallery 视图的 HTML 模板 —— 设计语言 V2
  *
- * 由 views/gallery.js 拆分而来（内容原样搬移，未做任何改动）。
- * 主文件通过 import 引入：见 views/gallery.js 顶部。
- *
- * 布局：社区页按「信息流」排 —— 顶栏 → 今日画师 → 单列 feed。
- * 活动区（今日一题 / 大赛 / 佳作 / 发现）、作者页、免责声明和页脚
- * 全部排在 feed 下面，id 一个不少（gallery.js 按 id 取元素）。
- * 作品卡（.card）由 gallery.js 的 appendCards 动态生成，模板里没有。
+ * 布局：顶栏 → 画师条 → 筛选 ── 双列瀑布流 ── 加载哨兵 → 活动区 → 免责
+ * 说明：gallery.js 按 id 取元素，模板里所有 id 必须保留。
+ *       作品卡（.card）由 gallery.js 的 appendCards 动态生成，模板里没有。
+ *       样式在 gallery-v2-styles.js（覆盖层），变量在 styles/pl-tokens.css。
  */
 
-export const galleryTemplate = `<div class="container">
-      <div class="header">
-        <div class="header-text">
-          <span class="brand-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h20v20H2zm4 4v12h12V6z"/><rect x="9" y="9" width="6" height="6"/></svg></span>
-          <h1 class="brand-logo">像素小镇</h1>
-          <span class="brand-sub">社区</span>
-          <div id="count">加载中…</div>
-        </div>
-        <router-link class="ig-bell" to="/notifications" aria-label="通知">
+export const galleryTemplate = `<div class="container pl-page">
+      <header class="pl-bar">
+        <h1 class="pl-bar-title">社区</h1>
+        <div id="count" class="pl-bar-sub">加载中…</div>
+        <span class="pl-bar-spacer"></span>
+        <router-link class="pl-icon-btn ig-bell" to="/notifications" aria-label="通知">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 2h6v2H9zM8 4h2v2H8zM6 6h2v8H6zm12-2h2v10h-2zM4 16h2v4H4zm14 0h2v4h-2zM7 19h10v2H7zM12 10h2v2h-2z"/></svg>
         </router-link>
-      </div>
+      </header>
 
-      <!-- 今日画师：一排圆形头像，点进去看作者主页。由 gallery.js 填充 -->
+      <!-- 今日画师：一排方形头像，点进去看作者主页。由 gallery.js 填充 -->
       <div class="stories" id="stories"></div>
 
-      <!-- 搜索 / 筛选：按信息流改版后不再露出搜索框和筛选按钮，
-           只保留「当前筛选」这一行胶囊（无筛选时 chipRow 自带 hidden，
-           整块高度为 0，feed 紧贴今日画师）。id 全部保留给 gallery.js。 -->
+      <!-- 搜索 / 筛选：默认只留「当前筛选」这一行胶囊（无筛选时 chipRow 自带 hidden）。
+           其余节点 gallery.js 要按 id 取，保留在 DOM 里。 -->
       <section class="finder" id="finder">
         <div class="search-row">
           <input class="search-input" id="searchInput" type="search" placeholder="搜作品名、作者或标签…" autocomplete="off">
           <button class="search-clear" id="searchClear" type="button" hidden></button>
+          <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false">筛选<span class="filter-badge" id="filterBadge" hidden></span></button>
         </div>
         <div class="chip-row" id="chipRow" hidden></div>
         <div class="tag-cloud" id="tagCloud" hidden></div>
@@ -68,10 +62,10 @@ export const galleryTemplate = `<div class="container">
         <div class="sec-bar" id="secBar" hidden></div>
       </section>
 
-      <!-- 单列 feed：gallery.js 往这里 append 帖子（.card） -->
-      <div id="gallery" class="gallery-grid"></div>
-      <div id="sentinel" class="status">加载中…</div>
-      <div id="status" class="status" hidden></div>
+      <!-- 双列瀑布流：gallery.js 往 #gallery 里的两列（.pl-col）分配卡片 -->
+      <div id="gallery" class="pl-masonry"></div>
+      <div id="sentinel" class="status pl-sentinel">加载中…</div>
+      <div id="status" class="status pl-sentinel" hidden></div>
 
       <section class="author-page" id="authorPage" hidden>
         <div class="author-head">
@@ -90,13 +84,13 @@ export const galleryTemplate = `<div class="container">
 
       <section class="daily" id="dailyPanel" hidden>
         <div class="daily-head">
-  <span class="daily-title"> 今日一题</span>
+          <span class="daily-title">今日一题</span>
           <span class="daily-day" id="dailyDay"></span>
         </div>
         <div class="daily-theme">今日题目《<b id="dailyTheme"></b>》</div>
         <div class="daily-prompt" id="dailyPrompt"></div>
         <div class="daily-cta-row">
-          <a class="daily-cta" id="dailyCta" href="/paint"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/> <path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/> </svg>  去创作</a>
+          <a class="daily-cta" id="dailyCta" href="/paint">去创作</a>
           <span class="daily-tip" id="dailyTip"></span>
         </div>
         <div class="daily-top" id="dailyTop"></div>
@@ -104,14 +98,14 @@ export const galleryTemplate = `<div class="container">
 
       <section class="contest" id="contestPanel" hidden>
         <div class="contest-head">
-          <span class="contest-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M16 17H13V19H15V21H9V19H11V17H8V15H16V17ZM18 5H22V11H20V7H18V11H20V13H18V15H16V5H8V15H6V13H4V11H6V7H4V11H2V5H6V3H18V5Z"/> </svg>  本周大赛</span>
+          <span class="contest-title">本周大赛</span>
           <span class="contest-badge" id="contestBadge">进行中</span>
         </div>
         <div class="contest-theme">本周主题《<b id="contestTheme"></b>》</div>
         <div class="contest-prompt" id="contestPrompt"></div>
         <div class="contest-meta" id="contestMeta"></div>
         <div class="contest-cta-row">
-          <router-link class="contest-cta" to="/paint?contest=1"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/> <path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/> </svg>  去创作参赛</router-link>
+          <router-link class="contest-cta" to="/paint?contest=1">去创作参赛</router-link>
           <span class="contest-tip" id="contestTip"></span>
         </div>
         <div class="contest-top" id="contestTop"></div>
@@ -119,7 +113,7 @@ export const galleryTemplate = `<div class="container">
 
       <section class="featured" id="featured" hidden>
         <div class="featured-head">
-          <span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M16 17H13V19H15V21H9V19H11V17H8V15H16V17ZM18 5H22V11H20V7H18V11H20V13H18V15H16V5H8V15H6V13H4V11H6V7H4V11H2V5H6V3H18V5Z"/> </svg>  佳作展示</span>
+          <span>佳作展示</span>
           <div class="range-tabs" id="rangeTabs">
             <button type="button" data-range="all" class="active">总榜</button>
             <button type="button" data-range="today">今日</button>
@@ -133,7 +127,7 @@ export const galleryTemplate = `<div class="container">
       <section class="discover" id="discover">
         <div class="discover-head">
           <div class="discover-text">
-            <b><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M22 22h-2v-2h2v2Zm-2-2h-2v-2h2v2Zm-6-2H6v-2h8v2Zm4 0h-2v-2h2v2ZM6 16H4v-2h2v2Zm10 0h-2v-2h2v2ZM4 14H2V6h2v8Zm14 0h-2V6h2v8ZM6 6H4V4h2v2Zm10 0h-2V4h2v2Zm-2-2H6V2h8v2Z"/> </svg>  发现</b>
+            <b>发现</b>
             <i>随机翻出一件旧作品，给被时间埋掉的好东西一次机会</i>
           </div>
           <button class="discover-btn" id="discoverBtn" type="button">掷一个</button>
@@ -172,23 +166,23 @@ export const galleryTemplate = `<div class="container">
           <div class="preview-who">
             <span class="preview-av" id="previewAv"></span>
             <button class="preview-author-btn" id="previewAuthor" type="button"></button>
-  <button class="preview-report" id="previewReportUser" type="button" hidden> 举报该用户</button>
+            <button class="preview-report" id="previewReportUser" type="button" hidden>举报该用户</button>
           </div>
           <div class="preview-bio" id="previewBio" hidden></div>
           <span id="previewTime" class="preview-time"></span>
         </div>
         <div class="preview-like">
-          <button class="like-btn" id="previewLike" type="button" title="送光尘给这幅画"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4zM5 13h4v2H5zm14 0h-4v2h4zm0-12h2v6h-2z"/> <path d="M17 3h6v2h-6zM3 17h2v2H3zm-2 2h2v2H1zm2 2h2v2H3zm2-2h2v2H5z"/> </svg>  <span id="previewLikeCount">0</span></button>
-  <button class="fav-btn" id="previewFav" type="button" title="收藏这幅画"> 收藏</button>
-          <button class="vote-btn" id="previewVoteBtn" type="button" hidden><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M16 17H13V19H15V21H9V19H11V17H8V15H16V17ZM18 5H22V11H20V7H18V11H20V13H18V15H16V5H8V15H6V13H4V11H6V7H4V11H2V5H6V3H18V5Z"/> </svg>  投一票</button>
-          <button class="share-btn" id="previewShare" type="button"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 6h7v2H4zm0 10h7v2H4zM2 8h2v8H2zm18-2h-7v2h7zm0 10h-7v2h7zm2-8h-2v8h2zM7 11h10v2H7z"/> </svg>  复制链接</button>
-          <button class="share-btn" id="previewCard" type="button"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M3 3h18v2H3zM3 19h18v2H3zM3 5h2v14H3zM19 5h2v14h-2zM7 9h4v2H7zM13 9h4v2h-4zM7 13h4v2H7zM13 13h4v2h-4z"/></svg> 卡片</button>
-          <button class="share-btn" id="previewPaletteBtn" type="button" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/> <path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/> </svg>  用色</button>
-  <button class="report-hold" id="previewReport" type="button"> 长按举报</button>
+          <button class="like-btn" id="previewLike" type="button" title="送光尘给这幅画">送光尘 <span id="previewLikeCount">0</span></button>
+          <button class="fav-btn" id="previewFav" type="button" title="收藏这幅画">收藏</button>
+          <button class="vote-btn" id="previewVoteBtn" type="button" hidden>投一票</button>
+          <button class="share-btn" id="previewShare" type="button">复制链接</button>
+          <button class="share-btn" id="previewCard" type="button">卡片</button>
+          <button class="share-btn" id="previewPaletteBtn" type="button" aria-expanded="false">用色</button>
+          <button class="report-hold" id="previewReport" type="button">长按举报</button>
         </div>
         <div class="cmt-box" id="cmtBox">
           <div class="cmt-head">
-            <span class="cmt-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M20 2H4v2h16zm0 14H6v2h14zm2-12h-2v12h2zM4 4H2v18h2zm2 14H4v2h2z"/> </svg>  评论</span>
+            <span class="cmt-title">评论</span>
             <button class="lw-refresh" id="cmtRefresh" type="button" data-label="刷新"></button>
           </div>
           <textarea class="cmt-in" id="cmtInput" maxlength="200" rows="2"
@@ -250,7 +244,7 @@ export const galleryTemplate = `<div class="container">
         </div>
         <img id="cardImg" alt="分享卡片">
         <div class="card-actions">
-  <a id="cardDownload" class="card-btn" href="#" download="guangyu-card.png"> 保存图片</a>
+          <a id="cardDownload" class="card-btn" href="#" download="guangyu-card.png">保存图片</a>
         </div>
         <div class="card-note">长按图片也能保存到相册，发到朋友圈秀一秀吧～</div>
       </div>
