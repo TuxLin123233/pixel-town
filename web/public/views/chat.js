@@ -47,17 +47,17 @@ export default {
   title: '好友',
   css: chatStyles,
   template: `
-    <div class="ch-wrap">
-      <div class="ch-bar">
-        <a class="ch-back" id="chBack" href="/mine">← 我的</a>
-        <div class="ch-bar-main">
-          <div class="ch-title" id="chTitle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M20 2H4v2h16zm0 14H6v2h14zm2-12h-2v12h2zM4 4H2v18h2zm2 14H4v2h2z"/> </svg>  好友</div>
-          <div class="ch-sub" id="chSub"></div>
+    <div class="gp-wrap ch-wrap">
+      <header class="ch-bar gp-top">
+        <a class="gp-back ch-back" id="chBack" href="/workshop">‹ 工坊</a>
+        <div class="ch-bar-main gp-title-wrap">
+          <h1 class="ch-title gp-title" id="chTitle">好友</h1>
+          <span class="ch-sub" id="chSub"></span>
         </div>
-        <button class="ch-icon-btn" id="chDel" type="button" hidden
+        <button class="gp-ico-btn ch-icon-btn" id="chDel" type="button" hidden
                 aria-label="清空这段对话" title="清空这段对话"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M18 22H6V20H18V22ZM9 6H15V4H17V6H22V8H20V20H18V8H6V20H4V8H2V6H7V4H9V6ZM15 4H9V2H15V4Z"/> </svg> </button>
         <button class="lw-refresh" id="chRefresh" type="button" data-label="刷新"></button>
-      </div>
+      </header>
       <div class="ch-note" id="chNote" hidden></div>
       <div id="chBody"><div class="ch-empty"><span class="lw-load"></span>正在读取…</div></div>
       <div class="ch-msg-box" id="chMsg" hidden></div>
@@ -221,11 +221,11 @@ export default {
     /* ---------- 会话列表 ---------- */
     function drawList(d) {
       setThreadMode(false)
-      setBack('/mine', '← 我的')
+      setBack('/workshop', '‹ 工坊')
       // 会话列表里没有「一段对话」可清，把按钮收起来
       const delBtn = $('chDel')
       if (delBtn) delBtn.hidden = true
-      $('chTitle').textContent = '💬 好友'
+      $('chTitle').textContent = '好友'
       $('chTitle').classList.remove('link')
       $('chTitle').onclick = null
       $('chTitle').removeAttribute('title')
@@ -271,7 +271,7 @@ export default {
             .join('') +
           '</div>'
         : '<div class="ch-empty">还没有好友。<br />点上面的「＋ 加好友」按用户名找找看，<br />' +
-          '或者在社区里点作者名字，到他的主页点「＋ 加好友」。</div>'
+          '或者在展厅里点作者名字，到他的档案页点「＋ 加好友」。</div>'
 
       $('chBody').innerHTML = findBar + listHtml
       paintAvatars()
@@ -470,13 +470,13 @@ export default {
     /* ---------- 对话 ---------- */
     function drawThread(d) {
       setThreadMode(true)
-      setBack('/chat', '← 消息')
+      setBack('/chat', '‹ 好友')
       peerName = (d.with && d.with.name) || ''
       peerUid = (d.with && d.with.uid) || ''
       // 清空按钮只在对话里出现（它在顶栏，监听是一次性绑好的）
       const delBtn = $('chDel')
       if (delBtn) delBtn.hidden = false
-      $('chTitle').textContent = '💬 ' + peerName
+      $('chTitle').textContent = peerName
       /* 名字点一下去对方主页 —— 那里才有性别、生日、作品墙这些资料。
          以前只有「社区 → 某幅作品 → 点作者」这一条路能进主页。 */
       const titleEl = $('chTitle')

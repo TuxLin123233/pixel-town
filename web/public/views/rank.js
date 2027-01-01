@@ -13,124 +13,108 @@ export default {
   title: '排行榜',
   css: `
       [hidden] { display: none !important; }
-      :root {
-        --bg: #faf5ef;
-        --surface: #ffffff;
-        --surface-2: #efe9e0;
-        --text: #3b342c;
-        --text-muted: #6b5f50;
-        --text-faint: #b0a697;
-        --border: #efe7da;
-        --border-strong: #e0d3c0;
-        --accent: #5b8def;
-        --gold: #e8a33d;
-        --silver: #a8b0bb;
-        --bronze: #c08457;
-      }
-      .rk-wrap {
-        max-width: 460px;
-        margin: 0 auto;
-        padding: 14px 16px 96px;
-      }
-      .rk-back {
-        display: inline-block;
-        border: 1px solid var(--border-strong);
-        background: var(--surface-2);
-        color: var(--text-muted);
-        border-radius: 999px;
-        padding: 6px 13px;
-        font-size: 12px;
-        font-weight: 700;
-        text-decoration: none;
-      }
-      .rk-head { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
-      .rk-title { font-size: 19px; font-weight: 800; color: var(--text); margin: 6px 0 2px; }
-      .rk-sub { font-size: 12px; color: var(--text-faint); line-height: 1.7; }
+      .rk-sub { font-size: 11px; color: var(--pl-text-3); line-height: 1.6; margin-bottom: 8px; }
 
-      .rk-tabs { display: flex; gap: 7px; margin: 14px 0 4px; }
-      .rk-tab {
-        flex: 1;
-        border: 1px solid var(--border-strong);
-        background: var(--surface-2);
-        color: var(--text-muted);
-        border-radius: 11px;
-        padding: 9px 4px;
-        font-size: 13px;
-        font-weight: 700;
-        font-family: inherit;
-        cursor: pointer;
+      .rk-tabs {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        border: 1px solid var(--pl-line-2); border-radius: 2px; overflow: hidden;
+        background: var(--pl-surface); box-shadow: 2px 2px 0 rgba(31, 28, 23, .10);
       }
-      .rk-tab.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+      html[data-mood="dark"] .rk-tabs { box-shadow: 2px 2px 0 rgba(0, 0, 0, .32); }
+      .rk-tab {
+        height: 30px; border: 0; border-right: 1px solid var(--pl-line); border-radius: 0;
+        background: transparent; color: var(--pl-text-3);
+        font-family: var(--pl-font-pixel); font-size: 11px; cursor: pointer;
+      }
+      .rk-tab:last-child { border-right: 0; }
+      .rk-tab.on { background: var(--pl-gold); color: var(--pl-gold-ink); }
 
       .rk-rules {
-        font-size: 11px;
-        color: var(--text-faint);
-        background: var(--surface-2);
-        border-radius: 10px;
-        padding: 8px 10px;
-        margin: 10px 0 4px;
-        line-height: 1.8;
+        margin-top: 9px; padding: 7px 8px; background: var(--pl-bg);
+        border: 1px dashed var(--pl-line-2); border-radius: 2px;
+        font-size: 10px; line-height: 1.7; color: var(--pl-text-2);
       }
-      .rk-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+
+      .rk-list { display: flex; flex-direction: column; gap: 6px; }
       .rk-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 13px;
-        padding: 9px 11px;
+        display: flex; align-items: center; gap: 9px; padding: 7px 8px;
+        background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 2px;
       }
-      .rk-row.mine { border-color: var(--accent); background: #f2f6ff; }
+      .rk-row.mine { border-color: var(--pl-gold); background: var(--pl-gold-soft); }
       .rk-no {
-        width: 26px; flex: 0 0 26px; text-align: center;
-        font-size: 14px; font-weight: 800; color: var(--text-faint);
+        width: 24px; flex: 0 0 24px; text-align: center;
+        font-family: var(--pl-font-pixel); font-size: 13px; color: var(--pl-text-3);
       }
-      .rk-row:nth-child(1) .rk-no { color: var(--gold); }
-      .rk-row:nth-child(2) .rk-no { color: var(--silver); }
-      .rk-row:nth-child(3) .rk-no { color: var(--bronze); }
+      .rk-row:nth-child(1) .rk-no { color: #c9930a; }
+      .rk-row:nth-child(2) .rk-no { color: #8a94a2; }
+      .rk-row:nth-child(3) .rk-no { color: #b06a3c; }
       .rk-av {
-        width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; overflow: hidden;
-        background: var(--surface-2); border: 1px solid var(--border-strong);
+        width: 32px; height: 32px; flex: 0 0 32px; border-radius: 2px; overflow: hidden;
+        background: #2b3350; border: 1px solid var(--pl-line-2);
       }
       .rk-av canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
       .rk-main { flex: 1; min-width: 0; }
       .rk-name {
-        font-size: 14px; font-weight: 700; color: var(--text);
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;
+        display: block; font-size: 12px; font-weight: 600; color: var(--pl-text);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .rk-work {
-        font-size: 11px; color: var(--text-faint);
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;
+        display: block; font-size: 10px; color: var(--pl-text-3);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .rk-val { flex: none; text-align: right; }
-      .rk-score { font-size: 15px; font-weight: 800; color: var(--text); display: block; }
-      .rk-award { font-size: 10px; color: var(--accent); display: block; }
-
-      .rk-note { margin-top: 16px; font-size: 12px; color: var(--text-faint); line-height: 1.85; }
-      .rk-msg {
-        margin-top: 12px; font-size: 12px; border-radius: 10px; padding: 9px 11px;
-        background: var(--surface-2); color: var(--text-muted);
+      .rk-score {
+        display: block; font-family: var(--pl-font-pixel); font-size: 13px; color: var(--pl-text);
       }
-      .rk-msg.bad { background: #fdecea; color: #c0392b; }
+      .rk-award { display: block; font-size: 9px; color: var(--pl-gold); margin-top: 2px; }
+
+      .rk-note { margin-top: 9px; font-size: 10px; line-height: 1.7; color: var(--pl-text-3); }
+      .rk-note b { color: var(--pl-text-2); font-weight: 600; }
+      .rk-msg {
+        padding: 8px 9px; margin-top: 6px; background: var(--pl-bg);
+        border: 1px solid var(--pl-line); border-left: 3px solid var(--pl-gold); border-radius: 2px;
+        font-size: 11px; color: var(--pl-text-2); line-height: 1.6;
+      }
+      .rk-msg.bad { border-left-color: var(--pl-red); color: var(--pl-red); }
   `,
   template: `
-    <div class="rk-wrap">
-      <div class="rk-head">
-        <router-link class="rk-back" to="/mine">← 返回我的</router-link>
+    <div class="gp-wrap rk-wrap">
+      <header class="gp-top">
+        <router-link class="gp-back" to="/workshop">‹ 工坊</router-link>
+        <div class="gp-title-wrap">
+          <h1 class="gp-title">排行榜</h1>
+          <span class="gp-en">RANKING BOARD</span>
+        </div>
         <button class="lw-refresh" id="rkRefresh" type="button" data-label="刷新"></button>
-      </div>
-      <div class="rk-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M16 17H13V19H15V21H9V19H11V17H8V15H16V17ZM18 5H22V11H20V7H18V11H20V13H18V15H16V5H8V15H6V13H4V11H6V7H4V11H2V5H6V3H18V5Z"/> </svg>  排行榜</div>
-      <div class="rk-sub" id="rkSub">看看谁今天最受欢迎</div>
-      <div class="rk-tabs">
-        <button class="rk-tab" type="button" data-t="daily">每日榜</button>
-        <button class="rk-tab" type="button" data-t="weekly">每周榜</button>
-        <button class="rk-tab" type="button" data-t="my">我的奖励</button>
-      </div>
-      <div class="rk-rules" id="rkRules" hidden></div>
-      <div class="rk-list" id="rkList"></div>
-      <div class="rk-note" id="rkNote" hidden></div>
-      <div class="rk-msg" id="rkMsg" hidden></div>
+      </header>
+
+      <section class="gp-panel">
+        <div class="gp-panel-head">
+          <span class="gp-panel-title">榜单</span>
+          <span class="gp-panel-en">BOARD</span>
+        </div>
+        <div class="gp-panel-body">
+          <div class="rk-sub" id="rkSub">看看谁今天最受欢迎</div>
+          <div class="rk-tabs">
+            <button class="rk-tab" type="button" data-t="daily">每日榜</button>
+            <button class="rk-tab" type="button" data-t="weekly">每周榜</button>
+            <button class="rk-tab" type="button" data-t="my">我的奖励</button>
+          </div>
+          <div class="rk-rules" id="rkRules" hidden></div>
+        </div>
+      </section>
+
+      <section class="gp-panel">
+        <div class="gp-panel-head">
+          <span class="gp-panel-title">名次</span>
+          <span class="gp-panel-en">RANKS</span>
+        </div>
+        <div class="gp-panel-body">
+          <div class="rk-list" id="rkList"></div>
+          <div class="rk-note" id="rkNote" hidden></div>
+          <div class="rk-msg" id="rkMsg" hidden></div>
+        </div>
+      </section>
     </div>
   `,
   mounted() {

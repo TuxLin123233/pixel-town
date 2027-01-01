@@ -11,59 +11,68 @@ export default {
   title: '审核记录 · 像素小镇',
 
   css: `
-    .mp-head { padding: 14px 16px 6px; }
-    .mp-head h1 { margin: 0; font-size: 21px; font-weight: 900; color: var(--text); }
-    .mp-head .sub { font-size: 12.5px; color: var(--text-faint); margin-top: 5px; line-height: 1.6; }
 
-    .mp-tabs { display: flex; gap: 8px; padding: 10px 16px 4px; }
-    .mp-tab {
-      border: 1px solid var(--border-input); background: var(--surface-2);
-      color: var(--text-muted); border-radius: 999px; padding: 7px 15px;
-      font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .mp-tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+      [hidden] { display: none !important; }
+      .mp-sub { font-size: 11px; color: var(--pl-text-3); line-height: 1.6; margin-bottom: 8px; }
+      .mp-tabs { display: flex; gap: 6px; margin-bottom: 9px; }
+      .mp-tab {
+        height: 28px; padding: 0 10px; border: 1px solid var(--pl-line-2); border-bottom: 2px solid var(--pl-line-2);
+        border-radius: 2px; background: var(--pl-surface); color: var(--pl-text-2);
+        font-family: var(--pl-font-pixel); font-size: 10px; cursor: pointer;
+      }
+      .mp-tab.on { background: var(--pl-gold); border-color: #8f5c0d; border-bottom-color: #8f5c0d; color: var(--pl-gold-ink); }
+      .mp-list { display: flex; flex-direction: column; gap: 6px; }
+      .mp-row {
+        display: flex; align-items: center; gap: 10px; padding: 8px;
+        background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 2px;
+      }
+      .mp-row canvas {
+        width: 46px; height: 46px; flex: none; border: 1px solid var(--pl-line-2);
+        border-radius: 2px; image-rendering: pixelated; background: #2b3350;
+      }
+      .mp-body { flex: 1; min-width: 0; }
+      .mp-body b { display: block; font-size: 12px; color: var(--pl-text); font-weight: 600; }
+      .mp-body span { display: block; font-size: 10px; color: var(--pl-text-3); margin-top: 2px; line-height: 1.5; }
+      .mp-body .why { color: var(--pl-text-2); }
+      .mp-body .auto { color: var(--pl-red); }
+      .mp-row button {
+        flex: none; height: 28px; padding: 0 9px; border: 1px solid var(--pl-line-2);
+        border-bottom: 2px solid var(--pl-line-2); border-radius: 2px; background: var(--pl-surface);
+        color: var(--pl-text-2); font-family: var(--pl-font-pixel); font-size: 10px; cursor: pointer;
+      }
+      .mp-empty { padding: 26px 10px; text-align: center; color: var(--pl-text-3); font-size: 11px; line-height: 1.8; }
+      .mp-gate { padding: 34px 14px; text-align: center; }
+      .mp-gate .ico { font-size: 30px; }
+      .mp-gate h2 { margin: 10px 0 6px; font-family: var(--pl-font-pixel); font-size: 15px; font-weight: 400; color: var(--pl-text); }
+      .mp-gate p { margin: 0; font-size: 11px; color: var(--pl-text-3); line-height: 1.7; }
 
-    .mp-list { padding: 8px 16px 30px; }
-    .mp-row {
-      display: flex; align-items: center; gap: 12px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; margin-bottom: 10px;
-    }
-    .mp-row canvas {
-      width: 52px; height: 52px; flex: none; border-radius: 9px;
-      image-rendering: pixelated; background: var(--art-bg);
-    }
-    .mp-body { flex: 1; min-width: 0; }
-    .mp-body b { display: block; font-size: 14px; color: var(--text); font-weight: 700; }
-    .mp-body span { display: block; font-size: 11.5px; color: var(--text-faint); margin-top: 3px; line-height: 1.5; }
-    .mp-body .why { color: var(--text-muted); }
-    .mp-body .auto { color: #c0392b; font-weight: 700; }
-    .mp-row button {
-      flex: none; border: 1px solid #cbe6d4; background: #e8f5ec; color: #2f6b3f;
-      border-radius: 999px; padding: 7px 13px;
-      font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
-    }
-    .mp-empty { text-align: center; color: var(--text-faint); font-size: 13px; padding: 40px 20px; line-height: 1.8; }
-    .mp-gate { text-align: center; padding: 60px 24px; }
-    .mp-gate .ico { font-size: 40px; }
-    .mp-gate h2 { margin: 14px 0 6px; font-size: 18px; color: var(--text); }
-    .mp-gate p { margin: 0; font-size: 13px; color: var(--text-faint); line-height: 1.7; }
   `,
-
   template: `
-    <div class="page">
-      <div class="mp-head">
-        <h1><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 2h16v2H4zM2 4h2v10H2zm18 0h2v10h-2zM4 14h2v2H4zm2 2h2v2H6zm4 4h4v2h-4zm10-6h-2v2h2zm-2 2h-2v2h2zm-2 2h-2v2h2zm-6 0H8v2h2z"/> </svg>  审核记录</h1>
-        <div class="sub" id="mpSub">加载中…</div>
-      </div>
-      <div class="mp-tabs" id="mpTabs" hidden>
-        <button class="mp-tab on" data-tab="mine" type="button">我下架的</button>
-        <button class="mp-tab" data-tab="all" type="button">全部</button>
-      </div>
-      <div class="mp-list" id="mpList"></div>
+    <div class="gp-wrap mod-wrap">
+      <header class="gp-top">
+        <router-link class="gp-back" to="/workshop">‹ 工坊</router-link>
+        <div class="gp-title-wrap">
+          <h1 class="gp-title">审核记录</h1>
+          <span class="gp-en">MOD LOG</span>
+        </div>
+      </header>
+
+      <section class="gp-panel">
+        <div class="gp-panel-head">
+          <span class="gp-panel-title">下架记录</span>
+          <span class="gp-panel-en">RECORDS</span>
+        </div>
+        <div class="gp-panel-body">
+          <div class="mp-sub" id="mpSub">加载中…</div>
+          <div class="mp-tabs" id="mpTabs" hidden>
+            <button class="mp-tab on" data-tab="mine" type="button">我下架的</button>
+            <button class="mp-tab" data-tab="all" type="button">全部</button>
+          </div>
+          <div class="mp-list" id="mpList"></div>
+        </div>
+      </section>
     </div>
   `,
-
   async mounted() {
     const $ = (id) => document.getElementById(id)
     const sub = $('mpSub')

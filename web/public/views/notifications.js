@@ -5,87 +5,53 @@ export default {
   name: 'notifications',
   title: '通知',
   css: `
-      .ntf-page {
-        min-height: 100vh;
-        padding: 14px 14px calc(96px + env(safe-area-inset-bottom, 0px));
-        max-width: 560px;
-        margin: 0 auto;
-      }
-      .ntf-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
-      }
-      .ntf-back {
-        font-size: 14px;
-        color: var(--text-muted2);
-        text-decoration: none;
-      }
-      .ntf-title { font-size: 18px; font-weight: 800; color: var(--text); }
-      .ntf-sum { margin: 0 2px 12px; font-size: 13px; color: var(--text-muted2); }
-      .ntf-sum b { color: var(--text); }
-      .ntf-list { display: flex; flex-direction: column; gap: 10px; }
+
+      [hidden] { display: none !important; }
+      .ntf-sum { font-size: 11px; color: var(--pl-text-3); line-height: 1.6; margin-bottom: 8px; }
+      .ntf-sum b { font-family: var(--pl-font-pixel); font-weight: 400; color: var(--pl-gold); }
+      .ntf-list { display: flex; flex-direction: column; gap: 6px; }
       .ntf-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 12px 13px;
-        box-shadow: 0 2px 10px var(--shadow2, rgba(0, 0, 0, 0.05));
-        text-decoration: none;
-        color: inherit;
+        display: flex; align-items: flex-start; gap: 9px; padding: 9px 10px;
+        background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 2px;
+        text-decoration: none; color: inherit;
       }
-      .ntf-item.unread {
-        border-color: var(--accent, #5b8def);
-        background: var(--surface-2);
-      }
-      .ntf-item:active { transform: scale(0.995); }
+      .ntf-item.unread { border-color: var(--pl-gold); background: var(--pl-gold-soft); }
       .ntf-ico {
-        flex: none;
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 16px;
-        background: var(--surface-2);
-        border: 1px solid var(--border);
+        flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+        background: var(--pl-surface); border: 1px solid var(--pl-line); border-radius: 2px;
+        font-family: var(--pl-font-pixel); font-size: 12px; color: var(--pl-text-2);
       }
-      .ntf-item.unread .ntf-ico { background: rgba(91, 141, 239, 0.12); border-color: rgba(91, 141, 239, 0.35); }
       .ntf-main { flex: 1; min-width: 0; }
-      .ntf-text { font-size: 14px; line-height: 1.55; color: var(--text); word-break: break-word; }
-      .ntf-time { display: block; margin-top: 4px; font-size: 12px; color: var(--text-faint, #9aa3b2); }
-      .ntf-dot {
-        flex: none;
-        width: 8px;
-        height: 8px;
-        margin-top: 7px;
-        border-radius: 50%;
-        background: var(--accent, #5b8def);
-      }
-      .ntf-empty {
-        margin-top: 30%;
-        text-align: center;
-        font-size: 14px;
-        line-height: 2;
-        color: var(--text-muted2);
-      }
-      .ntf-empty a { color: var(--accent, #5b8def); font-weight: 700; }
-    `,
+      .ntf-text { display: block; font-size: 12px; line-height: 1.55; color: var(--pl-text); word-break: break-word; }
+      .ntf-time { display: block; margin-top: 3px; font-size: 10px; color: var(--pl-text-3); }
+      .ntf-dot { flex: none; width: 7px; height: 7px; margin-top: 6px; background: var(--pl-gold); }
+      .ntf-empty { padding: 26px 8px; text-align: center; font-size: 11px; line-height: 1.9; color: var(--pl-text-3); }
+      .ntf-empty a { color: var(--pl-gold); font-family: var(--pl-font-pixel); font-size: 11px; text-decoration: none; }
+
+  `,
   template: `
-    <div class="ntf-page">
-      <div class="ntf-head">
-        <router-link class="ntf-back" to="/mine">← 我的</router-link>
-        <div class="ntf-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M9 2h6v2H9zM7 4h2v2H7zm8 0h2v2h-2zM5 6h2v7H5zm12 0h2v7h-2zM3 13h2v4H3zm16 0h2v4h-2z"/> <path d="M3 15h18v2H3zm5 3h2v2H8zm6 0h2v2h-2zm-4 2h4v2h-4z"/> </svg>  通知</div>
+    <div class="gp-wrap ntf-page">
+      <header class="gp-top">
+        <router-link class="gp-back" to="/workshop">‹ 工坊</router-link>
+        <div class="gp-title-wrap">
+          <h1 class="gp-title">通知</h1>
+          <span class="gp-en">NOTICES</span>
+        </div>
         <button class="lw-refresh" id="ntfRefresh" type="button" data-label="刷新"></button>
-      </div>
-      <div class="ntf-sum" id="ntfSum">正在读取…</div>
-      <div class="ntf-list" id="ntfList"></div>
-    </div>`,
+      </header>
+
+      <section class="gp-panel">
+        <div class="gp-panel-head">
+          <span class="gp-panel-title">站内通知</span>
+          <span class="gp-panel-en">INBOX</span>
+        </div>
+        <div class="gp-panel-body">
+          <div class="ntf-sum" id="ntfSum">正在读取…</div>
+          <div class="ntf-list" id="ntfList"></div>
+        </div>
+      </section>
+    </div>
+  `,
   mounted() {
     const $ = (id) => document.getElementById(id)
     const token = () => {

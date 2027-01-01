@@ -5,254 +5,141 @@ import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 �
 export default {
   name: 'avatar',
   title: '画头像',
-  css: `
-      .av-page {
-        min-height: 100vh;
-        padding: 8px 14px calc(30px + env(safe-area-inset-bottom, 0px));
-        max-width: 520px;
-        margin: 0 auto;
-      }
-      .av-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 8px;
-      }
-      /* ---------- 当前头像 + 一键切换 ---------- */
+  css: `      [hidden] { display: none !important; }
       .av-cur {
-        display: flex; align-items: center;
-        background: var(--surface); border: 1px solid var(--border);
-        border-radius: 14px; padding: 11px; margin-bottom: 10px;
+        display: flex; align-items: center; gap: 9px;
+        padding: 8px 9px; background: var(--pl-bg);
+        border: 1px solid var(--pl-line); border-radius: 2px;
       }
       .av-cur-cv {
         width: 44px; height: 44px; flex: none; image-rendering: pixelated;
-        border-radius: 10px; background: var(--surface-2); display: block;
+        border-radius: 2px; border: 1px solid var(--pl-line-2); background: #2b3350; display: block;
       }
-      .av-cur-mid { flex: 1; min-width: 0; margin: 0 10px; }
-      .av-cur-t { font-size: 13px; color: var(--text-muted); }
-      .av-cur-t b { color: var(--text); font-weight: 800; }
-      .av-cur-s { font-size: 11px; color: var(--text-faint); line-height: 1.6; margin-top: 2px; }
+      .av-cur-mid { flex: 1; min-width: 0; }
+      .av-cur-t { font-size: 12px; color: var(--pl-text-2); line-height: 1.5; }
+      .av-cur-t b { color: var(--pl-text); font-weight: 600; }
+      .av-cur-s { font-size: 10px; color: var(--pl-text-3); line-height: 1.55; margin-top: 2px; }
       .av-switch {
-        flex: none; border: 1px solid var(--border-input); background: var(--surface-2);
-        color: var(--accent); border-radius: 999px; padding: 8px 13px;
-        font-size: 12px; font-weight: 800; font-family: inherit; cursor: pointer;
+        flex: none; height: 30px; padding: 0 9px; border: 1px solid var(--pl-line-2);
+        border-bottom: 2px solid var(--pl-line-2); border-radius: 2px;
+        background: var(--pl-surface); color: var(--pl-text-2);
+        font-family: var(--pl-font-pixel); font-size: 10px; cursor: pointer;
       }
+      .av-switch:active { transform: translateY(1px); border-bottom-width: 1px; }
       .av-switch[disabled] { opacity: .5; cursor: default; }
 
-      .av-back {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 14px;
-        color: var(--text-muted2);
-        text-decoration: none;
-      }
-      .av-title { font-size: 18px; font-weight: 800; color: var(--text); }
-
       .av-cost {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 11px 13px;
-        margin-bottom: 10px;
-        font-size: 13px;
-        line-height: 1.7;
-        color: var(--text-muted);
+        background: var(--pl-bg); border: 1px solid var(--pl-line); border-left: 3px solid var(--pl-gold);
+        border-radius: 2px; padding: 8px 10px; margin-bottom: 10px;
+        font-size: 11px; line-height: 1.7; color: var(--pl-text-2);
       }
-      .av-cost b { color: var(--text); }
-      .av-cost-warn {
-        border-color: #d9534f;
-        color: #d9534f;
-        font-weight: 700;
+      .av-cost b { font-family: var(--pl-font-pixel); font-weight: 400; color: var(--pl-gold); }
+      .av-cost-warn { color: var(--pl-red); font-weight: 600; }
+      .av-cost-ok { color: var(--pl-text-3); }
+
+      .av-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+      .av-mode {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+        padding: 8px 9px; border: 1px solid var(--pl-line); border-bottom: 2px solid var(--pl-line);
+        border-radius: 2px; background: var(--pl-surface); color: var(--pl-text-2);
+        text-align: left; cursor: pointer; font-family: inherit;
       }
-      .av-cost-ok { color: var(--text-faint); }
+      .av-mode b {
+        display: flex; align-items: center; gap: 5px; font-family: var(--pl-font-pixel);
+        font-size: 11px; font-weight: 400; color: var(--pl-text); line-height: 1.4;
+      }
+      .av-mode b svg { width: 14px; height: 14px; display: block; fill: currentColor; }
+      .av-mode i { font-style: normal; font-size: 9px; color: var(--pl-text-3); line-height: 1.4; }
+      .av-mode.on { border-color: var(--pl-gold); background: var(--pl-gold-soft); }
+      .av-mode.on b { color: var(--pl-text); }
+      .av-mode:active { transform: translateY(1px); border-bottom-width: 1px; }
 
       .av-stage {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 16px;
-        margin-bottom: 12px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 14px;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+        padding: 12px 8px 10px !important;
+        background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 2px;
       }
       .av-canvas {
-        width: 256px;
-        height: 256px;
-        max-width: 78vw;
-        max-height: 78vw;
-        image-rendering: pixelated;
-        touch-action: none;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-        cursor: crosshair;
-        display: block;
+        width: 240px; height: 240px; max-width: 74vw; max-height: 74vw;
+        image-rendering: pixelated; touch-action: none; display: block;
+        border: 1px solid var(--pl-line-2); border-radius: 2px; cursor: crosshair;
+        background: #2b3350;
       }
       .av-preview {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding-top: 12px;
-        border-top: 1px dashed var(--border);
-        width: 100%;
-        justify-content: center;
+        display: flex; align-items: center; gap: 10px; width: 100%; justify-content: center;
+        padding-top: 9px; border-top: 1px dashed var(--pl-line);
       }
-      .av-pv-label { font-size: 12px; color: var(--text-faint); }
-      .av-pv {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-      }
+      .av-pv-label { font-family: var(--pl-font-pixel); font-size: 9px; color: var(--pl-text-3); }
+      .av-pv { display: flex; gap: 10px; align-items: center; }
       .av-pv canvas {
-        border-radius: 9px;
-        border: 1px solid var(--border);
-        image-rendering: pixelated;
-        display: block;
+        border: 1px solid var(--pl-line-2); border-radius: 2px; background: #2b3350;
+        image-rendering: pixelated; display: block;
       }
 
-      /* 两种画法切换 */
-      .av-modes { display: flex; gap: 8px; margin-bottom: 10px; }
-      .av-mode {
-        flex: 1;
-        border: 1.5px solid var(--border-input);
-        background: var(--surface-2);
-        border-radius: 13px;
-        padding: 10px 8px;
-        font-family: inherit;
-        cursor: pointer;
-        text-align: center;
-        color: var(--text);
-      }
-      .av-mode.on {
-        border-color: var(--accent, #5b8def);
-        background: color-mix(in srgb, var(--accent, #5b8def) 10%, var(--surface));
-      }
-      .av-mode b { display: block; font-size: 14px; font-weight: 700; }
-      .av-mode i { display: block; font-size: 11px; font-style: normal; color: var(--text-faint); margin-top: 2px; }
-      .av-mode.on i { color: var(--accent, #5b8def); }
-      /* 喷漆的紧凑色板：两行，每行 9 个 */
-      .av-spray-pal {
-        display: grid;
-        grid-template-columns: repeat(9, 1fr);
-        gap: 5px;
-        width: 100%;
-        margin-bottom: 10px;
-      }
-      .av-swatch {
-        aspect-ratio: 1;
-        border-radius: 6px;
-        border: 2px solid transparent;
-        cursor: pointer;
-        padding: 0;
-      }
-      .av-swatch.on {
-        border-color: var(--text);
-        transform: scale(1.08);
-      }
-
-      .av-brush {
-        display: flex; align-items: center; gap: 9px;
-        width: 100%; margin-top: 12px;
-      }
-      .av-brush-l { font-size: 13px; color: var(--text-muted2); flex: none; }
-      .av-brush input[type='range'] { flex: 1; accent-color: var(--accent, #5b8def); }
-      .av-brush-n { font-size: 13px; font-weight: 700; width: 18px; text-align: right; flex: none; }
-
-      .av-pal {
-        display: grid;
-        grid-template-columns: repeat(8, 1fr);
-        gap: 7px;
-        width: 100%;
+      .av-pal, .av-spray-pal {
+        display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px;
+        padding: 8px !important; margin-bottom: 8px;
+        background: var(--pl-surface); border: 1px solid var(--pl-line-2); border-radius: 2px;
       }
       .av-sw {
-        aspect-ratio: 1;
-        border-radius: 8px;
-        border: 2px solid transparent;
-        cursor: pointer;
-        padding: 0;
+        width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 1px solid rgba(31, 28, 23, .18);
+        border-radius: 1px; cursor: pointer;
       }
-      .av-sw.on {
-        border-color: var(--text);
-        transform: scale(1.06);
+      .av-swatch {
+        width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 1px solid rgba(31, 28, 23, .18);
+        border-radius: 1px; cursor: pointer;
       }
-      .av-tools {
-        display: flex;
-        gap: 8px;
-        width: 100%;
-        /* 和上面的画布/色板拉开距离。之前紧贴���色板，看着像同一块 */
-        margin-top: 12px;
-      }
-      .av-tool {
-        flex: 1;
-        border: 1px solid var(--border-input);
-        background: var(--surface-2);
-        color: var(--text);
-        border-radius: 11px;
-        padding: 10px 6px;
-        font-size: 13px;
-        font-weight: 700;
-        font-family: inherit;
-        cursor: pointer;
-      }
-      .av-tool.on {
-        background: var(--accent, #5b8def);
-        color: #fff;
-        border-color: var(--accent, #5b8def);
-      }
-      .av-tool[disabled] { opacity: 0.5; cursor: default; }
+      .av-sw.on, .av-swatch.on { outline: 2px solid var(--pl-gold); outline-offset: 1px; }
 
-      .av-act {
-        display: flex;
-        gap: 9px;
-        margin-top: 14px;
+      .av-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
+      .av-tool {
+        display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 36px;
+        padding: 0 6px; border: 1px solid var(--pl-line-2); border-bottom: 3px solid var(--pl-line-2);
+        border-radius: 2px; background: var(--pl-surface); color: var(--pl-text-2);
+        font-family: var(--pl-font-pixel); font-size: 10px; cursor: pointer;
       }
+      .av-tool svg { width: 14px; height: 14px; display: block; fill: currentColor; }
+      .av-tool.on { border-color: var(--pl-gold); background: var(--pl-gold-soft); color: var(--pl-text); }
+      .av-tool:active { transform: translateY(1px); border-bottom-width: 2px; }
+
+      .av-brush {
+        display: flex; align-items: center; gap: 8px; padding: 8px 9px; margin-bottom: 8px;
+        background: var(--pl-surface); border: 1px solid var(--pl-line-2); border-radius: 2px;
+      }
+      .av-brush-l { font-family: var(--pl-font-pixel); font-size: 10px; color: var(--pl-text-2); flex: none; }
+      .av-brush input[type="range"] { flex: 1; min-width: 0; accent-color: var(--pl-gold); }
+      .av-brush-n { font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-gold); width: 18px; text-align: right; }
+
+      .av-act { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6px; margin-bottom: 8px; }
       .av-btn {
-        flex: 1;
-        border: 0;
-        border-radius: 13px;
-        padding: 13px;
-        font-size: 15px;
-        font-weight: 800;
-        font-family: inherit;
-        cursor: pointer;
-        color: #fff;
-        background: var(--accent, #5b8def);
+        height: 40px; padding: 0 10px; border: 1px solid #8f5c0d; border-bottom: 3px solid #8f5c0d;
+        border-radius: 2px; background: var(--pl-gold); color: var(--pl-gold-ink);
+        font-family: var(--pl-font-pixel); font-size: 12px; cursor: pointer;
       }
       .av-btn.ghost {
-        background: var(--surface-2);
-        color: var(--text);
-        border: 1px solid var(--border);
-        flex: 0 0 96px;
+        background: var(--pl-surface); border-color: var(--pl-line-2); color: var(--pl-text-2);
       }
-      .av-btn[disabled] {
-        opacity: 0.5;
-        cursor: not-allowed;
-        background: var(--surface-2);
-        color: var(--text-faint);
-        box-shadow: none;
-      }
-      .av-btn.ghost[disabled] { background: var(--surface-2); }
+      .av-btn[disabled] { opacity: .45; cursor: default; }
+      .av-btn.ghost[disabled] { background: var(--pl-surface); }
+      .av-btn:active { transform: translateY(1px); border-bottom-width: 2px; }
 
-      .av-note {
-        font-size: 12px;
-        line-height: 1.75;
-        color: var(--text-faint);
-        margin: 12px 2px 0;
-      }
+      .av-note { font-size: 10px; line-height: 1.75; color: var(--pl-text-3); margin: 6px 2px 0; }
     `,
   template: `
-    <div class="av-page">
-      <div class="av-head">
-        <router-link class="av-back" to="/mine">← 我的</router-link>
-        <div class="av-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/> <path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/> </svg>  画头像</div>
+    <div class="gp-wrap av-wrap">
+      <header class="gp-top">
+        <router-link class="gp-back" to="/workshop">‹ 工坊</router-link>
+        <div class="gp-title-wrap">
+          <h1 class="gp-title">画头像</h1>
+          <span class="gp-en">AVATAR DESK</span>
+        </div>
         <button class="lw-refresh" id="avRefresh" type="button" data-label="刷新"></button>
-      </div>
+      </header>
       <div id="avBody">
         <div class="av-cost">正在读取…</div>
       </div>
-    </div>`,
+    </div>
+  `,
   mounted() {
     const $ = (id) => document.getElementById(id)
     const SIZE = 16
@@ -413,11 +300,14 @@ export default {
       const costHtml = enough
         ? '保存一次花 <b>' + cost + '</b> 个像素币，你现在有 <b>' + balance + '</b> 个。<b>每改一次都要再花</b>，画坏了重来也得付。'
         : '<span class="av-cost-warn">' + (mode === 'spray' ? '像素喷漆' : '像素画') + '要 ' + cost +
-          ' 个像素币，你只有 ' + balance + ' 个，还差 ' + (cost - balance) + ' 个。</span> 去「我的」签到攒一攒吧。'
+          ' 个像素币，你只有 ' + balance + ' 个，还差 ' + (cost - balance) + ' 个。</span> 去「工坊」签到攒一攒吧。'
       $('avBody').innerHTML =
         /* 当前头像 + 一键切换。
            换默认头像和换回自绘都是免费的，而且**自己画的那张一直留着** ——
            老版本的「恢复默认」是直接把画删掉，现在不会了。 */
+        '<section class="gp-panel">' +
+        '<div class="gp-panel-head"><span class="gp-panel-title">当前头像</span><span class="gp-panel-en">CURRENT AVATAR</span></div>' +
+        '<div class="gp-panel-body">' +
         '<div class="av-cur">' +
         '<canvas class="av-cur-cv" id="avCurCv"></canvas>' +
         '<div class="av-cur-mid">' +
@@ -434,40 +324,47 @@ export default {
             (useDefault ? '换回我画的' : '换成默认头像') + '</button>'
           : '') +
         '</div>' +
+        '</div></section>' +
         '<div class="av-cost">' + costHtml + '</div>' +
         '<div class="av-modes" id="avModes">' +
         '<button class="av-mode' + (mode === 'pixel' ? ' on' : '') + '" type="button" data-mode="pixel">' +
-  '<b><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/> <path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/> </svg> 像素画</b><i>16×16 逐格涂 · ' + COSTS.pixel + ' </i></button>' +
+        '<b>' +
+        '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/><path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/></svg>' +
+        '16×16 像素画</b><i>逐格涂 · 每次 ' + COSTS.pixel + ' 像素币</i></button>' +
         '<button class="av-mode' + (mode === 'spray' ? ' on' : '') + '" type="button" data-mode="spray">' +
-  '<b> 像素喷漆</b><i>64×64 自由喷 · ' + COSTS.spray + ' </i></button>' +
+        '<b>64×64 像素喷漆</b><i>自由喷 · 每次 ' + COSTS.spray + ' 像素币</i></button>' +
         '</div>' +
-        '<div class="av-stage">' +
+        '<section class="gp-panel">' +
+        '<div class="gp-panel-head"><span class="gp-panel-title">画布</span><span class="gp-panel-en">CANVAS</span><span class="gp-panel-r">16×16</span></div>' +
+        '<div class="gp-panel-body av-stage">' +
         '<canvas class="av-canvas" id="avCanvas"' + (mode === 'spray' ? ' hidden' : '') + '></canvas>' +
         '<canvas class="av-canvas" id="sprayCanvas"' + (mode === 'spray' ? '' : ' hidden') + '></canvas>' +
         '<div class="av-preview">' +
         '<span class="av-pv-label">效果</span>' +
         '<span class="av-pv"><canvas id="pv32"></canvas><canvas id="pv16"></canvas></span>' +
-        '</div></div>' +
+        '</div></div></section>' +
         (mode === 'spray'
           ? '<div class="av-spray-pal" id="avPal"></div>' +
             '<div class="av-tools">' +
-  '<button class="av-tool" type="button" id="sprayUndo">↩ 撤销</button>' +
-  '<button class="av-tool' + (sprayMirror ? ' on' : '') + '" type="button" id="sprayMirror"> 镜像</button>' +
+            '<button class="av-tool" type="button" id="sprayUndo">↩ 撤销</button>' +
+            '<button class="av-tool' + (sprayMirror ? ' on' : '') + '" type="button" id="sprayMirror">镜像</button>' +
             '</div>' +
             '<div class="av-brush"><span class="av-brush-l">笔刷</span>' +
             '<input id="sprayBrush" type="range" min="1" max="8" step="1" value="' + (spray ? spray.getBrush() : 3) + '" aria-label="笔刷大小">' +
             '<span class="av-brush-n" id="sprayBrushNum">' + (spray ? spray.getBrush() : 3) + '</span></div>'
           : '<div class="av-pal" id="avPal"></div>' +
             '<div class="av-tools">' +
-            '<button class="av-tool' + (tool === 'pen' ? ' on' : '') + '" type="button" data-tool="pen"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M4 16H6V18H8V20H10V22H2V14H4V16ZM12 20H10V18H12V20ZM14 18H12V16H14V18ZM10 16H8V14H10V16ZM16 16H14V14H16V16ZM6 14H4V12H6V14ZM12 14H10V12H12V14ZM18 14H16V12H18V14ZM8 12H6V10H8V12ZM14 12H12V10H14V12ZM20 12H18V10H20V12ZM10 10H8V8H10V10ZM18 10H16V8H18V10ZM22 10H20V8H22V10ZM12 8H10V6H12V8ZM16 8H14V6H16V8ZM20 8H18V6H20V8ZM14 6H12V4H14V6ZM18 6H16V4H18V6ZM16 4H14V2H16V4Z"/></svg>  画笔</button>' +
-  '<button class="av-tool' + (tool === 'eraser' ? ' on' : '') + '" type="button" data-tool="eraser"> 橡皮</button>' +
-  '<button class="av-tool' + (tool === 'mirror' ? ' on' : '') + '" type="button" data-tool="mirror"> 镜像</button>' +
+            '<button class="av-tool' + (tool === 'pen' ? ' on' : '') + '" type="button" data-tool="pen">' +
+            '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M4 16H6V18H8V20H10V22H2V14H4V16ZM12 20H10V18H12V20ZM14 18H12V16H14V18ZM10 16H8V14H10V16ZM16 16H14V14H16V16ZM6 14H4V12H6V14ZM12 14H10V12H12V14ZM18 14H16V12H18V14ZM8 12H6V10H8V12ZM14 12H12V10H14V12ZM20 12H18V10H20V12ZM10 10H8V8H10V10ZM18 10H16V8H18V10ZM22 10H20V8H22V10ZM12 8H10V6H12V8ZM16 8H14V6H16V8ZM20 8H18V6H20V8ZM14 6H12V4H14V6ZM18 6H16V4H18V6ZM16 4H14V2H16V4Z"/></svg>' +
+            '画笔</button>' +
+            '<button class="av-tool' + (tool === 'eraser' ? ' on' : '') + '" type="button" data-tool="eraser">橡皮</button>' +
+            '<button class="av-tool' + (tool === 'mirror' ? ' on' : '') + '" type="button" data-tool="mirror">镜像</button>' +
             '</div>') +
         '<div class="av-act">' +
         '<button class="av-btn ghost" type="button" id="avClear">清空</button>' +
         '<button class="av-btn" type="button" id="avSave">保存头像</button>' +
         '</div>' +
-        '<p class="av-note">用手指或鼠标在格子上涂。16×16 很小，画不出细节，建议只做几块色块。<br />头像会显示在社区里你发布的每幅作品上。</p>'
+        '<p class="av-note">用手指或鼠标在格子上涂。16×16 很小，画不出细节，建议只做几块色块。<br />头像会显示在展厅里你发布的每幅作品上。</p>'
 
       /* 两种画法都要能选颜色：像素画用大方格 .av-sw，
          喷漆用紧凑色板 .av-swatch，但都是同一份 PALETTE 和同一个 color 状态。 */

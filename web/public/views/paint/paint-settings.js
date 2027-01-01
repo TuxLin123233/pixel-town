@@ -12,6 +12,7 @@
  */
 
 import { LAYOUTS, FEATURES } from '../settings/settings-constants.js'
+import { featureEnabled, setFeatureEnabled, hasTool, unlockTool, toolMeta, priceText, onUnlockChange } from '../../lw-unlock.js'
 
 export function initPaintSettings(refresh) {
   const btn = document.getElementById('paintSetBtn')
@@ -21,6 +22,15 @@ export function initPaintSettings(refresh) {
   const featBox = document.getElementById('psFeat')
   const darkSwitch = document.getElementById('paintDarkSwitch')
   if (!btn || !overlay) return
+
+  function toast(msg) {
+    const el = document.getElementById('toast')
+    if (!el) return
+    el.textContent = msg
+    el.classList.add('show')
+    clearTimeout(toast._t)
+    toast._t = setTimeout(() => el.classList.remove('show'), 2200)
+  }
 
   const readFlag = (key, def) => {
     try {
@@ -63,32 +73,65 @@ export function initPaintSettings(refresh) {
     })
   }
 
-  /* ---------- 进阶功能开关（默认都关） ---------- */
-  if (featBox) {
+  /* ---------- 进阶功能（需在工坊工具柜解锁，未解锁只能看到价格） ---------- */
+  function renderFeats() {
+    if (!featBox) return
     featBox.innerHTML = ''
     FEATURES.forEach((F) => {
-      const row = document.createElement('label')
-      row.className = 'ps-row'
+      const owned = hasTool(F.key)
+      const row = document.createElement('div')
+      row.className = 'ps-row feat-row' + (owned ? '' : ' locked')
       const body = document.createElement('span')
       body.className = 'ps-row-body'
       const b = document.createElement('b')
-      b.textContent = F.label
+      b.innerHTML = F.label + (owned ? '' : '<span class="feat-lock-tag">未解锁</span>')
       const i = document.createElement('i')
       i.textContent = F.desc || ''
       body.append(b, i)
-      const sw = document.createElement('input')
-      sw.type = 'checkbox'
-      sw.className = 'switch'
-      sw.setAttribute('role', 'switch')
-      sw.checked = readFlag('lw-feat-' + F.key, false)
-      sw.addEventListener('change', () => {
-        writeFlag('lw-feat-' + F.key, sw.checked)
-        if (typeof refresh === 'function') refresh()
-        if (window.sfx) window.sfx('tick')
-      })
-      row.append(body, sw)
+      if (owned) {
+        const sw = document.createElement('input')
+        sw.type = 'checkbox'
+        sw.className = 'switch'
+        sw.setAttribute('role', 'switch')
+        sw.checked = featureEnabled(F.key)
+        sw.addEventListener('change', () => {
+          setFeatureEnabled(F.key, sw.checked)
+          if (typeof refresh === 'function') refresh()
+          if (window.sfx) window.sfx('tick')
+        })
+        row.append(body, sw)
+      } else {
+        const meta = toolMeta(F.key)
+        const lockBtn = document.createElement('button')
+        lockBtn.type = 'button'
+        lockBtn.className = 'feat-lock-btn'
+        lockBtn.textContent = priceText(meta) || '需解锁'
+        lockBtn.addEventListener('click', async () => {
+          const curName = meta && meta.currency === 'pixel' ? '像素币' : '星币'
+          const ok = await lwConfirm(
+            '解锁「' + F.label + '」要 ' + (meta ? meta.price : '?') + ' ' + curName + '，解锁后就能在画室使用。\n\n要现在解锁吗？'
+          )
+          if (!ok) return
+          const res = await unlockTool(F.key)
+          if (!res.ok) {
+            toast(res.error || '解锁失败')
+            return
+          }
+          if (window.sfx) window.sfx('save')
+          toast('「' + F.label + '」解锁好了，已经帮你打开')
+          renderFeats()
+          if (typeof refresh === 'function') refresh()
+          window.dispatchEvent(new CustomEvent('lw-wallet-changed'))
+          window.dispatchEvent(new CustomEvent('lw-dust-changed'))
+        })
+        row.append(body, lockBtn)
+      }
       featBox.appendChild(row)
     })
+  }
+  if (featBox) {
+    renderFeats()
+    onUnlockChange(renderFeats)
   }
 
   /* ---------- 深色模式 ---------- */

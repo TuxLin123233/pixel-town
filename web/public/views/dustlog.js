@@ -5,71 +5,59 @@ export default {
   name: 'dustlog',
   title: '像素币明细',
   css: `
-      .dl-page {
-        min-height: 100vh;
-        padding: 14px 14px calc(96px + env(safe-area-inset-bottom, 0px));
-        max-width: 560px;
-        margin: 0 auto;
-      }
-      .dl-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
-      }
-      .dl-back { font-size: 14px; color: var(--text-muted2); text-decoration: none; }
-      .dl-title { font-size: 18px; font-weight: 800; color: var(--text); }
-      .dl-bal {
-        margin: 0 2px 12px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 14px 16px;
-        display: flex;
-        align-items: baseline;
-        gap: 8px;
-        box-shadow: 0 2px 10px var(--shadow2, rgba(0, 0, 0, 0.05));
-      }
-      .dl-bal .lab { font-size: 13px; color: var(--text-muted2); }
-      .dl-bal .num { font-size: 24px; font-weight: 800; color: var(--accent, #5b8def); }
-      .dl-bal .sub { margin-left: auto; font-size: 12px; color: var(--text-faint, #9aa3b2); }
-      .dl-list { display: flex; flex-direction: column; gap: 8px; }
+
+      [hidden] { display: none !important; }
+      .dl-bal-body { display: flex; align-items: baseline; gap: 6px; padding: 12px 10px; }
+      .dl-bal-num { font-family: var(--pl-font-pixel); font-size: 26px; line-height: 1; color: var(--pl-gold); }
+      .dl-bal-lab { font-size: 11px; color: var(--pl-text-3); }
+      .dl-list { display: flex; flex-direction: column; gap: 5px; }
       .dl-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 11px 14px;
+        display: flex; align-items: center; gap: 10px; padding: 8px 9px;
+        background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 2px;
       }
-      .dl-reason { flex: 1; min-width: 0; font-size: 14px; color: var(--text); }
-      .dl-time { display: block; font-size: 12px; color: var(--text-faint, #9aa3b2); margin-top: 2px; }
-      .dl-amt { flex: none; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
-      .dl-amt.in { color: var(--accent, #5b8def); }
-      .dl-amt.out { color: var(--text-muted2); }
-      .dl-empty {
-        margin-top: 30%;
-        text-align: center;
-        font-size: 14px;
-        line-height: 2;
-        color: var(--text-muted2);
-      }
-    `,
+      .dl-reason { flex: 1; min-width: 0; font-size: 12px; color: var(--pl-text); line-height: 1.5; }
+      .dl-time { display: block; font-size: 10px; color: var(--pl-text-3); margin-top: 2px; }
+      .dl-amt { flex: none; font-family: var(--pl-font-pixel); font-size: 14px; font-variant-numeric: tabular-nums; }
+      .dl-amt.in { color: var(--pl-gold); }
+      .dl-amt.out { color: var(--pl-text-3); }
+      .dl-empty { padding: 30px 8px; text-align: center; font-size: 11px; line-height: 1.9; color: var(--pl-text-3); }
+      .dl-empty a { color: var(--pl-gold); font-family: var(--pl-font-pixel); font-size: 11px; text-decoration: none; }
+
+  `,
   template: `
-    <div class="dl-page">
-      <div class="dl-head">
-        <router-link class="dl-back" to="/mine">← 我的</router-link>
-        <div class="dl-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M6 2h14v2H6zm0 18h14v2H6zM20 4h2v16h-2zM4 4h2v16H4z"/> <path d="M2 7h6v2H2zm0 4h6v2H2zm0 4h6v2H2zM16 4h2v16h-2z"/> </svg>  像素币明细</div>
+    <div class="gp-wrap dl-page">
+      <header class="gp-top">
+        <router-link class="gp-back" to="/workshop">‹ 工坊</router-link>
+        <div class="gp-title-wrap">
+          <h1 class="gp-title">像素币明细</h1>
+          <span class="gp-en">PIXEL LEDGER</span>
+        </div>
         <button class="lw-refresh" id="dlRefresh" type="button" data-label="刷新"></button>
-      </div>
-      <div class="dl-bal" id="dlBal">
-        <span class="lab">当前余额</span>
-        <span class="num" id="dlBalNum">—</span>
-        <span class="sub">只显示最近 50 笔</span>
-      </div>
-      <div class="dl-list" id="dlList"></div>
-    </div>`,
+      </header>
+
+      <section class="gp-panel" id="dlBal">
+        <div class="gp-panel-head">
+          <span class="gp-panel-title">当前余额</span>
+          <span class="gp-panel-en">BALANCE</span>
+          <span class="gp-panel-r">最近 50 笔</span>
+        </div>
+        <div class="dl-bal-body">
+          <span class="dl-bal-num" id="dlBalNum">—</span>
+          <span class="dl-bal-lab">像素币</span>
+        </div>
+      </section>
+
+      <section class="gp-panel">
+        <div class="gp-panel-head">
+          <span class="gp-panel-title">账目</span>
+          <span class="gp-panel-en">LEDGER</span>
+        </div>
+        <div class="gp-panel-body">
+          <div class="dl-list" id="dlList"></div>
+        </div>
+      </section>
+    </div>
+  `,
   mounted() {
     const $ = (id) => document.getElementById(id)
     const token = () => {

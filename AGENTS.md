@@ -16,7 +16,7 @@
 
 像素小镇是挂在 **Cloudflare Pages** 上的像素画创作社区：**Vue 3 全局构建（无打包）+ Pages Functions + Cloudflare KV**，另有 ESP32-C3 灯板硬件（已停更，仅存档）。
 线上 `https://light-field.pages.dev`；**push 到 `main` 即部署**（无法在本地验证部署结果）。
-2027-01 起从社区转向**接委托作画的站内游戏**：设计规范已定，**站内代码尚未按新规范动工**（见 §7）。
+2027-01 起已改为**接委托作画的站内游戏**（四舱门 + 工牌 + 星币/像素币 + 解锁）：设计规范与站内代码均已落地，最新状态见 §7。
 
 ## 2. 目录地图（按需进入）
 
@@ -65,12 +65,12 @@ node web/tools/test-gravity.cjs        # lw-gravity 物理逻辑测试
 
 ### 前端（无构建 SPA）
 
-- `index.html`：外壳 + 内联样式 + `window.__LW_VER`（当前 `'1.8.0'`）。**`404.html` 必须与 `index.html` 完全一致**（`cp index.html 404.html`）。
-- `app.js`：Vue Router 路由表（约 40 条）→ `loadView('x')` 动态 import `views/x.js`，把该视图 `css` 注入 `#view-style`；`withAutoCleanup()` 自动回收视图的定时器/全局监听；底部导航 `NAV_ITEMS`（**目前仍是旧的 画板/社区/小镇/数据/我的**，新四舱门未实施）；`PUBLIC_PATHS = ['/login','/terms','/copyright','/faq','/changelog','/paint','/gallery','/stats','/u']` 允许游客进入，写操作由各视图引导登录并带 `next`；`window.__lwRouter` 供视图跳转。
+- `index.html`：外壳 + 内联样式 + `window.__LW_VER`（当前 `'1.14.0'`）。**`404.html` 必须与 `index.html` 完全一致**（`cp index.html 404.html`）。
+- `app.js`：Vue Router 路由表（约 40 条）→ `loadView('x')` 动态 import `views/x.js`，把该视图 `css` 注入 `#view-style`；`withAutoCleanup()` 自动回收视图的定时器/全局监听；底部导航四扇舱门 `NAV_ITEMS`（画室/委托/展厅/工坊）+ 顶部深墨驻站 HUD；`PUBLIC_PATHS = ['/login','/terms','/copyright','/faq','/changelog','/paint','/gallery','/commission','/stats','/u']` 允许游客进入，写操作由各视图引导登录并带 `next`；`window.__lwRouter` 供视图跳转。
 - 视图模块：`views/*.js` 导出 `{ name, title, css, template, mounted() }`。超大视图拆成 `*-styles.js` / `*-template.js` / `*-constants.js`（拆分规则见 `web/README.md`：搬代码不改逻辑；`const` 必须纯字面量且只读）。
 - 样式顺序：`site.css → detail.css → pixel-font.css → pl-tokens.css → pl-ui.css`。V2 规则：变量只认 `--pl-*`（`pl-tokens.css`）；视图 V2 层是 `旧样式 + '\n' + 新层` 覆盖；`pl-v2-ensure.js` 在入口顶部 import，给缺 V2 样式的旧 HTML 自愈；`pl-ui.css` 末尾是全局映射 + V2 动效层 + `prefers-reduced-motion`。
 - 通用件：`lw-dust.js`（光尘账本，将来改名像素币）、`lw-pxicon.js`（自绘像素图标；默认档位已改回 `std`）、`lw-sfx.js`、`lw-gravity.js`、`lw-thumb.js`、`lw-dialog.js`、`lw-workmenu.js` 等。
-- Service Worker `sw.js`：`VERSION`（当前 `lw-v1.26.1`）+ `SHELL` 预缓存清单；策略：`/api/` 只走网络；导航/JS/CSS 网络优先缓存兜底；静态图标缓存优先。**新增任何静态 JS/CSS 都要加进 `SHELL` 并升 `VERSION`**。
+- Service Worker `sw.js`：`VERSION`（当前 `lw-v1.32.0`）+ `SHELL` 预缓存清单；策略：`/api/` 只走网络；导航/JS/CSS 网络优先缓存兜底；静态图标缓存优先。**新增任何静态 JS/CSS 都要加进 `SHELL` 并升 `VERSION`**。
 
 ### 后端（Pages Functions）
 
@@ -124,9 +124,10 @@ node web/tools/test-gravity.cjs        # lw-gravity 物理逻辑测试
 6. **展厅**：`gallery-template.js` 标题改「展厅」，本周大赛/佳作展示/投票按钮用 CSS 隐藏（模板节点与 JS 逻辑仍在，后续可删干净）。
 7. **UI 第二轮（按设计稿重做画室 / 展厅 / 工坊）**：全局顶栏改为深墨「驻站 HUD」（`app.js` + `pl-ui.css`）；画室外壳 `paint/paint-game-styles.js` + 模板 gp-head/委托条（色板与绘画工具按设计稿 `tray-row` 左右并排：`.studio-trays`，左色板 1.15 / 右工具 3 列）（暗色显示器框、色板托盘、键帽工具、金色发布）；展厅 `gallery/gallery-game-styles.js` + 模板「陈列廊」抬头/驻站画师标题（木框画作 + 白铭牌，隐藏比赛/佳作/投票）；工坊模板重写为报到条 + 工具槽 + 涂装托盘 + 抽屉一行（取消重复个人卡，旧 id 藏 `.ws-hidden`）。SW 1.28.0 / `__LW_VER` 1.10.0。
 8. **像素游戏弹窗层（全站统一）**：`pl-ui.css` 末尾追加像素弹窗层（1px 线框 + 浅硬投影 + 深墨终端头 + 金线 + 键帽按钮；**设计红线：禁止 2px 以上黑粗边**），覆盖 toast、展厅/画室全部 overlay、聊天小弹层等；`lw-dialog.js` 确认框重写为「站内终端」像素弹窗（默认图标改为像素符号），`lw-workmenu.js` 作品菜单、`lw-fx.js` 快捷键面板同风格；工坊解锁改用 `lwConfirm`（不再 window.confirm）。SW 1.29.0 / `__LW_VER` 1.11.0。
-9. **旧 HTML 推倒重写（进行中，用户要求 HTML 结构本身也换掉，禁止只堆 CSS）**：已完成 **画师主页 → 画师档案**（`views/user/user-template.js` + `user-styles.js` 全部重写：站内抬头/驻站画师证/三格账本/键帽操作/木框作品墙；`user.js` 补 `uCrewNo`、整卡点击与 `/gallery?t=` 兜底）与 **作品详情 → 展品卡**（`gallery-template.js` 预览弹层重写为 展台+铭牌+键帽操作+用色+留言板；`gallery-game-styles.js` 末尾新样式；全部旧 id 保留）。**待继续**：设置、聊天、排行、任务、信箱、通知、成就、头像、像素币账单、审核/后台、登录、静态文案页等旧模板逐页重写。
-10. 尚未做/已知缺口：工具解锁只记录归属，尚未接进画板实际工具效果；未删 town 源文件与 API；Cloudflare Web Analytics 接入（等用户 token）；CX 3 件作品删除（需 `ADMIN_KEY`）；`lw-anim.js` 旧选择器清理、Vue 移除。
-11. **软件打包**（用户已定：**等游戏改版做完再打包**）：届时把像素小镇做成独立应用。现状已有 PWA（`manifest.webmanifest` + `sw.js` + `lw-dust.js` 的 `beforeinstallprompt`），但 manifest 的 `shortcuts` 还写着已不存在的 `/room`、文案还提「联机」，打包时一并修；候选方案 Windows/桌面 Electron（本机有 Node 无 Rust）或 Tauri（需装 Rust）、安卓 Capacitor/TWA（本机缺 Android SDK/Gradle）。
+9. **旧 HTML 推倒重写（已完成一轮，用户要求 HTML 结构本身也换掉，禁止只堆 CSS）**：已全部换为 `gp-wrap / gp-top / gp-panel` 游戏骨架并重写样式：画师档案、展品卡（上一轮）；排行、任务、通知、像素币账单（`dustlog.js`）、信箱、审核（`mod.js`）、设置（模板+样式重写）、登录、好友聊天（列表/对话头）、成就（`achieve.js` 渲染结构一并重写）、头像（`avatar.js`）、后台（`admin-template.js` + `admin-styles.js` 全部重写）、个人信息（`intro.js` 渲染结构重写）、数据页（`stats.js` 去掉旧 `statsV2Styles` 与本周主题赛）、常见问题、用户协议、版权声明、更新日志、维护页（`mod.js`）。均保留 JS 依赖 id/class 与旧逻辑兼容。聊天列表空态仍带 `lw-polish` 自动加的像素图标（`lwp-empty`），不影响功能；`views/town.js|bag.js|card.js|hotpot.js` 及 `town/` 仅为未删存档（无路由入口）。
+10. **进阶功能全部改为解锁（2027-01-01 追加）**：`functions/api/unlock.js` 的 `TOOL_CATALOG` 改为 8 件与画板 `FEATURES` 一一对应的工具（prompt 120星 / tags 160星 / mirror 200星 / image 280星 / daily 300星 / drafts 420星 / contest 18素 / anim 24素）；`public/lw-unlock.js` 为唯一状态模块（缓存 `lw-owned-tools`，开关 `lw-feat-<key>` 默认开、可在解锁后本地关闭）；画板 `feat.*` 未解锁即关闭并隐藏对应按钮/模式；设置页与画板设置抽屉的未解锁项显示 `未解锁` + 价格按钮，点击走 `lwConfirm` + `unlockTool`（不再有免费总开关）；工坊工具柜同步显示 8 件；`/api/unlock` 单测通过（星币扣费、像素币扣费、余额不足）。`mock server` 的 `/api/unlock` 预置 `owned.tools=['prompt']` 便于看锁定/已解锁两种状态。
+11. 尚未做/已知缺口：未删 town 源文件与 API（无入口存档）；Cloudflare Web Analytics 接入（等用户 token）；CX 3 件作品删除（需 `ADMIN_KEY`）；`lw-anim.js` 旧选择器清理、Vue 移除；聊天/工坊内个别历史文案仍提「社区/我的」待逐句清理；`stats-v2-styles.js` 文件保留但已不再引用。
+12. **软件打包**（用户已定：**等游戏改版做完再打包**）：届时把像素小镇做成独立应用。现状已有 PWA（`manifest.webmanifest` + `sw.js` + `lw-dust.js` 的 `beforeinstallprompt`），但 manifest 的 `shortcuts` 还写着已不存在的 `/room`、文案还提「联机」，打包时一并修；候选方案 Windows/桌面 Electron（本机有 Node 无 Rust）或 Tauri（需装 Rust）、安卓 Capacitor/TWA（本机缺 Android SDK/Gradle）。
 
 ## 8. 工作完成时怎么更新（交接模板）
 

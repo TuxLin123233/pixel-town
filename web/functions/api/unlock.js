@@ -29,14 +29,18 @@ export const THEME_CATALOG = [
   { id: 'charcoal', name: '炭', group: 'dark', currency: 'pixel', price: 10 },
 ]
 
+/* 这 8 件对应画板 / 设置里的「进阶功能」，id 与 settings-constants.js 的 FEATURES key 一一对应。
+   未解锁时对应功能在画板里不显示（题目模式、帧动画、像素相机、镜像按钮、标签、草稿槽…），
+   解锁后自动开启，之后仍可在设置里本地关闭。 */
 export const TOOL_CATALOG = [
-  { id: 'grid-guide', name: '网格辅助线', desc: '画布上多一层 4px 格线，大图对齐不再靠眼。', currency: 'star', price: 120 },
-  { id: 'mirror-brush', name: '镜像笔', desc: '画左边，右边自己长出来。对称党省一半工。', currency: 'star', price: 260 },
-  { id: 'palette-plus', name: '扩展色板', desc: '常驻色从 16 格扩到 32 格，还会记住上次用的颜色。', currency: 'star', price: 420 },
-  { id: 'layer-2', name: '草稿纸', desc: '多留一层底稿，勾完线再决定上不上色。', currency: 'star', price: 860 },
-  { id: 'frame-assist', name: '帧助手', desc: '能把上一帧半透明垫在下面，动起来不跑形。', currency: 'pixel', price: 24 },
-  { id: 'spray-plus', name: '余色喷笔', desc: '喷出来带一点颗粒层次，画星云和旧墙特别好用。', currency: 'pixel', price: 36 },
-  { id: 'stamp-kit', name: '旧站印章', desc: '信使攒下的几枚站徽印，直接盖在画上。', currency: 'pixel', price: 48 },
+  { id: 'prompt', name: '题目模式', desc: '按主题出题创作，没灵感时有人给你递个话头。', currency: 'star', price: 120 },
+  { id: 'tags', name: '作品标签', desc: '给作品加标签，方便别人在展厅里搜到。', currency: 'star', price: 160 },
+  { id: 'mirror', name: '镜像绘制', desc: '落笔自动左右对称，画头像和对称花纹省一半工。', currency: 'star', price: 200 },
+  { id: 'image', name: '像素相机', desc: '把照片一键转成像素画，再自己动手改。', currency: 'star', price: 280 },
+  { id: 'daily', name: '每日挑战', desc: '每天一个题目，画完进当天榜单。', currency: 'star', price: 300 },
+  { id: 'drafts', name: '多草稿槽', desc: '同时存 3 幅草稿，切来切去不打架。', currency: 'star', price: 420 },
+  { id: 'contest', name: '本周主题', desc: '每周一个主题赛，社区投票选最佳。', currency: 'pixel', price: 18 },
+  { id: 'anim', name: '帧动画', desc: '逐帧作画并导出循环 GIF。', currency: 'pixel', price: 24 },
 ]
 
 const unlockKey = (uid) => 'unlocks:' + uid

@@ -5,281 +5,90 @@ import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 �
 export default {
   name: 'achieve',
   title: '成就',
-  css: `
-      .ach-page {
-        min-height: 100vh;
-        padding: 14px 14px calc(96px + env(safe-area-inset-bottom, 0px));
-        max-width: 560px;
-        margin: 0 auto;
+  css: `      [hidden] { display: none !important; }
+      .ac-sum-top {
+        display: flex; align-items: baseline; justify-content: space-between;
+        font-size: 12px; color: var(--pl-text-2);
       }
-      .ach-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
+      .ac-sum-top b { font-family: var(--pl-font-pixel); font-size: 18px; font-weight: 400; color: var(--pl-text); }
+      .ac-bar {
+        height: 8px; margin: 8px 0 6px; background: var(--pl-bg);
+        border: 1px solid var(--pl-line); border-radius: 2px; overflow: hidden;
       }
-      .ach-back {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 14px;
-        color: var(--text-muted2);
-        text-decoration: none;
+      .ac-bar i { display: block; height: 100%; background: var(--pl-gold); transition: width .35s ease; }
+      .ac-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--pl-text-3); margin-bottom: 10px; }
+      .ac-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+      .ac-stat {
+        text-align: center; padding: 7px 2px; background: var(--pl-bg);
+        border: 1px solid var(--pl-line); border-radius: 2px;
       }
-      .ach-title {
-        font-size: 18px;
-        font-weight: 800;
-        color: var(--text);
+      .ac-stat b { display: block; font-family: var(--pl-font-pixel); font-size: 14px; font-weight: 400; color: var(--pl-text); line-height: 1.3; }
+      .ac-stat span { font-size: 9px; color: var(--pl-text-3); }
+      .ac-wide {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-top: 8px; padding: 7px 9px; background: var(--pl-bg);
+        border: 1px dashed var(--pl-line-2); border-radius: 2px; font-size: 11px; color: var(--pl-text-2);
       }
-      .ach-sum {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 14px;
-        margin-bottom: 12px;
-        box-shadow: 0 2px 10px var(--shadow2, rgba(0, 0, 0, 0.05));
-      }
-      .ach-bar {
-        height: 9px;
-        border-radius: 999px;
-        background: var(--surface-2);
-        overflow: hidden;
-        margin: 9px 0 7px;
-      }
-      .ach-bar i {
-        display: block;
-        height: 100%;
-        border-radius: 999px;
-        background: var(--accent, #5b8def);
-        transition: width 0.35s ease;
-      }
-      .ach-sum-top {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        font-size: 13px;
-        color: var(--text-muted2);
-      }
-      .ach-sum-top b {
-        font-size: 20px;
-        font-weight: 800;
-        color: var(--text);
-      }
-      .ach-stats {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 8px;
-        margin-top: 12px;
-      }
-      .ach-stat {
-        text-align: center;
-        padding: 8px 4px;
-        background: var(--surface-2);
-        border-radius: 10px;
-      }
-      .ach-stat b {
-        display: block;
-        font-size: 15px;
-        font-weight: 800;
-        color: var(--text);
-      }
-      .ach-stat span {
-        font-size: 11px;
-        color: var(--text-faint);
-      }
-      .ach-wide {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 8px;
-        padding: 9px 12px;
-        background: var(--surface-2);
-        border-radius: 10px;
-        font-size: 12px;
-        color: var(--text-muted);
-      }
-      .ach-wide b {
-        font-size: 15px;
-        font-weight: 800;
-        color: var(--text);
-      }
-      .ach-grp {
-        margin-bottom: 10px;
-      }
+      .ac-wide b { font-family: var(--pl-font-pixel); font-size: 13px; font-weight: 400; color: var(--pl-gold); }
+
+      .ac-grp { margin-bottom: 10px; }
+      .ac-grp:last-child { margin-bottom: 0; }
       .ach-grp-h {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 11px 13px;
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--text);
-        cursor: pointer;
-        margin-bottom: 8px;
+        width: 100%; display: flex; align-items: center; gap: 7px; padding: 8px 10px;
+        background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 2px;
+        color: var(--pl-text-2); font-family: inherit; font-size: 12px; font-weight: 600;
+        cursor: pointer; text-align: left;
       }
-      .ach-grp-n { flex: 1; text-align: left; }
-      .ach-grp-c {
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--text-faint);
-      }
-      .ach-grp-h.open .ach-grp-c { color: var(--accent, #5b8def); }
-      .ach-grp-a { color: var(--text-faint); font-size: 12px; }
-      .ach-grp-b {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        padding-left: 2px;
-      }
-      .ach-sec {
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--text-muted);
-        margin: 16px 2px 8px;
-      }
-      .ach-list {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
+      .ach-grp-h.open { border-color: var(--pl-line-2); background: var(--pl-surface); color: var(--pl-text); }
+      .ach-grp-n { flex: 1; }
+      .ach-grp-c { font-family: var(--pl-font-pixel); font-size: 10px; color: var(--pl-text-3); }
+      .ach-grp-h.open .ach-grp-c { color: var(--pl-gold); }
+      .ach-grp-a { font-size: 11px; color: var(--pl-text-3); width: 10px; text-align: center; }
+      .ach-grp-b { display: flex; flex-direction: column; gap: 5px; margin-top: 5px; }
+
       .ach-item {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 13px;
-        padding: 11px 13px;
-        opacity: 0.62;
+        display: flex; align-items: center; gap: 9px; padding: 8px 9px;
+        background: var(--pl-surface); border: 1px solid var(--pl-line); border-radius: 2px;
+        opacity: .62;
       }
-      .ach-item.got {
-        opacity: 1;
-        border-color: var(--accent, #5b8def);
-        background: color-mix(in srgb, var(--accent, #5b8def) 7%, var(--surface));
-      }
+      .ach-item.got { opacity: 1; border-color: var(--pl-gold); background: var(--pl-gold-soft); }
       .ach-ico {
-        font-size: 22px;
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        background: var(--surface-2);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex: none;
+        width: 30px; height: 30px; flex: none; display: flex; align-items: center; justify-content: center;
+        background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 2px; font-size: 17px;
       }
-      .ach-item.got .ach-ico { filter: none; }
-      .ach-body {
-        flex: 1;
-        min-width: 0;
+      .ac-main { flex: 1; min-width: 0; }
+      .ac-name { font-size: 12px; font-weight: 600; color: var(--pl-text); line-height: 1.4; }
+      .ac-desc { font-size: 10px; color: var(--pl-text-3); line-height: 1.5; margin-top: 1px; }
+      .ac-prog { height: 4px; margin-top: 5px; background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 2px; overflow: hidden; }
+      .ac-prog i { display: block; height: 100%; background: var(--pl-gold); }
+      .ac-side { flex: none; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+      .ac-num { font-family: var(--pl-font-pixel); font-size: 10px; color: var(--pl-text-3); }
+      .ach-item.got .ac-num { color: var(--pl-gold); }
+      .ac-reward { font-family: var(--pl-font-pixel); font-size: 9px; color: var(--pl-gold); }
+      .ac-empty {
+        text-align: center; padding: 34px 16px; color: var(--pl-text-3);
+        font-size: 12px; line-height: 1.8;
       }
-      .ach-name {
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--text);
-        line-height: 1.45;
-      }
-      .ach-desc {
-        font-size: 12px;
-        color: var(--text-muted2);
-        line-height: 1.55;
-      }
-      .ach-prog {
-        height: 5px;
-        border-radius: 999px;
-        background: var(--surface-2);
-        overflow: hidden;
-        margin-top: 6px;
-      }
-      .ach-prog i {
-        display: block;
-        height: 100%;
-        background: var(--accent, #5b8def);
-        border-radius: 999px;
-      }
-      .ach-num {
-        font-size: 11px;
-        color: var(--text-faint);
-        flex: none;
-        text-align: right;
-        min-width: 62px;
-      }
-      .ach-reward {
-        font-size: 11px;
-        font-weight: 700;
-        color: #b8860b;
-        flex: none;
-      }
-      .ach-item.got .ach-num { color: var(--accent, #5b8def); font-weight: 700; }
-      .ach-empty {
-        text-align: center;
-        padding: 40px 16px;
-        color: var(--text-muted2);
-        font-size: 14px;
-        line-height: 1.8;
-      }
-      .ach-cta {
-        display: inline-block;
-        margin-top: 12px;
-        padding: 9px 20px;
-        border-radius: 999px;
-        background: var(--accent, #5b8def);
-        color: #fff;
-        font-size: 14px;
-        font-weight: 700;
-        text-decoration: none;
-      }
-      .ach-new {
-        position: fixed;
-        left: 50%;
-        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-        transform: translateX(-50%);
-        background: var(--surface);
-        border: 1px solid var(--accent, #5b8def);
-        border-radius: 14px;
-        padding: 11px 15px;
-        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16);
-        z-index: 60;
-        max-width: 88vw;
-      }
-      .ach-new-t {
-        font-size: 13px;
-        font-weight: 800;
-        color: var(--accent, #5b8def);
-        margin-bottom: 5px;
-      }
-      .ach-new-l {
-        font-size: 12px;
-        color: var(--text);
-        line-height: 1.7;
-      }
-      .ach-new-x {
-        position: absolute;
-        top: 6px;
-        right: 9px;
-        border: 0;
-        background: transparent;
-        color: var(--text-faint);
-        font-size: 16px;
-        cursor: pointer;
-        line-height: 1;
-        padding: 2px 4px;
+      .ac-cta {
+        display: inline-flex; align-items: center; justify-content: center; margin-top: 10px;
+        height: 34px; padding: 0 14px; background: var(--pl-gold); color: var(--pl-gold-ink);
+        border: 1px solid #8f5c0d; border-bottom: 3px solid #8f5c0d; border-radius: 2px;
+        font-family: var(--pl-font-pixel); font-size: 11px; text-decoration: none;
       }
     `,
   template: `
-    <div class="ach-page">
-      <div class="ach-head">
-        <router-link class="ach-back" to="/mine">← 我的</router-link>
-        <div class="ach-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M5 20H8V22H3V16H5V20ZM21 22H16V20H19V16H21V22ZM10 20H8V18H10V20ZM16 20H14V18H16V20ZM14 18H10V16H14V18ZM7 16H5V13H7V16ZM19 16H17V13H19V16ZM5 13H3V11H5V13ZM21 13H19V11H21V13ZM9 9H3V11H1V7H9V9ZM23 11H21V9H15V7H23V11ZM11 7H9V3H11V7ZM15 7H13V3H15V7ZM13 3H11V1H13V3Z"/> </svg>  成就</div>
+    <div class="gp-wrap ac-wrap">
+      <header class="gp-top">
+        <router-link class="gp-back" to="/workshop">‹ 工坊</router-link>
+        <div class="gp-title-wrap">
+          <h1 class="gp-title">成就</h1>
+          <span class="gp-en">ACHIEVEMENTS</span>
+        </div>
         <button class="lw-refresh" id="achRefresh" type="button" data-label="刷新"></button>
-      </div>
-      <div id="achBody"><div class="ach-empty">正在读取…</div></div>
-    </div>`,
+      </header>
+      <div id="achBody"><div class="ac-empty">正在读取…</div></div>
+    </div>
+  `,
   mounted() {
     const $ = (id) => document.getElementById(id)
     const token = () => {
@@ -308,8 +117,8 @@ export default {
 
     function noLogin() {
       $('achBody').innerHTML =
-        '<div class="ach-empty">成就跟着账号走。登录之后，你攒下的每一笔都记在这里。<br />' +
-        '<a class="ach-cta" href="/login">去登录 / 注册</a></div>'
+        '<div class="ac-empty">成就跟着账号走。登录之后，你攒下的每一笔都记在这里。<br />' +
+        '<a class="ac-cta" href="/login">去登录 / 注册</a></div>'
     }
 
     function render(d) {
@@ -327,18 +136,20 @@ export default {
         return (
           '<div class="ach-item' + (a.got ? ' got' : '') + '">' +
           '<div class="ach-ico">' + esc(a.ico) + '</div>' +
-          '<div class="ach-body">' +
-          '<div class="ach-name">' + esc(a.name) + '</div>' +
-          '<div class="ach-desc">' + esc(a.desc) + '</div>' +
+          '<div class="ac-main">' +
+          '<div class="ac-name">' + esc(a.name) + '</div>' +
+          '<div class="ac-desc">' + esc(a.desc) + '</div>' +
           (a.type === 'progress' && !a.got
-            ? '<div class="ach-prog"><i style="width:' + w + '%"></i></div>'
+            ? '<div class="ac-prog"><i style="width:' + w + '%"></i></div>'
             : '') +
           '</div>' +
+          '<div class="ac-side">' +
           (a.type === 'progress' && !a.got
-            ? '<div class="ach-num">' + fmt(metricVal) + ' / ' + fmt(num) + '</div>'
+            ? '<span class="ac-num">' + fmt(metricVal) + ' / ' + fmt(num) + '</span>'
             : '') +
-  (a.reward && !a.got ? '<div class="ach-reward">+' + a.reward + '</div>' : '') +
-          (a.got ? '<div class="ach-num">已达成</div>' : '') +
+          (a.reward && !a.got ? '<span class="ac-reward">+' + a.reward + '</span>' : '') +
+          (a.got ? '<span class="ac-num">已达成</span>' : '') +
+          '</div>' +
           '</div>'
         )
       }
@@ -359,7 +170,7 @@ export default {
         const gotN = list.filter((x) => x.got).length
         const open = c.key === cats[0].key
         return (
-          '<div class="ach-grp">' +
+          '<div class="ac-grp">' +
           '<button class="ach-grp-h' + (open ? ' open' : '') + '" type="button" data-cat="' + esc(c.key) + '">' +
           '<span class="ach-grp-n">' + esc(c.name) + '</span>' +
           '<span class="ach-grp-c">' + gotN + ' / ' + list.length + '</span>' +
@@ -372,20 +183,20 @@ export default {
       }
 
       $('achBody').innerHTML =
-        '<div class="ach-sum">' +
-        '<div class="ach-sum-top"><span>已解锁成就</span><span><b>' + d.unlocked + '</b> / ' + d.total + '</span></div>' +
-        '<div class="ach-bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="ach-sum-top"><span>完成度 ' + pct + '%</span><span>连续签到 ' + (m.signStreak || 0) + ' 天</span></div>' +
-        '<div class="ach-stats">' +
-        '<div class="ach-stat"><b>' + fmt(m.works) + '</b><span>作品</span></div>' +
-        '<div class="ach-stat"><b>' + fmt(m.cells) + '</b><span>格数</span></div>' +
-        '<div class="ach-stat"><b>' + fmt(m.likes) + '</b><span>收到像素币</span></div>' +
-        '<div class="ach-stat"><b>' + fmt(m.days) + '</b><span>创作天</span></div>' +
+        '<section class="gp-panel">' +
+        '<div class="gp-panel-head"><span class="gp-panel-title">成就账本</span><span class="gp-panel-en">ACHIEVEMENT LEDGER</span><span class="gp-panel-r">' + d.unlocked + ' / ' + d.total + '</span></div>' +
+        '<div class="gp-panel-body">' +
+        '<div class="ac-sum-top"><span>已解锁成就</span><span><b>' + d.unlocked + '</b> / ' + d.total + '</span></div>' +
+        '<div class="ac-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="ac-meta"><span>完成度 ' + pct + '%</span><span>连续签到 ' + (m.signStreak || 0) + ' 天</span></div>' +
+        '<div class="ac-stats">' +
+        '<div class="ac-stat"><b>' + fmt(m.works) + '</b><span>作品</span></div>' +
+        '<div class="ac-stat"><b>' + fmt(m.cells) + '</b><span>格数</span></div>' +
+        '<div class="ac-stat"><b>' + fmt(m.likes) + '</b><span>收到像素币</span></div>' +
+        '<div class="ac-stat"><b>' + fmt(m.days) + '</b><span>创作天</span></div>' +
         '</div>' +
-        '</div>' +
-        '<div class="ach-wide">' +
-  '<span> 累计收到像素币</span><b>' + fmt(m.got) + '</b>' +
-        '</div>' +
+        '<div class="ac-wide"><span>累计收到像素币</span><b>' + fmt(m.got) + '</b></div>' +
+        '</div></section>' +
         cats.map(groupHtml).join('')
     }
 
@@ -441,14 +252,14 @@ export default {
           }
         } else {
           AC.drop('achieve')
-          $('achBody').innerHTML = '<div class="ach-empty">读取失败：' + esc((d && d.error) || res.status) + '</div>'
+          $('achBody').innerHTML = '<div class="ac-empty">读取失败：' + esc((d && d.error) || res.status) + '</div>'
         }
       } catch (e) {
         // 这里以前只写「网络错误」，真实异常被吞掉了
         console.error('[achieve] 读取失败', e)
         AC.drop('achieve')
         const why = (e && (e.message || e.name)) || '未知错误'
-        $('achBody').innerHTML = '<div class="ach-empty">读取失败：' + esc(why) + '</div>'
+        $('achBody').innerHTML = '<div class="ac-empty">读取失败：' + esc(why) + '</div>'
       }
     }
 

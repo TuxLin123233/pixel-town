@@ -14,139 +14,137 @@ export default {
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 24px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+        padding: 24px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+        box-sizing: border-box;
       }
       .auth-box {
         width: 100%;
-        max-width: 360px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: 24px 20px 20px;
-        box-shadow: 0 8px 28px var(--shadow2, rgba(0, 0, 0, 0.07));
+        max-width: 372px;
+        background: var(--pl-surface);
+        border: 1px solid var(--pl-line-2);
+        border-radius: 3px;
+        box-shadow: 3px 3px 0 rgba(31, 28, 23, 0.12);
+        overflow: hidden;
       }
-      .auth-logo {
+      html[data-mood='dark'] .auth-box { box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.32); }
+      .auth-mast {
         display: flex;
         align-items: center;
-        justify-content: center;
         gap: 8px;
-        margin-bottom: 4px;
+        padding: 9px 12px;
+        background: #1f1c17;
+        border-bottom: 1px solid var(--pl-gold);
       }
-      .auth-logo .al-mark {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        display: block;
-      }
+      html[data-mood='dark'] .auth-mast { background: #0e1015; }
+      .auth-mast b { font-family: var(--pl-font-pixel); font-size: 12px; font-weight: 400; color: #f7f0de; letter-spacing: .06em; }
+      .auth-mast span { font-family: var(--pl-font-pixel); font-size: 8px; color: #8a7f6a; letter-spacing: .12em; }
+      .auth-inner { padding: 18px 18px 14px; }
+      .auth-logo { display: none; }
       .auth-title {
-        text-align: center;
-        font-size: 19px;
-        font-weight: 800;
-        color: var(--text);
-        margin: 10px 0 2px;
+        margin: 0 0 4px;
+        font-family: var(--pl-font-pixel);
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1.3;
+        color: var(--pl-text);
+        text-align: left;
       }
       .auth-sub {
-        text-align: center;
-        font-size: 13px;
-        color: var(--text-muted2);
-        margin-bottom: 18px;
-        line-height: 1.6;
+        font-size: 11px;
+        color: var(--pl-text-2);
+        line-height: 1.7;
+        margin-bottom: 14px;
+        text-align: left;
       }
       .auth-tabs {
         display: flex;
-        gap: 4px;
-        padding: 4px;
-        background: var(--surface-2);
-        border-radius: 12px;
-        margin-bottom: 18px;
+        margin-bottom: 14px;
+        border: 1px solid var(--pl-line-2);
+        border-radius: 2px;
+        background: var(--pl-surface);
+        overflow: hidden;
       }
       .auth-tab {
         flex: 1;
-        padding: 9px 0;
-        border: none;
-        border-radius: 9px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-right: 1px solid var(--pl-line);
+        border-radius: 0;
         background: transparent;
-        color: var(--text-muted);
-        font-size: 14px;
-        font-weight: 600;
+        color: var(--pl-text-3);
+        font-family: var(--pl-font-pixel);
+        font-size: 11px;
         cursor: pointer;
-        font-family: inherit;
-        transition: background 0.15s, color 0.15s;
       }
-      .auth-tab.on {
-        background: var(--surface);
-        color: var(--accent);
-        box-shadow: 0 1px 3px var(--shadow1, rgba(0, 0, 0, 0.08));
-      }
-      .auth-field { margin-bottom: 13px; }
+      .auth-tab:last-child { border-right: 0; }
+      .auth-tab.on { background: var(--pl-gold); color: var(--pl-gold-ink); }
+
+      .auth-field { margin-bottom: 11px; }
       .auth-label {
         display: block;
-        font-size: 12px;
-        color: var(--text-muted);
-        margin-bottom: 5px;
+        font-size: 11px;
+        color: var(--pl-text-2);
+        margin-bottom: 4px;
       }
-      .auth-label-tip { color: var(--accent, #5b8def); font-weight: 600; }
+      .auth-label-tip { color: var(--pl-gold); }
       .auth-input {
         width: 100%;
-        height: 46px;
-        padding: 0 13px;
-        border-radius: 12px;
-        border: 1px solid var(--border-input);
-        background: var(--bg);
-        color: var(--text);
-        font-size: 15px;
-        font-family: inherit;
+        height: 42px;
+        box-sizing: border-box;
+        padding: 0 10px;
+        border: 1px solid var(--pl-line-2);
+        border-radius: 2px;
+        background: var(--pl-bg);
+        color: var(--pl-text);
+        font-size: 13px;
+        font-family: var(--pl-font-ui);
+        outline: none;
         -webkit-appearance: none;
         appearance: none;
       }
-      .auth-input:focus {
-        outline: none;
-        border-color: var(--accent);
-      }
+      .auth-input:focus { border-color: var(--pl-gold); }
+      .auth-input::placeholder { color: var(--pl-text-3); }
+
       .auth-btn {
         width: 100%;
-        height: 46px;
+        height: 42px;
         margin-top: 4px;
-        border: none;
-        border-radius: 12px;
-        background: var(--accent);
-        color: #fff;
-        font-size: 15px;
-        font-weight: 700;
-        cursor: pointer;
-        font-family: inherit;
-        transition: transform 0.12s, opacity 0.15s;
-      }
-      .auth-btn:active { transform: scale(0.98); }
-      .auth-btn:disabled { opacity: 0.6; cursor: default; }
-      .auth-msg {
-        margin-top: 12px;
+        border: 1px solid #8f5c0d;
+        border-bottom-width: 3px;
+        border-radius: 3px;
+        background: var(--pl-gold);
+        color: var(--pl-gold-ink);
+        font-family: var(--pl-font-pixel);
         font-size: 13px;
-        text-align: center;
-        min-height: 18px;
-        line-height: 1.5;
+        cursor: pointer;
       }
-      .auth-msg.err { color: var(--like, #e0576a); }
-      .auth-msg.ok { color: var(--accent); }
-      .auth-hint {
-        margin-top: 16px;
-        padding-top: 14px;
-        border-top: 1px solid var(--border);
-        font-size: 12px;
-        color: var(--text-faint);
-        line-height: 1.8;
-      }
-      .auth-foot {
-        margin-top: 18px;
-        text-align: center;
-        font-size: 12px;
-        color: var(--text-faint);
-      }
-      .auth-foot a { color: var(--accent); text-decoration: none; }
+      .auth-btn:active { transform: translateY(1px); border-bottom-width: 2px; }
+      .auth-btn:disabled { opacity: .55; cursor: default; }
 
-      /* 游客入口：不注册也能先画、先逛 */
+      .auth-msg {
+        margin-top: 10px;
+        min-height: 16px;
+        font-size: 11px;
+        line-height: 1.5;
+        text-align: center;
+        color: var(--pl-text-2);
+      }
+      .auth-msg.err { color: var(--pl-red); }
+      .auth-msg.ok { color: var(--pl-green); }
+
+      .auth-hint {
+        margin-top: 13px;
+        padding: 9px 10px;
+        border: 1px dashed var(--pl-line);
+        border-radius: 2px;
+        background: var(--pl-bg);
+        font-size: 10.5px;
+        color: var(--pl-text-3);
+        line-height: 1.75;
+      }
       .auth-guest {
-        margin-top: 14px;
+        margin-top: 12px;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 8px;
@@ -155,91 +153,113 @@ export default {
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 44px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: var(--surface-2);
-        color: var(--text);
-        font-size: 13px;
-        font-weight: 600;
+        height: 38px;
+        box-sizing: border-box;
+        border: 1px solid var(--pl-line-2);
+        border-bottom: 3px solid var(--pl-line-2);
+        border-radius: 3px;
+        background: var(--pl-surface);
+        color: var(--pl-text-2);
+        font-family: var(--pl-font-pixel);
+        font-size: 11px;
         text-decoration: none;
-        transition: background .16s ease, border-color .16s ease, transform .1s ease;
       }
-      .auth-guest a:active { transform: scale(.98); }
+      .auth-guest a:active { transform: translateY(1px); border-bottom-width: 2px; }
 
-      /* 已登录态 */
-      .auth-done { text-align: center; }
-      .auth-done .ad-ico { font-size: 40px; }
+      .auth-done { text-align: center; padding: 6px 0 4px; }
+      .auth-done .ad-ico { font-size: 34px; }
       .auth-done .ad-name {
-        font-size: 18px;
-        font-weight: 800;
-        color: var(--text);
-        margin: 10px 0 4px;
+        margin: 8px 0 3px;
+        font-family: var(--pl-font-pixel);
+        font-size: 17px;
+        color: var(--pl-text);
       }
-      .auth-done .ad-sub { font-size: 13px; color: var(--text-muted2); margin-bottom: 20px; }
+      .auth-done .ad-sub { margin-bottom: 16px; font-size: 11px; color: var(--pl-text-2); }
       .auth-done .auth-btn + .auth-btn {
-        margin-top: 10px;
-        background: var(--surface-2);
-        color: var(--text-muted);
+        margin-top: 9px;
+        background: var(--pl-surface);
+        border-color: var(--pl-line-2);
+        border-bottom-color: var(--pl-line-2);
+        color: var(--pl-text-2);
       }
+      .auth-foot {
+        padding: 10px 12px;
+        border-top: 1px solid var(--pl-line);
+        background: var(--pl-bg);
+        text-align: center;
+        font-size: 11px;
+      }
+      .auth-foot a {
+        color: var(--pl-text-2);
+        text-decoration: none;
+        font-family: var(--pl-font-pixel);
+        font-size: 10px;
+      }
+
   `,
   template: `<div class="auth-page">
     <div class="auth-box">
-      <div id="authForm">
-        <div class="auth-logo">
-          <img class="al-mark" src="/icons/icon-192.png" alt="像素小镇">
-        </div>
-        <div class="auth-title" id="authTitle">欢迎回到小镇</div>
-        <div class="auth-sub" id="authSub">登录后，你的画、像素币和连续签到都跟着账号走，换台设备也在</div>
-
-        <div class="auth-tabs">
-          <button class="auth-tab on" id="tabLogin" type="button">登录</button>
-          <button class="auth-tab" id="tabRegister" type="button">注册</button>
-        </div>
-
-        <div class="auth-field">
-          <label class="auth-label" for="authName">用户名</label>
-          <input class="auth-input" id="authName" type="text" maxlength="16"
-                 autocomplete="username" placeholder="2~16 位，可用中文">
-        </div>
-        <div class="auth-field">
-          <label class="auth-label" for="authPw">密码</label>
-          <input class="auth-input" id="authPw" type="password" maxlength="64"
-                 autocomplete="current-password" placeholder="至少 8 位，含字母和数字">
-        </div>
-        <div class="auth-field" id="pw2Field" hidden>
-          <label class="auth-label" for="authPw2">确认密码</label>
-          <input class="auth-input" id="authPw2" type="password" maxlength="64"
-                 autocomplete="new-password" placeholder="再输一次">
-        </div>
-        <div class="auth-field" id="inviteField" hidden>
-          <label class="auth-label" for="authInvite">邀请码 <span class="auth-label-tip">选填 · 填了立得 20 像素币</span></label>
-          <input class="auth-input" id="authInvite" type="text" maxlength="7"
-                 autocomplete="off" placeholder="好友的邀请码，没有可不填"
-                 style="text-transform:uppercase;letter-spacing:2px">
-        </div>
-
-        <button class="auth-btn" id="authGo" type="button">登录</button>
-        <div class="auth-msg" id="authMsg"></div>
-
-        <div class="auth-hint" id="authHint">
-          为什么要账号？<br />
-          以前每台设备只有一串记不住的乱码，换设备就再也管不了自己发过的作品。<br />
-          换成账号后：作品归属跟着你走，签到和像素币跨设备同步。
-        </div>
-
-        <div class="auth-guest" id="authGuest">
-          <router-link to="/paint">先画一幅 →</router-link>
-          <router-link to="/gallery">先逛逛展厅 →</router-link>
-        </div>
+      <div class="auth-mast">
+        <b>像素小镇 · 驻站通行证</b>
+        <span>STATION PASS</span>
       </div>
+      <div class="auth-inner">
+        <div id="authForm">
+          <div class="auth-logo">
+            <img class="al-mark" src="/icons/icon-192.png" alt="像素小镇">
+          </div>
+          <div class="auth-title" id="authTitle">欢迎回到小镇</div>
+          <div class="auth-sub" id="authSub">登录后，你的画、像素币和连续签到都跟着账号走，换台设备也在</div>
 
-      <div class="auth-done" id="authDone" hidden>
-  <div class="ad-ico"></div>
-        <div class="ad-name" id="adName"></div>
-        <div class="ad-sub" id="adSub"></div>
-        <button class="auth-btn" id="authMine" type="button">去「我的」</button>
-        <button class="auth-btn" id="authOut" type="button">退出登录</button>
+          <div class="auth-tabs">
+            <button class="auth-tab on" id="tabLogin" type="button">登录</button>
+            <button class="auth-tab" id="tabRegister" type="button">注册</button>
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label" for="authName">用户名</label>
+            <input class="auth-input" id="authName" type="text" maxlength="16"
+                   autocomplete="username" placeholder="2~16 位，可用中文">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="authPw">密码</label>
+            <input class="auth-input" id="authPw" type="password" maxlength="64"
+                   autocomplete="current-password" placeholder="至少 8 位，含字母和数字">
+          </div>
+          <div class="auth-field" id="pw2Field" hidden>
+            <label class="auth-label" for="authPw2">确认密码</label>
+            <input class="auth-input" id="authPw2" type="password" maxlength="64"
+                   autocomplete="new-password" placeholder="再输一次">
+          </div>
+          <div class="auth-field" id="inviteField" hidden>
+            <label class="auth-label" for="authInvite">邀请码 <span class="auth-label-tip">选填 · 填了立得 20 像素币</span></label>
+            <input class="auth-input" id="authInvite" type="text" maxlength="7"
+                   autocomplete="off" placeholder="好友的邀请码，没有可不填"
+                   style="text-transform:uppercase;letter-spacing:2px">
+          </div>
+
+          <button class="auth-btn" id="authGo" type="button">登录</button>
+          <div class="auth-msg" id="authMsg"></div>
+
+          <div class="auth-hint" id="authHint">
+            为什么要账号？<br />
+            以前每台设备只有一串记不住的乱码，换设备就再也管不了自己发过的作品。<br />
+            换成账号后：作品归属跟着你走，签到和像素币跨设备同步。
+          </div>
+
+          <div class="auth-guest" id="authGuest">
+            <router-link to="/paint">先画一幅 →</router-link>
+            <router-link to="/gallery">先逛逛展厅 →</router-link>
+          </div>
+        </div>
+
+        <div class="auth-done" id="authDone" hidden>
+          <div class="ad-ico"></div>
+          <div class="ad-name" id="adName"></div>
+          <div class="ad-sub" id="adSub"></div>
+          <button class="auth-btn" id="authMine" type="button">去「我的」</button>
+          <button class="auth-btn" id="authOut" type="button">退出登录</button>
+        </div>
       </div>
 
       <div class="auth-foot">

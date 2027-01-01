@@ -7,7 +7,7 @@
 //     表现为「改了但没变化」。代码正确性比离线速度重要。
 //   - 图标、图片：缓存优先（体积大、变动少）
 
-const VERSION = 'lw-v1.31.0'
+const VERSION = 'lw-v1.32.0'
 const SHELL_CACHE = 'lw-shell-' + VERSION
 
 /* 预缓存清单。
@@ -95,6 +95,7 @@ const SHELL = [
   '/lw-thumb.js',
   '/lw-cache.js',
   '/lw-dialog.js',
+  '/lw-unlock.js',
   '/lw-polish.js',
   '/lw-polish/polish-styles.js',
   '/lw-polish/polish-icons.js',

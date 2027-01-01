@@ -169,7 +169,7 @@ function api(u, guest) {
      每个页面都会被重定向到 /login。 */
   if (p === '/api/coin') return { ok: true, loggedIn: true, star: 1280, pixel: 36 }
   if (p === '/api/commission') return { ok: true, loggedIn: true, list: COMMISSIONS, done: [], active: '' }
-  if (p === '/api/unlock') return { ok: true, loggedIn: true, catalog: { themes: THEME_CATALOG, tools: TOOL_CATALOG }, owned: { themes: ['sakura'], tools: [] }, star: 1280, pixel: 36 }
+  if (p === '/api/unlock') return { ok: true, loggedIn: true, catalog: { themes: THEME_CATALOG, tools: TOOL_CATALOG }, owned: { themes: ['sakura'], tools: ['prompt'] }, star: 1280, pixel: 36 }
   if (p === '/api/auth') return guest
     ? { ok: true, loggedIn: false, uid: '', username: '' }
     : { ok: true, loggedIn: true, uid: 'u1', username: '我' }

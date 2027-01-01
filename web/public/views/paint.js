@@ -17,6 +17,7 @@ import { paintStyles } from './paint/paint-styles.js'
 import { paintV2Styles } from './paint/paint-v2-styles.js'
 import { paintTemplate } from './paint/paint-template.js'
 import { paintGameStyles } from './paint/paint-game-styles.js'
+import { featureEnabled, refreshUnlock, onUnlockChange } from '../lw-unlock.js'
 import { initPaintSettings } from './paint/paint-settings.js'
 import {
   PRESET_COLORS,
@@ -862,14 +863,14 @@ export default {
         }
       }
       const feat = {
-        get prompt() { return isFeatOn('prompt') },
-        get anim() { return isFeatOn('anim') },
-        get daily() { return isFeatOn('daily') },
-        get contest() { return isFeatOn('contest') },
-        get image() { return isFeatOn('image') },
-        get mirror() { return isFeatOn('mirror') },
-        get drafts() { return isFeatOn('drafts') },
-        get tags() { return isFeatOn('tags') },
+        get prompt() { return featureEnabled('prompt') },
+        get anim() { return featureEnabled('anim') },
+        get daily() { return featureEnabled('daily') },
+        get contest() { return featureEnabled('contest') },
+        get image() { return featureEnabled('image') },
+        get mirror() { return featureEnabled('mirror') },
+        get drafts() { return featureEnabled('drafts') },
+        get tags() { return featureEnabled('tags') },
       }
 
       /* ---------- 多张草稿槽 ---------- */
@@ -3069,5 +3070,14 @@ export default {
       /* 画板设置抽屉（布局 / 进阶功能 / 深色模式）：只改 localStorage，
          改完调 applyFeatureVisibility 立刻生效 */
       initPaintSettings(applyFeatureVisibility)
+
+      /* 进阶功能解锁：先按本地缓存渲染，再异步拉 /api/unlock 校正；
+         解锁或切换后立刻重算可见性，当前模式被锁则退回自由创作。 */
+      function refreshFeatGate() {
+        applyFeatureVisibility()
+        if (createMode && !modeAllowed(createMode)) enterMode('free')
+      }
+      refreshUnlock().then(refreshFeatGate).catch(function () {})
+      onUnlockChange(refreshFeatGate)
   },
 }

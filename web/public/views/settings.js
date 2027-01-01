@@ -3,6 +3,7 @@ import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 �
 import { settingsStyles } from './settings/settings-styles.js'
 import { settingsTemplate } from './settings/settings-template.js'
 import { NAV_OP_KEY, GUIDE_KEY, FOLD_KEY, FEATURES, LAYOUTS, NAV_ORDER_KEY, NAV_STYLES, NAV_POS_KEY, ENTRANCE_KEY, NAV_ITEMS } from './settings/settings-constants.js'
+import { featureEnabled, setFeatureEnabled, hasTool, unlockTool, toolMeta, priceText, refreshUnlock, onUnlockChange } from '../lw-unlock.js'
 
 export default {
   name: 'settings',
@@ -405,65 +406,101 @@ export default {
         featToastTimer = setTimeout(() => el.classList.remove('show'), 1600)
       }
 
-      /* ---------- 进阶功能开关（默认全关） ---------- */
-            const featKey = (k) => 'lw-feat-' + k
-      function isFeatOn(k) {
-        try {
-          return localStorage.getItem(featKey(k)) === '1'
-        } catch (e) {
-          return false
-        }
-      }
-      function setFeat(k, on) {
-        try {
-          localStorage.setItem(featKey(k), on ? '1' : '0')
-        } catch (e) {}
-      }
+      /* ---------- 进阶功能：需要解锁（工坊工具柜，星币 / 像素币） ---------- */
+      const FEATURE_COUNT_ITEMS = FEATURES.map((F) => F.key)
       const featBox = document.getElementById('featBox')
-      if (featBox) {
+      let paintFeatCount = null
+      function isFeatOn(k) {
+        return featureEnabled(k)
+      }
+      function featPriceTxt(key) {
+        return priceText(toolMeta(key)) || '需解锁'
+      }
+      async function askUnlockFeature(f) {
+        const item = toolMeta(f.key)
+        const curName = item && item.currency === 'pixel' ? '像素币' : '星币'
+        const ok = await lwConfirm(
+          '解锁「' + f.label + '」要 ' + (item ? item.price : '?') + ' ' + curName + '，解锁后就能在画室和这里使用。\n\n要现在解锁吗？'
+        )
+        if (!ok) return
+        const res = await unlockTool(f.key)
+        if (!res.ok) {
+          toast(res.error || '解锁失败')
+          return
+        }
+        if (window.sfx) window.sfx('save')
+        toast('「' + f.label + '」解锁好了，已经帮你打开')
+        renderFeats()
+        if (typeof paintFeatCount === 'function') paintFeatCount()
+        window.dispatchEvent(new CustomEvent('lw-wallet-changed'))
+        window.dispatchEvent(new CustomEvent('lw-dust-changed'))
+      }
+      function renderFeats() {
+        if (!featBox) return
+        featBox.innerHTML = ''
         FEATURES.forEach((f) => {
+          const owned = hasTool(f.key)
           const row = document.createElement('div')
-          row.className = 'row'
+          row.className = 'row feat-row' + (owned ? '' : ' locked')
           const left = document.createElement('div')
           const lb = document.createElement('div')
           lb.className = 'row-label'
-          lb.innerHTML = (f.ico || '') + ' ' + f.label
+          lb.innerHTML = (f.ico || '') + ' ' + f.label + (owned ? '' : '<span class="feat-lock-tag">未解锁</span>')
           const ds = document.createElement('div')
           ds.className = 'row-desc'
           ds.textContent = f.desc
           left.append(lb, ds)
-          const sw = document.createElement('input')
-          sw.type = 'checkbox'
-          sw.className = 'switch'
-          sw.setAttribute('role', 'switch')
-          sw.id = 'feat-' + f.key
-          sw.checked = isFeatOn(f.key)
-          sw.addEventListener('change', () => {
-            setFeat(f.key, sw.checked)
-            toast(sw.checked ? '已开启「' + f.label + '」' : '已关闭「' + f.label + '」')
-          })
-          row.append(left, sw)
+          if (owned) {
+            const sw = document.createElement('input')
+            sw.type = 'checkbox'
+            sw.className = 'switch'
+            sw.setAttribute('role', 'switch')
+            sw.id = 'feat-' + f.key
+            sw.checked = isFeatOn(f.key)
+            sw.addEventListener('change', () => {
+              setFeatureEnabled(f.key, sw.checked)
+              toast(sw.checked ? '已开启「' + f.label + '」' : '已关闭「' + f.label + '」')
+            })
+            row.append(left, sw)
+          } else {
+            const btn = document.createElement('button')
+            btn.type = 'button'
+            btn.className = 'feat-lock-btn'
+            btn.textContent = featPriceTxt(f.key)
+            btn.title = '解锁「' + f.label + '」'
+            btn.addEventListener('click', () => {
+              askUnlockFeature(f)
+            })
+            row.append(left, btn)
+          }
           featBox.appendChild(row)
         })
       }
+      renderFeats()
       /* 进阶功能折叠：必须等 FEATURES 定义与列表渲染完成后再绑定 */
-      setupFold(
+      paintFeatCount = setupFold(
         'featFold',
         'featFoldBody',
         'featCount',
-        FEATURES.map((F) => F.key),
+        FEATURE_COUNT_ITEMS,
         isFeatOn
       )
 
       document.getElementById('featAllOff').addEventListener('click', () => {
-        FEATURES.forEach((f) => setFeat(f.key, false))
+        FEATURES.forEach((f) => {
+          if (hasTool(f.key)) setFeatureEnabled(f.key, false)
+        })
         syncFeatSwitches()
-        toast('已关闭全部进阶功能')
+        toast('已关闭已解锁的进阶功能')
       })
       document.getElementById('featAllOn').addEventListener('click', () => {
-        FEATURES.forEach((f) => setFeat(f.key, true))
+        let locked = 0
+        FEATURES.forEach((f) => {
+          if (hasTool(f.key)) setFeatureEnabled(f.key, true)
+          else locked++
+        })
         syncFeatSwitches()
-        toast('已开启全部进阶功能')
+        toast(locked ? '已开启已解锁的进阶功能，还有 ' + locked + ' 项未解锁' : '已开启全部进阶功能')
       })
       function syncFeatSwitches() {
         FEATURES.forEach((f) => {
@@ -471,6 +508,17 @@ export default {
           if (el) el.checked = isFeatOn(f.key)
         })
       }
+      /* 数据回来 / 别处解锁后重画一次（未解锁项的价格以服务端目录为准） */
+      refreshUnlock()
+        .then(() => {
+          renderFeats()
+          if (typeof paintFeatCount === 'function') paintFeatCount()
+        })
+        .catch(function () {})
+      onUnlockChange(() => {
+        renderFeats()
+        if (typeof paintFeatCount === 'function') paintFeatCount()
+      })
 
       /* ---------- 可折叠分组的展开/收起 ---------- */
             function applyFold(headId, bodyId, key) {

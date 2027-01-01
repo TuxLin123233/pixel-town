@@ -1,6 +1,7 @@
 /* 工坊扩展：工具柜与舱室涂装（主题解锁）。
    数据来自 /api/unlock（目录 + 已解锁列表 + 余额）。
    主题套用沿用 settings.js 的规则：html[data-theme] / html[data-mood] / localStorage('lw-theme')。 */
+import { rememberOwnedTools, setFeatureEnabled, FEATURE_IDS } from '../../lw-unlock.js'
 
 function getToken() {
   try { return localStorage.getItem('lw-token') || '' } catch (e) { return '' }
@@ -143,7 +144,11 @@ export function mountWorkshopExtras() {
       } else {
         if (!state.ownedTools.includes(id)) state.ownedTools.push(id)
         const meta = state.tools.find((t) => t.id === id)
-        toast('「' + ((meta && meta.name) || '工具') + '」已经放进工具柜')
+        /* 工具即进阶功能：解锁后打开对应开关，并写共享缓存让画板/设置立刻认到 */
+        if (FEATURE_IDS.indexOf(id) >= 0) setFeatureEnabled(id, true)
+        rememberOwnedTools(state.ownedTools)
+        window.dispatchEvent(new CustomEvent('lw-unlock-changed'))
+        toast('「' + ((meta && meta.name) || '工具') + '」已经放进行囊，去画室就能用')
       }
       state.star = typeof d.star === 'number' ? d.star : state.star
       state.pixel = typeof d.pixel === 'number' ? d.pixel : state.pixel
@@ -170,6 +175,7 @@ export function mountWorkshopExtras() {
         state.ownedTools = (d.owned && d.owned.tools) || []
         state.star = Number(d.star) || 0
         state.pixel = Number(d.pixel) || 0
+        rememberOwnedTools(state.ownedTools)
         try { localStorage.setItem('lw-owned-themes', JSON.stringify(state.ownedThemes)) } catch (e) {}
       }
     } catch (e) {}

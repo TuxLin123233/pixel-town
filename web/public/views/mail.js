@@ -5,174 +5,71 @@ export default {
   name: 'mail',
   title: '信箱',
   css: `
-      .mail-page {
-        min-height: 100vh;
-        padding: 14px 14px calc(96px + env(safe-area-inset-bottom, 0px));
-        max-width: 560px;
-        margin: 0 auto;
-      }
-      .mail-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
-      }
-      .mail-back {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 14px;
-        color: var(--text-muted2);
-        text-decoration: none;
-      }
-      .mail-title {
-        font-size: 18px;
-        font-weight: 800;
-        color: var(--text);
-      }
-      .mail-sum {
-        margin: 0 2px 12px;
-        font-size: 13px;
-        line-height: 1.6;
-        color: var(--text-muted2);
-      }
-      .mail-sum b {
-        color: var(--text);
-      }
-      .mail-bar {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin: 0 2px 12px;
-      }
-      .mail-bar .mail-sum { flex: 1; margin: 0; }
-      .mail-clear {
-        flex: none;
-        border: 1px solid var(--border-input);
-        background: var(--surface-2);
-        color: var(--text-muted);
-        border-radius: 999px;
-        padding: 6px 12px;
-        font-size: 12px;
-        font-weight: 700;
-        font-family: inherit;
-        cursor: pointer;
-      }
-      .mail-clear:active { background: var(--border); }
-      .mail-clear[disabled] { opacity: 0.5; cursor: default; }
 
-      .mail-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+      [hidden] { display: none !important; }
+      .mail-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+      .mail-sum { flex: 1; min-width: 0; font-size: 11px; line-height: 1.6; color: var(--pl-text-3); }
+      .mail-sum b { color: var(--pl-text); }
+      .mail-clear {
+        flex: none; height: 26px; padding: 0 9px; border: 1px solid var(--pl-line-2);
+        border-bottom: 2px solid var(--pl-line-2); border-radius: 2px; background: var(--pl-surface);
+        color: var(--pl-text-2); font-family: var(--pl-font-pixel); font-size: 10px; cursor: pointer;
       }
+      .mail-clear[disabled] { opacity: .45; cursor: default; }
+      .mail-list { display: flex; flex-direction: column; gap: 7px; }
       .mail-item {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 12px 13px;
-        box-shadow: 0 2px 10px var(--shadow2, rgba(0, 0, 0, 0.05));
+        padding: 10px; background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 2px;
       }
-      .mail-item.claimable {
-        border-color: var(--accent, #5b8def);
-      }
-      .mail-row {
-        display: flex;
-        align-items: flex-start;
-        gap: 9px;
-      }
-      .mail-ico {
-        font-size: 19px;
-        line-height: 1.4;
-        flex: none;
-      }
-      .mail-main {
-        flex: 1;
-        min-width: 0;
-      }
-      .mail-name {
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--text);
-        line-height: 1.5;
-      }
-      .mail-time {
-        font-size: 11px;
-        color: var(--text-muted2);
-        margin-top: 1px;
-      }
-      .mail-text {
-        font-size: 13px;
-        line-height: 1.65;
-        color: var(--text-muted);
-        margin-top: 6px;
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
-      .mail-act {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 12px;
-        padding-top: 12px;
-        border-top: 1px dashed var(--border);
-      }
-      .mail-attach {
-        font-size: 13px;
-        color: var(--text);
-        font-weight: 600;
-      }
+      .mail-item.claimable { border-color: var(--pl-gold); }
+      .mail-row { display: flex; align-items: flex-start; gap: 8px; }
+      .mail-ico { flex: none; font-family: var(--pl-font-pixel); font-size: 12px; color: var(--pl-gold); line-height: 1.5; }
+      .mail-main { flex: 1; min-width: 0; }
+      .mail-name { font-size: 12px; font-weight: 600; color: var(--pl-text); line-height: 1.5; }
+      .mail-time { font-size: 10px; color: var(--pl-text-3); margin-top: 1px; }
+      .mail-text { margin-top: 5px; font-size: 11.5px; line-height: 1.65; color: var(--pl-text-2); white-space: pre-wrap; word-break: break-word; }
+      .mail-act { display: flex; align-items: center; gap: 8px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--pl-line); }
+      .mail-attach { font-size: 11px; color: var(--pl-text); font-weight: 600; }
       .mail-btn {
-        margin-left: auto;
-        border: 0;
-        border-radius: 999px;
-        padding: 7px 15px;
-        font-size: 13px;
-        font-weight: 700;
-        color: #fff;
-        background: var(--accent, #5b8def);
-        cursor: pointer;
+        margin-left: auto; height: 30px; padding: 0 10px; border: 1px solid #8f5c0d;
+        border-bottom: 2px solid #8f5c0d; border-radius: 2px; background: var(--pl-gold); color: var(--pl-gold-ink);
+        font-family: var(--pl-font-pixel); font-size: 10px; cursor: pointer;
       }
-      .mail-btn:disabled {
-        opacity: 0.55;
-        cursor: default;
-      }
-      .mail-got {
-        font-size: 12px;
-        color: var(--text-muted2);
-      }
-      .mail-empty {
-        text-align: center;
-        padding: 44px 16px;
-        color: var(--text-muted2);
-        font-size: 14px;
-        line-height: 1.8;
-      }
+      .mail-btn:disabled { opacity: .55; cursor: default; }
+      .mail-got { font-size: 10px; color: var(--pl-text-3); }
+      .mail-empty { padding: 26px 10px; text-align: center; font-size: 11px; line-height: 1.9; color: var(--pl-text-3); }
       .mail-cta {
-        display: inline-block;
-        margin-top: 12px;
-        padding: 9px 20px;
-        border-radius: 999px;
-        background: var(--accent, #5b8def);
-        color: #fff;
-        font-size: 14px;
-        font-weight: 700;
-        text-decoration: none;
+        display: inline-flex; align-items: center; height: 32px; margin-top: 10px; padding: 0 12px;
+        background: var(--pl-gold); border: 1px solid #8f5c0d; border-bottom: 2px solid #8f5c0d;
+        border-radius: 2px; color: var(--pl-gold-ink); font-family: var(--pl-font-pixel); font-size: 11px; text-decoration: none;
       }
-    `,
+
+  `,
   template: `
-    <div class="mail-page">
-      <div class="mail-head">
-        <router-link class="mail-back" to="/mine">← 我的</router-link>
-        <div class="mail-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M6 8h2v2H6zm2 2h2v2H8zm10-2h-2v2h2zm-2 2h-2v2h2zm-6 2h4v2h-4zM2 6h2v12H2zm18 0h2v12h-2zM4 4h16v2H4zm0 14h16v2H4z"/> </svg>  信箱</div>
+    <div class="gp-wrap mail-page">
+      <header class="gp-top">
+        <router-link class="gp-back" to="/workshop">‹ 工坊</router-link>
+        <div class="gp-title-wrap">
+          <h1 class="gp-title">信箱</h1>
+          <span class="gp-en">MAILBOX</span>
+        </div>
         <button class="lw-refresh" id="mailRefresh" type="button" data-label="刷新"></button>
-      </div>
-      <div class="mail-bar">
-        <div class="mail-sum" id="mailSum">正在读取…</div>
-        <button class="mail-clear" id="mailClear" type="button" disabled>清空</button>
-      </div>
-      <div class="mail-list" id="mailList"></div>
-    </div>`,
+      </header>
+
+      <section class="gp-panel">
+        <div class="gp-panel-head">
+          <span class="gp-panel-title">站内信</span>
+          <span class="gp-panel-en">LETTERS</span>
+        </div>
+        <div class="gp-panel-body">
+          <div class="mail-bar">
+            <div class="mail-sum" id="mailSum">正在读取…</div>
+            <button class="mail-clear" id="mailClear" type="button" disabled>清空</button>
+          </div>
+          <div class="mail-list" id="mailList"></div>
+        </div>
+      </section>
+    </div>
+  `,
   mounted() {
     const $ = (id) => document.getElementById(id)
     const token = () => {

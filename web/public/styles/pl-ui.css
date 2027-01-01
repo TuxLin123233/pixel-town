@@ -1493,3 +1493,187 @@ html body .pwa-tip {
   font-family: var(--pl-font-pixel) !important;
   font-size: 11px !important;
 }
+
+
+/* ==========================================================================
+   二级页游戏骨架（2027-01 推倒重写用）
+   --------------------------------------------------------------------------
+   所有二级页统一：‹ 返回键帽 + 像素标题 + 英文舱位号，内容装进 gp-panel。
+   边界：1px 线色描边 / 浅硬影 / 不出现 2px 以上黑粗边。
+   ========================================================================== */
+.gp-wrap {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 8px 14px 28px;
+  box-sizing: border-box;
+  color: var(--pl-text);
+  font-family: var(--pl-font-ui);
+  font-size: var(--pl-fs-body);
+  line-height: var(--pl-lh-normal);
+}
+.gp-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0 10px;
+}
+.gp-back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--pl-line-2);
+  border-bottom: 2px solid var(--pl-line-2);
+  border-radius: 2px;
+  background: var(--pl-surface);
+  color: var(--pl-text-2);
+  font-family: var(--pl-font-pixel);
+  font-size: 11px;
+  line-height: 1;
+  text-decoration: none;
+}
+.gp-back:active { transform: translateY(1px); border-bottom-width: 1px; }
+.gp-title-wrap { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 7px; }
+.gp-title {
+  margin: 0;
+  font-family: var(--pl-font-pixel);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--pl-text);
+  white-space: nowrap;
+}
+.gp-en {
+  font-family: var(--pl-font-pixel);
+  font-size: 8px;
+  color: var(--pl-text-3);
+  letter-spacing: 0.1em;
+}
+.gp-ico-btn {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--pl-line-2);
+  border-bottom: 2px solid var(--pl-line-2);
+  border-radius: 2px;
+  background: var(--pl-surface);
+  color: var(--pl-text-2);
+  cursor: pointer;
+}
+.gp-ico-btn svg { width: 16px; height: 16px; display: block; fill: currentColor; }
+.gp-ico-btn:active { transform: translateY(1px); border-bottom-width: 1px; }
+
+.gp-panel {
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-line-2);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 rgba(31, 28, 23, 0.10);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+html[data-mood='dark'] .gp-panel { box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.32); }
+.gp-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  background: #1f1c17;
+  border-bottom: 1px solid var(--pl-gold);
+}
+html[data-mood='dark'] .gp-panel-head { background: #0e1015; }
+.gp-panel-title {
+  font-family: var(--pl-font-pixel);
+  font-size: 11px;
+  color: #f7f0de;
+  letter-spacing: 0.05em;
+}
+.gp-panel-en {
+  font-family: var(--pl-font-pixel);
+  font-size: 8px;
+  color: #8a7f6a;
+  letter-spacing: 0.1em;
+}
+.gp-panel-r {
+  margin-left: auto;
+  font-family: var(--pl-font-pixel);
+  font-size: 9px;
+  color: #b8af98;
+}
+.gp-panel-body { padding: 10px; }
+.gp-hint {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--pl-text-3);
+}
+.gp-note {
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--pl-text-3);
+}
+.gp-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--pl-line-2);
+  border-bottom: 3px solid var(--pl-line-2);
+  border-radius: 3px;
+  background: var(--pl-surface);
+  color: var(--pl-text-2);
+  font-family: var(--pl-font-pixel);
+  font-size: 11px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+.gp-key:active { transform: translateY(1px); border-bottom-width: 2px; }
+.gp-key-gold {
+  background: var(--pl-gold);
+  border-color: #8f5c0d;
+  border-bottom-color: #8f5c0d;
+  color: var(--pl-gold-ink);
+}
+
+/* ==========================================================================
+   进阶功能解锁（设置页 / 画板设置抽屉共用）
+   ========================================================================== */
+.feat-row.locked .row-label,
+.feat-row.locked .ps-row-body b { color: var(--pl-text-2); }
+.feat-row > div:first-child { flex: 1; min-width: 0; }
+.feat-lock-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 3px;
+  border: 1px solid var(--pl-line-2);
+  border-radius: 2px;
+  font-family: var(--pl-font-pixel);
+  font-size: 8px;
+  line-height: 13px;
+  color: var(--pl-text-3);
+  vertical-align: 1px;
+}
+.feat-lock-btn {
+  flex: none;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--pl-line-2);
+  border-bottom: 2px solid var(--pl-line-2);
+  border-radius: 2px;
+  background: var(--pl-surface);
+  color: var(--pl-gold);
+  font-family: var(--pl-font-pixel);
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.feat-lock-btn:active { transform: translateY(1px); border-bottom-width: 1px; }

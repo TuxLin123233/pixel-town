@@ -5,209 +5,96 @@ export default {
   name: 'intro',
   title: '个人信息',
   css: `
-      .in-page {
-        min-height: 100vh;
-        padding: 14px 14px calc(30px + env(safe-area-inset-bottom, 0px));
-        max-width: 520px;
-        margin: 0 auto;
-      }
-      .in-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
-      }
-      .in-back {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 14px;
-        color: var(--text-muted2);
-        text-decoration: none;
-      }
-      .in-title { font-size: 18px; font-weight: 800; color: var(--text); }
-
+      [hidden] { display: none !important; }
       .in-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 14px;
-        margin-bottom: 12px;
-        box-shadow: 0 2px 10px var(--shadow2, rgba(0, 0, 0, 0.05));
+        background: var(--pl-surface); border: 1px solid var(--pl-line-2); border-radius: 3px;
+        box-shadow: 2px 2px 0 rgba(31, 28, 23, .10); padding: 10px; margin-bottom: 12px;
       }
-      .in-me {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 12px;
+      html[data-mood='dark'] .in-card { box-shadow: 2px 2px 0 rgba(0, 0, 0, .32); }
+      .in-me { display: flex; align-items: center; gap: 9px; }
+      #inAv {
+        width: 44px; height: 44px; flex: none; image-rendering: pixelated; display: block;
+        border: 1px solid var(--pl-line-2); border-radius: 2px; background: #2b3350;
       }
-      .in-me canvas {
-        border-radius: 14px;
-        border: 1px solid var(--border);
-        image-rendering: pixelated;
-        display: block;
-        flex: none;
-      }
-      .in-me-n { min-width: 0; }
+      .in-me-n { flex: 1; min-width: 0; }
       .in-me-name {
-        font-size: 16px;
-        font-weight: 800;
-        color: var(--text);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        font-family: var(--pl-font-pixel); font-size: 13px; color: var(--pl-text);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
-      .in-me-dust { font-size: 12px; color: var(--text-faint); margin-top: 2px; }
-
-      .in-label {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        font-size: 13px;
-        color: var(--text-muted);
-        margin-bottom: 7px;
-      }
-      .in-count { font-size: 12px; color: var(--text-faint); }
-      .in-count.over { color: #d9534f; font-weight: 700; }
-
-      .in-ta {
-        width: 100%;
-        box-sizing: border-box;
-        min-height: 96px;
-        resize: vertical;
-        border: 1px solid var(--border-input);
-        background: var(--surface-2);
-        color: var(--text);
-        border-radius: 12px;
-        padding: 11px 12px;
-        font-size: 15px;
-        line-height: 1.65;
-        font-family: inherit;
-      }
-      .in-ta:focus {
-        outline: none;
-        border-color: var(--accent, #5b8def);
-      }
-
-      .in-cost {
-        margin-top: 12px;
-        font-size: 12px;
-        line-height: 1.75;
-        color: var(--text-faint);
-      }
-      .in-cost b { color: var(--text); }
-      .in-cost.warn { color: #d9534f; font-weight: 700; }
-
-      .in-preview {
-        margin-top: 14px;
-        padding-top: 12px;
-        border-top: 1px dashed var(--border);
-      }
-      .in-preview-t {
-        font-size: 11px;
-        color: var(--text-faint);
-        margin-bottom: 6px;
-      }
-      .in-preview-b {
-        font-size: 14px;
-        line-height: 1.7;
-        color: var(--text);
-        word-break: break-word;
-      }
-      .in-preview-b.empty { color: var(--text-faint); }
-
-      .in-act { margin-top: 14px; display: flex; gap: 9px; }
-      .in-btn {
-        flex: 1;
-        border: 0;
-        border-radius: 13px;
-        padding: 13px;
-        font-size: 15px;
-        font-weight: 800;
-        font-family: inherit;
-        cursor: pointer;
-        color: #fff;
-        background: var(--accent, #5b8def);
-      }
-      .in-btn.ghost {
-        background: var(--surface-2);
-        color: var(--text);
-        border: 1px solid var(--border);
-        flex: 0 0 88px;
-      }
-      .in-btn[disabled] { opacity: 0.55; cursor: default; }
-
-      .in-note {
-        font-size: 12px;
-        line-height: 1.75;
-        color: var(--text-faint);
-        margin: 12px 2px 0;
-      }
-
-      /* ---------- 个人信息汇总 + 性别/生日 ---------- */
-      .in-tags { display: flex; flex-wrap: wrap; margin: 12px 0 0; }
+      .in-me-dust { font-size: 10px; color: var(--pl-text-3); margin-top: 2px; }
+      .in-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
       .in-tag {
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--text-muted);
-        background: var(--surface-2);
-        border-radius: 999px;
-        padding: 5px 11px;
-        margin: 0 7px 7px 0;
+        display: inline-flex; align-items: center; gap: 3px; height: 22px; padding: 0 6px;
+        background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 2px;
+        font-size: 10px; color: var(--pl-text-2);
       }
-      .in-tag.today { background: #fff3d6; color: #b8860b; }
+      .in-tag.today { border-color: var(--pl-gold); color: var(--pl-gold); }
+      .in-tag svg { width: 11px; height: 11px; display: block; fill: currentColor; }
       .in-sum {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        margin-top: 10px;
-        padding-top: 12px;
-        border-top: 1px solid var(--border);
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+        margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--pl-line);
       }
       .in-sum-i { text-align: center; }
-      .in-sum-i b { display: block; font-size: 16px; font-weight: 800; color: var(--text); }
-      .in-sum-i span { font-size: 10px; color: var(--text-faint); }
-      .in-gender { display: flex; margin-top: 8px; }
+      .in-sum-i b { display: block; font-family: var(--pl-font-pixel); font-size: 14px; font-weight: 400; color: var(--pl-text); line-height: 1.3; }
+      .in-sum-i span { font-size: 9px; color: var(--pl-text-3); }
+      .in-label {
+        display: flex; justify-content: space-between; align-items: baseline;
+        font-size: 12px; font-weight: 600; color: var(--pl-text); margin-bottom: 6px;
+      }
+      .in-count { font-family: var(--pl-font-pixel); font-size: 9px; color: var(--pl-text-3); font-weight: 400; }
+      .in-count.over { color: var(--pl-red); }
+      .in-gender { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
       .in-g {
-        flex: 1;
-        border: 1px solid var(--border-input);
-        background: var(--surface-2);
-        color: var(--text-muted);
-        border-radius: 10px;
-        padding: 10px 0;
-        font-size: 13px;
-        font-weight: 700;
-        font-family: inherit;
-        cursor: pointer;
+        height: 32px; border: 1px solid var(--pl-line-2); border-bottom: 2px solid var(--pl-line-2);
+        border-radius: 2px; background: var(--pl-surface); color: var(--pl-text-2);
+        font-size: 11px; font-family: inherit; cursor: pointer;
       }
-      .in-g + .in-g { margin-left: 8px; }
-      .in-g.on {
-        border-color: var(--accent);
-        background: color-mix(in srgb, var(--accent) 14%, var(--surface));
-        color: var(--accent);
-      }
-      .in-g[disabled] { opacity: 0.6; cursor: default; }
-      .in-bd { display: flex; margin-top: 8px; }
+      .in-g.on { border-color: var(--pl-gold); background: var(--pl-gold-soft); color: var(--pl-text); }
+      .in-g:active { transform: translateY(1px); border-bottom-width: 1px; }
+      .in-bd { display: flex; gap: 6px; }
       .in-bd-in {
-        flex: 1;
-        min-width: 0;
-        border: 1px solid var(--border-input);
-        background: var(--surface-2);
-        color: var(--text);
-        border-radius: 10px;
-        padding: 10px 12px;
-        font-size: 14px;
-        font-family: inherit;
+        flex: 1; min-width: 0; height: 34px; padding: 0 9px;
+        border: 1px solid var(--pl-line-2); border-radius: 2px;
+        background: var(--pl-bg); color: var(--pl-text); font-size: 12px; font-family: inherit;
       }
-      .in-bd-in[disabled] { opacity: 0.6; }
-      .in-bd > * + * { margin-left: 8px; }
+      .in-bd-in[disabled] { opacity: .55; }
+      .in-btn {
+        height: 32px; padding: 0 12px; border: 1px solid #8f5c0d; border-bottom: 2px solid #8f5c0d;
+        border-radius: 2px; background: var(--pl-gold); color: var(--pl-gold-ink);
+        font-family: var(--pl-font-pixel); font-size: 10px; cursor: pointer;
+      }
+      .in-btn.ghost { background: var(--pl-surface); border-color: var(--pl-line-2); border-bottom-color: var(--pl-line-2); color: var(--pl-text-2); }
+      .in-btn[disabled] { opacity: .45; cursor: default; }
+      .in-btn:active { transform: translateY(1px); border-bottom-width: 1px; }
+      .in-cost {
+        margin-top: 8px; padding: 7px 9px; background: var(--pl-bg);
+        border: 1px solid var(--pl-line); border-left: 3px solid var(--pl-gold); border-radius: 2px;
+        font-size: 10px; line-height: 1.7; color: var(--pl-text-2);
+      }
+      .in-cost b { color: var(--pl-gold); font-family: var(--pl-font-pixel); font-weight: 400; }
+      .in-cost.warn { border-left-color: var(--pl-red); color: var(--pl-red); }
+      .in-ta {
+        width: 100%; min-height: 76px; padding: 8px 9px; border: 1px solid var(--pl-line-2);
+        border-radius: 2px; background: var(--pl-bg); color: var(--pl-text);
+        font-size: 12px; line-height: 1.7; font-family: inherit; resize: vertical;
+      }
+      .in-preview { margin-top: 9px; padding: 8px 9px; background: var(--pl-bg); border: 1px dashed var(--pl-line-2); border-radius: 2px; }
+      .in-preview-t { font-family: var(--pl-font-pixel); font-size: 9px; color: var(--pl-text-3); margin-bottom: 4px; }
+      .in-preview-b { font-size: 11px; line-height: 1.6; color: var(--pl-text-2); word-break: break-word; }
+      .in-preview-b.empty { color: var(--pl-text-3); }
+      .in-act { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6px; margin-top: 9px; }
+      .in-note { margin: 8px 2px 0; font-size: 10px; line-height: 1.7; color: var(--pl-text-3); }
     `,
   template: `
-    <div class="in-page">
-      <div class="in-head">
-        <router-link class="in-back" to="/mine">← 我的</router-link>
-        <div class="in-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M9 2h6v2H9zm0 8h6v2H9zm6-6h2v6h-2zM7 4h2v6H7zM4 18h2v4H4zm14 0h2v4h-2zM8 14h8v2H8zm-2 2h2v2H6zm10 0h2v2h-2z"/> </svg>  个人信息</div>
-      </div>
-      <div id="inBody"><div class="in-card">正在读取…</div></div>
+    <div class="gp-wrap in-wrap">
+      <header class="gp-top">
+        <router-link class="gp-back" to="/workshop">‹ 工坊</router-link>
+        <div class="gp-title-wrap">
+          <h1 class="gp-title">个人信息</h1>
+          <span class="gp-en">CREW PROFILE</span>
+        </div>
+      </header>
+      <div id="inBody"><div class="in-card"><div class="in-cost">正在读取…</div></div></div>
     </div>`,
   mounted() {
     const $ = (id) => document.getElementById(id)
@@ -297,7 +184,9 @@ export default {
       const dirty = clean(bio) !== saved
       const enough = balance >= COST
       $('inBody').innerHTML =
-        '<div class="in-card">' +
+        '<section class="gp-panel">' +
+        '<div class="gp-panel-head"><span class="gp-panel-title">驻站画师</span><span class="gp-panel-en">STATION CREW</span></div>' +
+        '<div class="gp-panel-body">' +
         '<div class="in-me">' +
         '<canvas id="inAv"></canvas>' +
         '<div class="in-me-n">' +
@@ -307,7 +196,7 @@ export default {
         '<div class="in-tags">' +
         '<span class="in-tag">' + (gender ? GENDER_LABEL[gender] : '性别未填') + '</span>' +
         '<span class="in-tag' + (todayBd ? ' today' : '') + '">' +
-  (birthday ? ' ' + bdText(birthday) + (todayBd ? '　今天！' : '') : '生日未填') +
+        (birthday ? ' ' + bdText(birthday) + (todayBd ? '　今天！' : '') : '生日未填') +
         '</span>' +
         (joinedAt ? '<span class="in-tag"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 20h16v2H4zm16-10h2v10h-2zM2 10h2v10H2zm2-2h2v2H4zm2-2h2v2H6zm2-2h2v2H8zm2-2h4v2h-4zm4 2h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2zM8 14h2v6H8zm2-2h4v2h-4zm4 2h2v6h-2z"/> </svg>  入住 ' + daysSince(joinedAt) + ' 天</span>' : '') +
         '</div>' +
@@ -319,10 +208,12 @@ export default {
             '<div class="in-sum-i"><b>' + received + '</b><span>收到像素币</span></div>' +
             '</div>'
           : '') +
-        '</div>' +
+        '</div></section>' +
 
         /* 性别 / 生日。生日一年只能改一次，锁住时输入框和按钮都置灰 */
-        '<div class="in-card">' +
+        '<section class="gp-panel">' +
+        '<div class="gp-panel-head"><span class="gp-panel-title">基本资料</span><span class="gp-panel-en">ABOUT YOU</span></div>' +
+        '<div class="gp-panel-body">' +
         '<div class="in-label"><span>性别</span></div>' +
         '<div class="in-gender" id="inGender">' +
         GENDER_KEYS.map(
@@ -332,7 +223,7 @@ export default {
             '</button>'
         ).join('') +
         '</div>' +
-        '<div class="in-label" style="margin-top:16px"><span>生日</span>' +
+        '<div class="in-label" style="margin-top:12px"><span>生日</span>' +
         (bdLock > 0 ? '<span class="in-count">还要 ' + Math.ceil(bdLock / 86400000) + ' 天才能改</span>' : '') +
         '</div>' +
         '<div class="in-bd">' +
@@ -353,17 +244,18 @@ export default {
           ? '生日一年只能改一次，所以这份礼物一年也只有一次。'
           : '填下之后一年只能改一次，想清楚再填～') +
         '</div>' +
-        '</div>' +
+        '</div></section>' +
 
-        '<div class="in-card">' +
-        '<div class="in-label"><span>简介内容</span>' +
-        '<span class="in-count' + (clean(bio).length > MAX ? ' over' : '') + '" id="inCount">' +
+        '<section class="gp-panel">' +
+        '<div class="gp-panel-head"><span class="gp-panel-title">个人简介</span><span class="gp-panel-en">BIO</span>' +
+        '<span class="gp-panel-r in-count' + (clean(bio).length > MAX ? ' over' : '') + '" id="inCount">' +
         clean(bio).length + ' / ' + MAX + '</span></div>' +
+        '<div class="gp-panel-body">' +
         '<textarea class="in-ta" id="inTa" maxlength="200" placeholder="一句话介绍自己，比如「画像素的猫」「在像素小镇摸鱼三年」"></textarea>' +
         '<div class="in-cost' + (enough ? '' : ' warn') + '">' +
         (enough
           ? '保存一次花 <b>' + COST + '</b> 个像素币，之后每次修改都要再花。内容没变化不会扣。'
-          : '保存需要 ' + COST + ' 个像素币，你只有 ' + balance + ' 个，还差 ' + (COST - balance) + ' 个。去「我的」签到攒一攒吧。') +
+          : '保存需要 ' + COST + ' 个像素币，你只有 ' + balance + ' 个，还差 ' + (COST - balance) + ' 个。去「工坊」签到攒一攒吧。') +
         '</div>' +
         '<div class="in-preview"><div class="in-preview-t">别人看到的效果</div>' +
         '<div class="in-preview-b' + (clean(bio) ? '' : ' empty') + '" id="inPv">' +
@@ -371,9 +263,9 @@ export default {
         '<div class="in-act">' +
         '<button class="in-btn ghost" type="button" id="inClear">清空</button>' +
         '<button class="in-btn" type="button" id="inSave"' + (dirty && enough ? '' : ' disabled') + '>' +
-  (dirty ? '保存（' + COST + '）' : '已保存') + '</button>' +
-        '</div></div>' +
-        '<p class="in-note">简介会显示在「我的」页面和你的作品作者信息里。<br />请勿填联系方式或引流内容，管理员可能会清空。</p>'
+        (dirty ? '保存（' + COST + '）' : '已保存') + '</button>' +
+        '</div></div></section>' +
+        '<p class="in-note">简介会显示在工坊页面和你的作品作者信息里。<br />请勿填联系方式或引流内容，管理员可能会清空。</p>'
 
       const ta = $('inTa')
       ta.value = bio

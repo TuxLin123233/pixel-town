@@ -10,136 +10,72 @@ export default {
   name: 'tasks',
   title: '每日任务',
   css: `
+
       [hidden] { display: none !important; }
-      :root {
-        --bg: #faf5ef;
-        --surface: #ffffff;
-        --surface-2: #efe9e0;
-        --text: #3b342c;
-        --text-muted: #6b5f50;
-        --text-faint: #b0a697;
-        --border: #efe7da;
-        --border-strong: #e0d3c0;
-        --accent: #5b8def;
-        --ok: #4caf7d;
-      }
-      .tk-wrap {
-        max-width: 460px;
-        margin: 0 auto;
-        padding: 14px 16px 96px;
-      }
-      .tk-back {
-        display: inline-block;
-        border: 1px solid var(--border-strong);
-        background: var(--surface-2);
-        color: var(--text-muted);
-        border-radius: 999px;
-        padding: 6px 13px;
-        font-size: 12px;
-        font-weight: 700;
-        text-decoration: none;
-        cursor: pointer;
-      }
-      .tk-head {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin: 12px 0 4px;
-      }
-      .tk-head2 {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 2px;
-      }
-      .tk-title { font-size: 19px; font-weight: 800; color: var(--text); }
-      .tk-sum { font-size: 12px; color: var(--text-faint); text-align: right; line-height: 1.6; }
-      .tk-sum b { color: var(--text); font-size: 14px; }
-
+      .tk-sum { font-size: 11px; color: var(--pl-text-3); line-height: 1.7; margin-bottom: 8px; }
+      .tk-sum b { font-family: var(--pl-font-pixel); font-weight: 400; color: var(--pl-text); font-size: 13px; }
       .tk-bar {
-        height: 8px;
-        border-radius: 999px;
-        background: var(--surface-2);
-        overflow: hidden;
-        margin: 10px 0 14px;
+        height: 8px; border: 1px solid var(--pl-line); border-radius: 2px;
+        background: var(--pl-bg); overflow: hidden; margin: 0 0 10px;
       }
-      .tk-bar-in {
-        height: 100%;
-        width: 0;
-        background: var(--accent);
-        border-radius: 999px;
-        transition: width 0.25s;
-      }
-      .tk-bar-in.full { background: var(--ok); }
-
-      .tk-list { display: flex; flex-direction: column; gap: 10px; }
+      .tk-bar-in { height: 100%; width: 0; background: var(--pl-gold); transition: width .25s; }
+      .tk-bar-in.full { background: var(--pl-green); }
+      .tk-list { display: flex; flex-direction: column; gap: 6px; }
       .tk-item {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 12px 13px;
+        display: flex; align-items: center; gap: 9px; padding: 8px 9px;
+        background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 2px;
       }
-      .tk-item.done { border-color: var(--ok); }
-      .tk-item.claimed { opacity: 0.62; }
+      .tk-item.done { border-color: var(--pl-gold); }
+      .tk-item.claimed { opacity: .6; }
       .tk-ico {
-        width: 34px; height: 34px; flex: 0 0 34px; border-radius: 11px;
-        background: var(--surface-2);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 16px;
+        width: 30px; height: 30px; flex: 0 0 30px; display: flex; align-items: center; justify-content: center;
+        background: var(--pl-surface); border: 1px solid var(--pl-line); border-radius: 2px;
+        font-family: var(--pl-font-pixel); font-size: 12px; color: var(--pl-text-2);
       }
-      .tk-item.done .tk-ico { background: #e6f6ed; }
       .tk-main { flex: 1; min-width: 0; }
-      .tk-text { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.4; display: block; }
+      .tk-text { display: block; font-size: 12px; font-weight: 600; color: var(--pl-text); line-height: 1.45; }
       .tk-item.claimed .tk-text { text-decoration: line-through; }
-      .tk-prog { font-size: 11px; color: var(--text-faint); margin-top: 3px; display: block; }
+      .tk-prog { display: block; font-size: 10px; color: var(--pl-text-3); margin-top: 2px; }
       .tk-btn {
-        flex: none;
-        border: 0;
-        border-radius: 11px;
-        padding: 9px 13px;
-        font-size: 12px;
-        font-weight: 800;
-        font-family: inherit;
-        background: var(--surface-2);
-        color: var(--text-faint);
-        cursor: default;
+        flex: none; height: 30px; padding: 0 9px; border: 1px solid var(--pl-line-2);
+        border-bottom: 2px solid var(--pl-line-2); border-radius: 2px; background: var(--pl-surface);
+        color: var(--pl-text-3); font-family: var(--pl-font-pixel); font-size: 10px; cursor: default;
       }
-      .tk-btn.can { background: var(--accent); color: #fff; cursor: pointer; }
-      .tk-btn.busy { opacity: 0.6; cursor: wait; }
-      .tk-note {
-        margin-top: 16px;
-        font-size: 12px;
-        color: var(--text-faint);
-        line-height: 1.8;
-      }
+      .tk-btn.can { background: var(--pl-gold); border-color: #8f5c0d; border-bottom-color: #8f5c0d; color: var(--pl-gold-ink); cursor: pointer; }
+      .tk-btn.busy { opacity: .6; }
+      .tk-note { margin-top: 9px; font-size: 10px; color: var(--pl-text-3); line-height: 1.7; }
       .tk-msg {
-        margin-top: 12px;
-        font-size: 12px;
-        border-radius: 10px;
-        padding: 9px 11px;
-        background: var(--surface-2);
-        color: var(--text-muted);
+        margin-top: 8px; padding: 8px 9px; font-size: 11px; line-height: 1.6;
+        background: var(--pl-bg); border: 1px solid var(--pl-line); border-left: 3px solid var(--pl-gold);
+        border-radius: 2px; color: var(--pl-text-2);
       }
-      .tk-msg.bad { background: #fdecea; color: #c0392b; }
+      .tk-msg.bad { border-left-color: var(--pl-red); color: var(--pl-red); }
+
   `,
   template: `
-    <div class="tk-wrap">
-      <div class="tk-head">
-        <router-link class="tk-back" to="/mine">← 返回我的</router-link>
+    <div class="gp-wrap tk-wrap">
+      <header class="gp-top">
+        <router-link class="gp-back" to="/workshop">‹ 工坊</router-link>
+        <div class="gp-title-wrap">
+          <h1 class="gp-title">每日任务</h1>
+          <span class="gp-en">DAILY TASKS</span>
+        </div>
         <button class="lw-refresh" id="tkRefresh" type="button" data-label="刷新"></button>
-      </div>
-      <div class="tk-head2">
-        <span class="tk-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 6h2v14H4zm2 14h12v2H6zM18 6h2v14h-2zM6 4h2v2H6zm10 0h2v2h-2zm-6-2h4v2h-4zm0 4h4v2h-4zM8 2h2v6H8zm6 0h2v6h-2z"/> </svg>  每日任务</span>
-        <span class="tk-sum" id="tkSum" hidden></span>
-      </div>
-      <div class="tk-bar" id="tkBar" hidden><div class="tk-bar-in" id="tkBarIn"></div></div>
-      <div class="tk-list" id="tkList"></div>
-      <div class="tk-note" id="tkNote" hidden></div>
-      <div class="tk-msg" id="tkMsg" hidden></div>
+      </header>
+
+      <section class="gp-panel">
+        <div class="gp-panel-head">
+          <span class="gp-panel-title">今日进度</span>
+          <span class="gp-panel-en">PROGRESS</span>
+        </div>
+        <div class="gp-panel-body">
+          <div class="tk-sum" id="tkSum" hidden></div>
+          <div class="tk-bar" id="tkBar" hidden><div class="tk-bar-in" id="tkBarIn"></div></div>
+          <div class="tk-list" id="tkList"></div>
+          <div class="tk-note" id="tkNote" hidden></div>
+          <div class="tk-msg" id="tkMsg" hidden></div>
+        </div>
+      </section>
     </div>
   `,
   mounted() {
