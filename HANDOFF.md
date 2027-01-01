@@ -127,6 +127,22 @@ chromium --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
 
 **新增公开页面时记得加进 `PUBLIC_PATHS`**；新增需要登录才能做的按钮，照 `goLogin(msg)` 的模式带 `next`。
 
+## 分享卡片（动态 OG）
+
+分享链接格式没变，仍是 `/gallery?t=时间戳`，但卡片内容现在是按作品动态生成的：
+
+- **`web/functions/gallery.js`**：接管 `/gallery` 的 HTML。带 `?t=` 且查得到作品时，把
+  `<title>`、`description`、`og:title/description/url/image`、`twitter:*` 换成这件作品的，并补
+  `og:image:width/height`；没有 `?t=` 时原样返回 `index.html`。
+  注意它手写了一份和 `_headers` 相同的 CSP/安全头（Function 响应不会套静态 `_headers`），改安全头记得两处同步。
+- **`web/functions/og.png.js`**：`/og.png?t=时间戳` 生成 512×512 PNG 卡片；没参数、查不到或被删时
+  302 回退到 `/icons/icon-512.png`。带长缓存（`max-age=86400, s-maxage=604800`）。
+- **`web/functions/api/_og.js`**：纯 JS 渲染 + PNG 编码（Workers 没有 canvas/zlib）：
+  纸色底 `#fdf8f2`、画作最近邻放大到 384×384 居中、细线框、底部 5×7 像素字标 `PIXEL TOWN`。
+  `CompressionStream('deflate')` 压 IDAT，CRC32 自己算。改卡面样式只改这一个文件。
+- 本地验证（不依赖 wrangler）：import `_og.js` 的 `renderOgPng(work)` 直接写 PNG 出来看；
+  `gallery.js` / `og.png.js` 可传入假 `env`（`LIGHTFIELD_KV` + `ASSETS.fetch` 返回 index.html）单测。
+
 ## 已知遗留 / 建议的下一步
 
 按重要性排：
@@ -170,6 +186,10 @@ web/tools/
   design-language/        设计语言源文件与文档（DESIGN.md / INSTANCE.md）
   screenshot/server.mjs   mock 服务器（/__boot、/__preview、/api/* 假数据）
   screenshot/shoot.sh     批量截图脚本
+functions/                Cloudflare Pages Functions
+  gallery.js              /gallery 的 HTML：带 ?t= 时注入作品 OG meta
+  og.png.js               /og.png?t= 动态 512×512 分享图
+  api/_og.js              OG 图渲染 + PNG 编码 + meta 注入工具
 ```
 
 > 本文件只记录接手所需的事实与坑；设计规则看 `web/tools/design-language/DESIGN.md`，
