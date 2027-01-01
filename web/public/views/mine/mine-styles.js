@@ -249,9 +249,10 @@ export const mineStyles = `
         cursor: pointer;
         -webkit-appearance: none;
         appearance: none;
-        transition: background .12s, transform .06s;
+        transition: background-color .16s ease, border-color .16s ease, color .16s ease,
+          transform .1s ease, box-shadow .16s ease, filter .16s ease;
       }
-      .mine-wrap .pl-btn:active { transform: translateY(1px); }
+      .mine-wrap .pl-btn:active { transform: translateY(1px) scale(.98); }
       .mine-wrap .pl-btn-primary {
         background: var(--pl-gold);
         color: var(--pl-gold-ink);
@@ -270,21 +271,17 @@ export const mineStyles = `
       .mine-wrap .pl-btn-ghost:active { background: var(--pl-surface-2); }
 
       /* ============ 5. 快捷入口 ============ */
+      /* 8 个入口排成 4 列 2 行，全部可见；不做横向滚动（横滑会把后 3 个藏在屏外）。
+         窄屏下每列仍有 ~74px，48px 图标 + 两字标签放得下。 */
       .mine-wrap .pl-links { margin: 0 0 24px; }
       .mine-wrap .pl-links-row {
-        display: flex;
-        gap: 12px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px 8px;
         padding: 2px 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        -webkit-overflow-scrolling: touch;
       }
-      .mine-wrap .pl-links-row::-webkit-scrollbar { display: none; }
       .mine-wrap .pl-link {
-        flex: none;
-        width: 56px;
+        min-width: 0;
         display: flex;
         flex-direction: column;
         align-items: center;

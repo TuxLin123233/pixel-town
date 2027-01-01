@@ -193,9 +193,10 @@ export const userStyles = `
         cursor: pointer;
         -webkit-appearance: none;
         appearance: none;
-        transition: background 0.12s, transform 0.06s;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease,
+          transform 0.1s ease, box-shadow 0.16s ease, filter 0.16s ease;
       }
-      .u-wrap .pl-btn:active { transform: translateY(1px); }
+      .u-wrap .pl-btn:active { transform: translateY(1px) scale(.98); }
       .u-wrap .u-act[hidden] { display: none !important; }
       .u-wrap .pl-btn-primary { background: var(--pl-gold); color: var(--pl-gold-ink); }
       .u-wrap .pl-btn-ghost {

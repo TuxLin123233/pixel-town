@@ -4,7 +4,7 @@
  * 结构（自上而下）：
  *   顶栏（我的 + 通知 / 设置）→ 个人条（头像 + 名字 + 简介 + 等级）
  *   → 三栏数字（作品 / 光尘 / 天数）→ 签到 + 编辑资料
- *   → 快捷入口（横滑）→ 分段控件（作品 / 点赞 / 收藏）
+ *   → 快捷入口（4 列 2 行）→ 分段控件（作品 / 点赞 / 收藏）
  *   → 三份 3 列网格（#mineGrid / #likedGrid / #favGrid，点标签原地切换）
  *
  * 说明：views/mine.js 会按 id 取元素，模板里所有 id 必须保留。
@@ -87,7 +87,7 @@ export const mineTemplate = `<div class="container mine-wrap">
     <router-link class="pl-btn pl-btn-ghost" to="/intro">编辑资料</router-link>
   </div>
 
-  <!-- ============ 5. 快捷入口（横向滑动） ============ -->
+  <!-- ============ 5. 快捷入口（4 列 2 行，全部可见，不横滑） ============ -->
   <section class="pl-links">
     <div class="m-card" id="linkCard">
       <div class="pl-links-row m-links">

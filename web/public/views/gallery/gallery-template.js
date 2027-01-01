@@ -224,6 +224,7 @@ export const galleryTemplate = `<div class="container pl-page">
         <div class="report-reasons" id="reportReasons">
           <button class="report-reason" type="button" data-r="违法违规">违法违规</button>
           <button class="report-reason" type="button" data-r="色情低俗">色情低俗</button>
+          <button class="report-reason" type="button" data-r="血腥暴力">血腥暴力</button>
           <button class="report-reason" type="button" data-r="辱骂攻击">辱骂攻击</button>
           <button class="report-reason" type="button" data-r="抄袭他人">抄袭他人</button>
           <button class="report-reason" type="button" data-r="广告诈骗">广告诈骗</button>

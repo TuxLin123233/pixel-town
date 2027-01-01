@@ -31,9 +31,9 @@ import { EMOJI_MAP, swapEmoji } from './lw-pxicon/emoji.js'
   function readLevel() {
     try {
       var v = localStorage.getItem(LEVEL_KEY)
-      /* 默认 low：图标不再常驻动画（每个图标一个 setInterval，很费电也很卡）。
-         想要动画可以去设置里切到 std / rich。 */
-      return LEVELS.indexOf(v) >= 0 ? v : 'low'
+      /* 默认 std（和设置页显示的「标准」一致）：图标只在选中 / 悬停 / 点击时动，
+         不是满屏常驻定时器；嫌费电可以去设置里切到 low / off。 */
+      return LEVELS.indexOf(v) >= 0 ? v : 'std'
     } catch (e) {
       return 'std'
     }
