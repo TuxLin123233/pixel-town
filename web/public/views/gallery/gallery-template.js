@@ -147,72 +147,91 @@ export const galleryTemplate = `<div class="container pl-page">
       <div class="copyright">© 2026 像素小镇 · 版权所有 · 作者 Lin Sifan</div>
     </div>
 
+    <!-- 作品详情 · 展品卡（推倒旧「作品预览 / 评论」结构重写） -->
     <div class="preview-overlay" id="previewOverlay" hidden>
       <!-- preview-box 支持往下一拖关闭：评论多的时候不用去够右上角的按钮 -->
-      <div class="preview-box" id="previewBox">
+      <div class="preview-box exhibit" id="previewBox">
         <div class="preview-grab" aria-hidden="true"></div>
-        <div class="preview-head">
-          <span class="preview-title" id="previewTitle">作品预览</span>
+        <header class="preview-head">
+          <span class="ex-h-l">
+            <span class="ex-kicker">陈列廊 · 展品</span>
+            <span class="preview-title" id="previewTitle">作品预览</span>
+          </span>
           <button class="preview-close" id="previewClose" type="button">关闭</button>
-        </div>
+        </header>
+
         <div class="preview-body" id="previewBody">
-        <!-- 画布单独包一层：这块要归「往下一拖关闭」的手势管。
-             touch-action:none 是必须的 —— 评论区展开后弹窗本身可滚，
-             浏览器会把纵向拖动当成原生滚动，抢走指针并发 pointercancel，
-             结果就是按下去立刻被取消、怎么拖都关不掉。 -->
-        <div class="preview-art" id="previewArt">
-        <canvas id="previewCanvas" width="16" height="16" hidden></canvas>
-        <img id="previewImg" alt="作品预览" draggable="false">
-        </div>
-        <div class="preview-info">
-          <div class="preview-who">
-            <span class="preview-av" id="previewAv"></span>
-            <button class="preview-author-btn" id="previewAuthor" type="button"></button>
-            <button class="preview-report" id="previewReportUser" type="button" hidden>举报该用户</button>
+
+          <!-- 1. 展台：木框画作 -->
+          <div class="ex-stage">
+            <div class="preview-art" id="previewArt">
+              <canvas id="previewCanvas" width="16" height="16" hidden></canvas>
+              <img id="previewImg" alt="作品预览" draggable="false">
+            </div>
           </div>
-          <div class="preview-bio" id="previewBio" hidden></div>
-          <span id="previewTime" class="preview-time"></span>
-        </div>
-        <div class="preview-like">
-          <button class="like-btn" id="previewLike" type="button" title="送像素币给这幅画">送像素币 <span id="previewLikeCount">0</span></button>
-          <button class="fav-btn" id="previewFav" type="button" title="收藏这幅画">收藏</button>
-          <button class="vote-btn" id="previewVoteBtn" type="button" hidden>投一票</button>
-          <button class="share-btn" id="previewShare" type="button">复制链接</button>
-          <button class="share-btn" id="previewCard" type="button">卡片</button>
-          <button class="share-btn" id="previewPaletteBtn" type="button" aria-expanded="false">用色</button>
-          <button class="report-hold" id="previewReport" type="button">长按举报</button>
-        </div>
-        <div class="cmt-box" id="cmtBox">
-          <div class="cmt-head">
-            <span class="cmt-title">评论</span>
-            <button class="lw-refresh" id="cmtRefresh" type="button" data-label="刷新"></button>
+
+          <!-- 2. 铭牌：作者 + 简介 + 入档时间 -->
+          <section class="ex-plaque">
+            <div class="ex-plaque-top">
+              <span class="preview-who">
+                <span class="preview-av" id="previewAv"></span>
+                <button class="preview-author-btn" id="previewAuthor" type="button"></button>
+              </span>
+              <button class="preview-report" id="previewReportUser" type="button" hidden>举报该用户</button>
+            </div>
+            <div class="preview-bio" id="previewBio" hidden></div>
+            <div class="ex-plaque-foot">
+              <span class="ex-foot-lab">入档</span>
+              <span class="preview-time" id="previewTime"></span>
+            </div>
+          </section>
+
+          <!-- 3. 操作键帽 -->
+          <div class="preview-like ex-keys" aria-label="作品操作">
+            <button class="like-btn" id="previewLike" type="button" title="送像素币给这幅画">送像素币 <span id="previewLikeCount">0</span></button>
+            <button class="fav-btn" id="previewFav" type="button" title="收藏这幅画">收藏</button>
+            <button class="vote-btn" id="previewVoteBtn" type="button" hidden>投一票</button>
+            <button class="share-btn" id="previewShare" type="button">复制链接</button>
+            <button class="share-btn" id="previewCard" type="button">卡片</button>
+            <button class="share-btn" id="previewPaletteBtn" type="button" aria-expanded="false">用色</button>
+            <button class="report-hold" id="previewReport" type="button">长按举报</button>
           </div>
-          <textarea class="cmt-in" id="cmtInput" maxlength="200" rows="2"
-                    placeholder="说点什么…（登录后才能评论）"></textarea>
-          <div class="cmt-act">
-            <span class="cmt-count" id="cmtCount"></span>
-            <button class="cmt-send" id="cmtSend" type="button" disabled>发表</button>
+
+          <!-- 4. 用色面板 -->
+          <div class="pal-box ex-pal" id="previewPalette" hidden>
+            <div class="pal-head">
+              <span class="pal-title">这幅画用的颜色</span>
+              <span class="pal-count" id="palCount"></span>
+            </div>
+            <div class="pal-grid" id="palGrid"></div>
+            <div class="pal-tip">点任意色块即可复制它的色号</div>
           </div>
-          <button class="cmt-fold" id="cmtFold" type="button" aria-expanded="false">
-            <span class="cmt-fold-ico">▼</span>
-            <span id="cmtFoldTx">展开评论</span>
-            <span class="cmt-fold-num" id="cmtFoldNum"></span>
-          </button>
-          <div class="cmt-scroll" id="cmtScroll" hidden>
-            <div class="cmt-list" id="cmtList"></div>
-            <button class="cmt-more" id="cmtMore" type="button" hidden></button>
-          </div>
-        </div>
-        <div class="report-progress" id="reportProgress" hidden><i></i></div>
-        <div class="pal-box" id="previewPalette" hidden>
-          <div class="pal-head">
-            <span class="pal-title">这幅画用到的颜色</span>
-            <span class="pal-count" id="palCount"></span>
-          </div>
-          <div class="pal-grid" id="palGrid"></div>
-          <div class="pal-tip">点任意色块即可复制它的色号</div>
-        </div>
-        <div class="preview-note">仅支持预览，不可载入作画。请勿抄袭或直接提交他人的作品。对着画右键（手机长按）可以转发或保存。</div>
+
+          <!-- 5. 留言板 -->
+          <section class="cmt-box ex-cmts" id="cmtBox">
+            <div class="cmt-head">
+              <span class="cmt-title">站内留言</span>
+              <button class="lw-refresh" id="cmtRefresh" type="button" data-label="刷新"></button>
+            </div>
+            <textarea class="cmt-in" id="cmtInput" maxlength="200" rows="2"
+                      placeholder="说点什么…（登录后才能评论）"></textarea>
+            <div class="cmt-act">
+              <span class="cmt-count" id="cmtCount"></span>
+              <button class="cmt-send" id="cmtSend" type="button" disabled>发表</button>
+            </div>
+            <button class="cmt-fold" id="cmtFold" type="button" aria-expanded="false">
+              <span class="cmt-fold-ico">▼</span>
+              <span id="cmtFoldTx">展开评论</span>
+              <span class="cmt-fold-num" id="cmtFoldNum"></span>
+            </button>
+            <div class="cmt-scroll" id="cmtScroll" hidden>
+              <div class="cmt-list" id="cmtList"></div>
+              <button class="cmt-more" id="cmtMore" type="button" hidden></button>
+            </div>
+          </section>
+
+          <div class="report-progress" id="reportProgress" hidden><i></i></div>
+          <div class="preview-note">仅支持预览，不可载入作画。请勿抄袭或直接提交他人的作品。对着画右键（手机长按）可以转发或保存。</div>
         </div>
       </div>
     </div>

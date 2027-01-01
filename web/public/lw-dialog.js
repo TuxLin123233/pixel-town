@@ -25,11 +25,11 @@
     '@keyframes lwd-mask-out{to{opacity:0}}' +
     '.lwd-box{position:relative;width:100%;max-width:330px;overflow:hidden;padding:0;' +
     'background:var(--pl-surface,#fffdf8);color:var(--pl-text,#1f1c17);' +
-    'border:2px solid #1f1c17;border-radius:4px;' +
-    'box-shadow:4px 4px 0 rgba(31,28,23,.72);' +
+    'border:1px solid var(--pl-line-2,#b8af98);border-radius:4px;' +
+    'box-shadow:2px 2px 0 rgba(31,28,23,.18);' +
     'font-family:var(--pl-font-ui,-apple-system,"PingFang SC",sans-serif);' +
     'animation:lwd-in .24s cubic-bezier(.2,1.3,.4,1);}' +
-    'html[data-mood="dark"] .lwd-box{border-color:#8a7a5c;box-shadow:4px 4px 0 rgba(0,0,0,.62);}' +
+    'html[data-mood="dark"] .lwd-box{border-color:#454c5d;box-shadow:2px 2px 0 rgba(0,0,0,.35);}' +
     '@keyframes lwd-in{from{opacity:0;transform:translateY(10px) scale(.97)}' +
     '60%{opacity:1;transform:translateY(-2px) scale(1.012)}' +
     'to{opacity:1;transform:none}}' +
@@ -39,7 +39,7 @@
     '.lwd-mask .lwd-box,.lwd-mask.lwd-out .lwd-box{animation:none!important}}' +
     /* 顶部深墨终端条：像素字标题 + 金色分隔线 + 指示灯 */
     '.lwd-head{display:flex;align-items:center;gap:7px;padding:9px 10px;background:#1f1c17;' +
-    'border-bottom:2px solid var(--pl-gold,#d9901a);}' +
+    'border-bottom:1px solid var(--pl-gold,#d9901a);}' +
     'html[data-mood="dark"] .lwd-head{background:#0e1015;}' +
     '.lwd-led{width:5px;height:5px;flex:none;background:var(--pl-gold,#d9901a);' +
     'box-shadow:0 0 0 1px rgba(242,180,65,.3);}' +
@@ -50,7 +50,7 @@
     'color:#8a7f6a;letter-spacing:.12em;}' +
     '.lwd-body{padding:14px 14px 13px;}' +
     '.lwd-ico{width:34px;height:34px;margin:0 auto 10px;display:flex;align-items:center;' +
-    'justify-content:center;border:2px solid var(--pl-gold,#d9901a);border-radius:2px;' +
+    'justify-content:center;border:1px solid var(--pl-gold,#d9901a);border-radius:2px;' +
     'background:var(--pl-gold-soft,rgba(217,144,26,.14));' +
     'color:var(--pl-gold,#d9901a);font-family:var(--pl-font-pixel,ui-monospace,monospace);' +
     'font-size:18px;line-height:1;box-shadow:2px 2px 0 rgba(31,28,23,.16);}' +
@@ -59,7 +59,7 @@
     '.lwd-msg{font-size:12.5px;line-height:1.85;color:var(--pl-text-2,#5f5847);' +
     'text-align:center;white-space:pre-wrap;word-break:break-word;}' +
     '.lwd-in{display:block;width:100%;box-sizing:border-box;margin-top:11px;' +
-    'border:2px solid var(--pl-line-2,#b8af98);border-radius:2px;' +
+    'border:1px solid var(--pl-line-2,#b8af98);border-radius:2px;' +
     'background:var(--pl-bg,#f4f1e7);color:var(--pl-text,#1f1c17);padding:9px 10px;' +
     'font-size:13px;font-family:var(--pl-font-pixel,ui-monospace,monospace);outline:none;}' +
     '.lwd-in:focus{border-color:var(--pl-gold,#d9901a);}' +
@@ -69,9 +69,9 @@
     'font-family:var(--pl-font-pixel,ui-monospace,monospace);font-size:12px;font-weight:400;' +
     'letter-spacing:.04em;cursor:pointer;transition:transform .08s ease,filter .08s ease;}' +
     '.lwd-cancel{background:var(--pl-bg,#f4f1e7);color:var(--pl-text-2,#5f5847);' +
-    'border:2px solid var(--pl-line-2,#b8af98);border-bottom-width:4px;}' +
+    'border:1px solid var(--pl-line-2,#b8af98);border-bottom-width:3px;}' +
     '.lwd-ok{background:var(--pl-gold,#d9901a);color:var(--pl-gold-ink,#1f1c17);' +
-    'border:2px solid #8f5c0d;border-bottom-width:4px;}' +
+    'border:1px solid #8f5c0d;border-bottom-width:3px;}' +
     '.lwd-ok.danger{background:var(--pl-red,#c0392b);color:#fff;border-color:#8a2419;}' +
     '.lwd-btns button:active{transform:translateY(2px);filter:brightness(.96);}' +
     '.lwd-btns button:focus-visible{outline:2px solid var(--pl-gold,#d9901a);outline-offset:2px;}' +

@@ -1064,8 +1064,8 @@ html[data-mood="dark"] header.hud .hud-lamp { background: #0a0c10; border-top-co
 /* ---------- 1. 全局 toast / 提示条 ---------- */
 html body #toast {
   border-radius: 2px !important;
-  border: 2px solid #1f1c17 !important;
-  border-left: 6px solid var(--pl-gold) !important;
+  border: 1px solid var(--pl-line-2) !important;
+  border-left: 4px solid var(--pl-gold) !important;
   background: #1f1c17 !important;
   color: #f7f0de !important;
   font-family: var(--pl-font-pixel) !important;
@@ -1074,7 +1074,7 @@ html body #toast {
   line-height: 1.6 !important;
   letter-spacing: 0.02em;
   padding: 10px 14px !important;
-  box-shadow: 3px 3px 0 rgba(31, 28, 23, 0.3) !important;
+  box-shadow: 2px 2px 0 rgba(31, 28, 23, 0.16) !important;
 }
 html[data-mood='dark'] body #toast {
   background: #0e1015 !important;
@@ -1086,15 +1086,15 @@ html[data-mood='dark'] body #toast {
 
 html body .u-wrap .u-msg {
   border-radius: 2px !important;
-  border: 2px solid #1f1c17 !important;
-  border-left: 6px solid var(--pl-gold) !important;
+  border: 1px solid var(--pl-line-2) !important;
+  border-left: 4px solid var(--pl-gold) !important;
   background: #1f1c17 !important;
   color: #f7f0de !important;
   font-family: var(--pl-font-pixel) !important;
   font-size: 12px !important;
   font-weight: 400 !important;
   padding: 10px 14px !important;
-  box-shadow: 3px 3px 0 rgba(31, 28, 23, 0.3) !important;
+  box-shadow: 2px 2px 0 rgba(31, 28, 23, 0.16) !important;
 }
 html body .u-wrap .u-msg.bad {
   border-left-color: #ffb3a8 !important;
@@ -1104,13 +1104,13 @@ html body .u-wrap .u-msg.bad {
 
 html body .ach-new {
   border-radius: 3px !important;
-  border: 2px solid #1f1c17 !important;
-  border-left: 6px solid var(--pl-gold) !important;
+  border: 1px solid var(--pl-line-2) !important;
+  border-left: 4px solid var(--pl-gold) !important;
   background: var(--pl-surface) !important;
   box-shadow: 3px 3px 0 rgba(31, 28, 23, 0.42) !important;
   padding: 11px 14px !important;
 }
-html[data-mood='dark'] body .ach-new { border-color: #8a7a5c !important; }
+html[data-mood='dark'] body .ach-new { border-color: var(--pl-line-2) !important; }
 html body .ach-new-t {
   font-family: var(--pl-font-pixel) !important;
   font-size: 12px !important;
@@ -1174,9 +1174,9 @@ html body .start-box,
 html body .imgmode-box {
   background: var(--pl-surface) !important;
   color: var(--pl-text) !important;
-  border: 2px solid #1f1c17 !important;
+  border: 1px solid var(--pl-line-2) !important;
   border-radius: 4px !important;
-  box-shadow: 4px 4px 0 rgba(31, 28, 23, 0.6) !important;
+  box-shadow: 2px 2px 0 rgba(31, 28, 23, 0.16) !important;
   font-family: var(--pl-font-ui) !important;
 }
 html[data-mood='dark'] body .preview-box,
@@ -1186,8 +1186,8 @@ html[data-mood='dark'] body .consent-box,
 html[data-mood='dark'] body .mode-box,
 html[data-mood='dark'] body .start-box,
 html[data-mood='dark'] body .imgmode-box {
-  border-color: #8a7a5c !important;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.62) !important;
+  border-color: var(--pl-line-2) !important;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35) !important;
 }
 
 /* 面板内边距统一，让头部能整条顶到边 */
@@ -1215,7 +1215,7 @@ html body .tip-head {
   margin: 0 -14px 14px !important;
   padding: 10px 12px !important;
   background: #1f1c17 !important;
-  border-bottom: 2px solid var(--pl-gold) !important;
+  border-bottom: 1px solid var(--pl-gold) !important;
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
@@ -1230,7 +1230,7 @@ html body .imgmode-title {
   margin: 0 -16px 14px !important;
   padding: 11px 12px !important;
   background: #1f1c17 !important;
-  border-bottom: 2px solid var(--pl-gold) !important;
+  border-bottom: 1px solid var(--pl-gold) !important;
   color: #f7f0de !important;
   font-family: var(--pl-font-pixel) !important;
   font-size: 13px !important;
@@ -1270,7 +1270,7 @@ html body .ps-close {
   height: 25px !important;
   padding: 0 9px !important;
   border: 1px solid #6b6250 !important;
-  border-bottom: 2px solid #0c0b08 !important;
+  border-bottom: 2px solid #3a3227 !important;
   border-radius: 2px !important;
   background: #2a241c !important;
   color: #f0e6cf !important;
@@ -1289,16 +1289,16 @@ html body .ps-close:active { transform: translateY(1px); }
 html body .ps-sheet {
   background: var(--pl-surface) !important;
   color: var(--pl-text) !important;
-  border: 2px solid #1f1c17 !important;
+  border: 1px solid var(--pl-line-2) !important;
   border-bottom: 0 !important;
-  border-top: 3px solid var(--pl-gold) !important;
+  border-top: 2px solid var(--pl-gold) !important;
   border-radius: 4px 4px 0 0 !important;
   box-shadow: 0 -3px 0 rgba(31, 28, 23, 0.25) !important;
 }
-html[data-mood='dark'] body .ps-sheet { border-color: #8a7a5c !important; border-top-color: var(--pl-gold) !important; }
+html[data-mood='dark'] body .ps-sheet { border-color: var(--pl-line-2) !important; border-top-color: var(--pl-gold) !important; }
 html body .ps-head {
   background: #1f1c17 !important;
-  border-bottom: 2px solid var(--pl-gold) !important;
+  border-bottom: 1px solid var(--pl-gold) !important;
   padding: 10px 12px !important;
 }
 html[data-mood='dark'] body .ps-head { background: #0e1015 !important; }
@@ -1314,7 +1314,7 @@ html body .ps-sheet .switch {
   border-radius: 2px !important;
   width: 42px !important;
   height: 22px !important;
-  border: 2px solid var(--pl-line-2) !important;
+  border: 1px solid var(--pl-line-2) !important;
   background: var(--pl-surface-2) !important;
 }
 html body .ps-sheet .switch::after {
@@ -1337,8 +1337,8 @@ html body .cmt-send {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 2px solid #8f5c0d !important;
-  border-bottom-width: 4px !important;
+  border: 1px solid #8f5c0d !important;
+  border-bottom-width: 3px !important;
   border-radius: 3px !important;
   background: var(--pl-gold) !important;
   color: var(--pl-gold-ink) !important;
@@ -1367,17 +1367,17 @@ html body .report-reason,
 html body .report-note,
 html body .cmt-in {
   border-radius: 2px !important;
-  border: 2px solid var(--pl-line-2) !important;
+  border: 1px solid var(--pl-line-2) !important;
   background: var(--pl-bg) !important;
   color: var(--pl-text) !important;
 }
 html body .consent-actions button {
-  border-bottom-width: 4px !important;
+  border-bottom-width: 3px !important;
   font-family: var(--pl-font-pixel) !important;
   font-size: 12px !important;
   font-weight: 400 !important;
 }
-html body .consent-actions button:last-child { border-color: #8f5c0d #8f5c0d #8f5c0d !important; border-bottom-width: 4px !important; }
+html body .consent-actions button:last-child { border-color: #8f5c0d #8f5c0d #8f5c0d !important; border-bottom-width: 3px !important; }
 html body .imgmode-opt { border-bottom-width: 3px !important; background: var(--pl-surface) !important; }
 html body .imgmode-opt:active { transform: translateY(1px); }
 html body .imgmode-name { font-size: 13px !important; }
@@ -1411,7 +1411,7 @@ html body .imgmode-cancel {
 /* 举报弹层 */
 html body .report-reason {
   border-radius: 2px !important;
-  border: 2px solid var(--pl-line-2) !important;
+  border: 1px solid var(--pl-line-2) !important;
   border-bottom-width: 3px !important;
   background: var(--pl-bg) !important;
   color: var(--pl-text-2) !important;
@@ -1432,7 +1432,7 @@ html body .preview-like .vote-btn,
 html body .preview-like .share-btn,
 html body .preview-like .report-hold {
   border-radius: 2px !important;
-  border: 2px solid var(--pl-line-2) !important;
+  border: 1px solid var(--pl-line-2) !important;
   border-bottom-width: 3px !important;
   background: var(--pl-bg) !important;
   color: var(--pl-text-2) !important;
@@ -1459,25 +1459,25 @@ html body #previewImg,
 html body #cardImg,
 html body #animImg {
   border-radius: 2px !important;
-  border: 2px solid var(--pl-line-2) !important;
+  border: 1px solid var(--pl-line-2) !important;
 }
 
 /* ---------- 7. 聊天小弹层：表情 / 更多 ---------- */
 html body .ch-emoji,
 html body .ch-plus {
   border-radius: 3px !important;
-  border: 2px solid #1f1c17 !important;
+  border: 1px solid var(--pl-line-2) !important;
   background: var(--pl-surface) !important;
-  box-shadow: 3px 3px 0 rgba(31, 28, 23, 0.35) !important;
+  box-shadow: 2px 2px 0 rgba(31, 28, 23, 0.16) !important;
   padding: 8px !important;
 }
 html[data-mood='dark'] body .ch-emoji,
-html[data-mood='dark'] body .ch-plus { border-color: #8a7a5c !important; }
+html[data-mood='dark'] body .ch-plus { border-color: var(--pl-line-2) !important; }
 html body .ch-emoji-tabs button,
 html body .ch-emoji-grid button { border-radius: 2px !important; }
 html body .ch-plus-i {
   border-radius: 2px !important;
-  border: 2px solid var(--pl-line-2) !important;
+  border: 1px solid var(--pl-line-2) !important;
   border-bottom-width: 3px !important;
   background: var(--pl-bg) !important;
 }
@@ -1486,10 +1486,10 @@ html body .ch-plus-i.on { border-color: var(--pl-gold) !important; background: v
 /* ---------- 8. 其它小浮层 ---------- */
 html body .pwa-tip {
   border-radius: 3px !important;
-  border: 2px solid #1f1c17 !important;
-  border-left: 6px solid var(--pl-gold) !important;
+  border: 1px solid var(--pl-line-2) !important;
+  border-left: 4px solid var(--pl-gold) !important;
   background: var(--pl-surface) !important;
-  box-shadow: 3px 3px 0 rgba(31, 28, 23, 0.32) !important;
+  box-shadow: 2px 2px 0 rgba(31, 28, 23, 0.16) !important;
   font-family: var(--pl-font-pixel) !important;
   font-size: 11px !important;
 }

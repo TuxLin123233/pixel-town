@@ -19,7 +19,7 @@ import { userTemplate } from './user/user-template.js'
 
 export default {
   name: 'user',
-  title: '画师主页',
+  title: '画师档案',
   css: userStyles,
   template: userTemplate,
   mounted() {
@@ -77,6 +77,7 @@ export default {
         $('uName').textContent = '画师主页'
         $('uName').classList.add('guest')
       }
+      if ($('uCrewNo')) $('uCrewNo').textContent = 'NO. —'
       if ($('uBioName')) $('uBioName').textContent = '—'
       if ($('uBio')) {
         $('uBio').textContent = '没有找到这位画师。'
@@ -185,8 +186,9 @@ export default {
             '<div class="u-work' + (wi >= WORKS_INIT ? ' u-hidden' : '') + '" data-t="' + t + '">' +
             '<img alt="' + esc(w.workName || '未命名') + '" data-t="' + t +
             '" src="' + pixelsToURL(w.pixels, w.size === 32 || w.size === 64 ? w.size : 16) + '">' +
-            /* 方格上不写字；这个按钮保留原来的 class / data / 事件，
-               只是被 CSS 藏起来。主页的送像素币入口在按钮行里。 */
+            '<span class="u-work-cap">' + esc(w.workName || '未命名') + '</span>' +
+            /* 方格上的送像素币按钮保留原来的 class / data / 事件，只是藏起来；
+               主页的送像素币入口在按钮行里。 */
             '<button class="u-give' + (gave ? ' on' : '') + (noDust ? ' no-dust' : '') +
             '" type="button" data-give="' + t + '" tabindex="-1" aria-hidden="true"></button>' +
             '</div>'
@@ -201,11 +203,14 @@ export default {
         more.textContent = '查看更多（还有 ' + rest + ' 件）'
       }
 
-      // 点作品：复用社区那边的预览（有就打开，没有就保持安静）
-      ;[...grid.querySelectorAll('img[data-t]')].forEach((im) => {
-        im.addEventListener('click', () => {
-          const w = works.find((x) => (x.time || 0) === Number(im.getAttribute('data-t')))
-          if (w && window.LWOpenWork) window.LWOpenWork(w)
+      // 点作品：整张木框卡（图或铭牌）都能打开预览
+      ;[...grid.querySelectorAll('.u-work')].forEach((card) => {
+        card.addEventListener('click', () => {
+          const w = works.find((x) => (x.time || 0) === Number(card.getAttribute('data-t')))
+          if (!w) return
+          if (window.LWOpenWork) window.LWOpenWork(w)
+          else if (window.__lwRouter) window.__lwRouter.push('/gallery?t=' + (w.time || 0))
+          else location.href = '/gallery?t=' + (w.time || 0)
         })
       })
       // 方格上藏起来的送像素币按钮（保留原来的行为）
@@ -251,9 +256,15 @@ export default {
       $('uHint').textContent = isMe ? '这是你自己' : '画师主页'
 
       const uname = profile.username || '画师'
-      $('uName').textContent = uname
-      $('uName').classList.remove('guest')
+      if ($('uName')) {
+        $('uName').textContent = uname
+        $('uName').classList.remove('guest')
+      }
       $('uBioName').textContent = uname
+      if ($('uCrewNo')) {
+        const no = String(profile.uid || '').slice(-6).toUpperCase()
+        $('uCrewNo').textContent = no ? 'NO. ' + no : 'NO. —'
+      }
 
       if ($('uModBadge')) $('uModBadge').hidden = !profile.isMod
 

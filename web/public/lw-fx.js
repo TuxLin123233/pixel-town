@@ -98,21 +98,21 @@ html.lwfx-theming, html.lwfx-theming * {
   box-sizing: border-box;
   background: var(--pl-surface, #fffdf8);
   color: var(--pl-text, #1f1c17);
-  border: 2px solid #1f1c17;
+  border: 1px solid var(--pl-line-2, #b8af98);
   border-radius: 4px;
   padding: 0 16px 14px;
-  box-shadow: 4px 4px 0 rgba(31,28,23,.72);
+  box-shadow: 2px 2px 0 rgba(31,28,23,.18);
   transform: translateY(14px) scale(.96);
   transition: transform .24s cubic-bezier(.2,1.2,.4,1);
   font-family: var(--pl-font-ui, -apple-system, "PingFang SC", sans-serif);
 }
-html[data-mood="dark"] .lwfx-keys-box { border-color: #8a7a5c; box-shadow: 4px 4px 0 rgba(0,0,0,.62); }
+html[data-mood="dark"] .lwfx-keys-box { border-color: #454c5d; box-shadow: 2px 2px 0 rgba(0,0,0,.35); }
 #lwfxKeys.on .lwfx-keys-box { transform: none }
 .lwfx-keys-box h3 {
   margin: 0 -16px 12px;
   padding: 10px 12px;
   background: #1f1c17;
-  border-bottom: 2px solid var(--pl-gold, #d9901a);
+  border-bottom: 1px solid var(--pl-gold, #d9901a);
   font-family: var(--pl-font-pixel, ui-monospace, monospace);
   font-size: 13px; font-weight: 400; color: #f7f0de;
   display: flex; align-items: baseline; gap: 8px;
