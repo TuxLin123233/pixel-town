@@ -61,7 +61,7 @@ export const paintGameStyles = `
   .studio .board-wrap::before { left: 3px; top: 3px; }
   .studio .board-wrap::after { right: 3px; top: 3px; }
   .studio .board-wrap canvas {
-    display: block; width: 288px !important; height: 288px !important;
+    display: block; width: 240px !important; height: 240px !important;
     max-width: calc(100vw - 78px); max-height: calc(100vw - 78px); aspect-ratio: 1 / 1;
     border: 1px solid #0e0c09 !important; border-radius: 0 !important; margin: 0 !important;
     background: #fffdf8;
@@ -175,5 +175,99 @@ export const paintGameStyles = `
 
   /* 旧模式条整体收起（顶部已由 gp-head 接管） */
   .mode-bar, .mode-bar #paintSetBtn { display: none !important; }
+
+
+  /* ---------- pixel-keycap：绘画工具改成像素键帽 + 像素字，不再用扁平线性图标 ---------- */
+  .studio .studio-pal, .studio #pixelDock {
+    position: relative; padding: 24px 8px 8px !important;
+  }
+  .studio .studio-pal::before {
+    content: '色板  PALETTE'; position: absolute; left: 9px; top: 6px;
+    font-family: var(--pl-font-pixel); font-size: 10px; color: var(--pl-text-2); letter-spacing: .04em;
+  }
+  .studio .preset-row { gap: 4px !important; }
+  .studio .swatch { width: 18px !important; height: 18px !important; border-radius: 1px !important; }
+
+  .studio .tools {
+    position: relative; order: 4; display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px !important;
+    padding: 24px 8px 8px !important; margin: 0 !important;
+    background: var(--pl-surface) !important; border: 1px solid var(--pl-line-2) !important;
+    border-radius: 3px !important; box-shadow: 2px 2px 0 rgba(31, 28, 23, .12) !important;
+  }
+  html[data-mood="dark"] .studio .tools { box-shadow: 2px 2px 0 rgba(0, 0, 0, .3) !important; }
+  .studio .tools::before {
+    content: '工具  TOOLS'; position: absolute; left: 9px; top: 6px;
+    font-family: var(--pl-font-pixel); font-size: 10px; color: var(--pl-text-2); letter-spacing: .04em;
+  }
+  .studio .tool {
+    position: relative; height: 46px !important; width: auto !important;
+    display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    background: var(--pl-bg) !important; border: 1px solid var(--pl-line-2) !important;
+    border-bottom: 3px solid var(--pl-line-2) !important; border-radius: 3px !important;
+    color: var(--pl-text-2) !important; box-shadow: none !important;
+    font-family: var(--pl-font-pixel);
+  }
+  .studio .tool .pico { display: none !important; }
+  .studio .tool::before { font-family: var(--pl-font-pixel); font-size: 18px; line-height: 1; color: inherit; }
+  .studio .tool::after {
+    font-family: var(--pl-font-pixel); font-size: 7px; line-height: 1; letter-spacing: .1em;
+    color: inherit; opacity: .6;
+  }
+  #toolBrush::before { content: '笔'; }   #toolBrush::after { content: 'DRAW'; }
+  #toolEraser::before { content: '擦'; }  #toolEraser::after { content: 'ERASE'; }
+  #toolFill::before { content: '填'; }    #toolFill::after { content: 'FILL'; }
+  #toolPick::before { content: '吸'; }    #toolPick::after { content: 'PICK'; }
+  #toolPan::before { content: '移'; }     #toolPan::after { content: 'PAN'; }
+  #toolLock::before { content: '锁'; }    #toolLock::after { content: 'LOCK'; }
+  #toolColor::before { content: '色'; }   #toolColor::after { content: 'COLOR'; }
+  .studio .tool.active {
+    background: linear-gradient(180deg, var(--pl-gold-soft), transparent 85%), var(--pl-surface) !important;
+    border-color: var(--pl-gold) !important; color: var(--pl-gold) !important;
+  }
+  #toolColor .tool-swatch {
+    position: absolute; right: 4px; top: 4px; width: 12px !important; height: 12px !important;
+    border: 1px solid rgba(31, 28, 23, .45) !important; border-radius: 1px !important;
+  }
+  #toolLock.active { color: var(--pl-gold) !important; }
+
+  /* 操作键：撤 / 清 / 拍成像素 / 镜像 / 存 PNG 都用像素字键帽 */
+  .studio .actions button:not(#uploadBtn) {
+    position: relative; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    background: var(--pl-bg) !important; border: 1px solid var(--pl-line-2) !important;
+    border-bottom: 3px solid var(--pl-line-2) !important; border-radius: 3px !important;
+    color: var(--pl-text-2) !important; font-family: var(--pl-font-pixel);
+  }
+  .studio .actions button:not(#uploadBtn) .pico { display: none !important; }
+  .studio .actions button:not(#uploadBtn)::before { font-family: var(--pl-font-pixel); font-size: 16px; line-height: 1; color: inherit; }
+  .studio .actions button:not(#uploadBtn):active {
+    transform: translateY(1px); border-bottom-width: 2px !important;
+  }
+  #undoBtn::before { content: '撤'; }
+  #clearBtn::before { content: '清'; }
+  #imgBtn::before { content: '拍'; }
+  #mirrorBtn::before { content: '镜'; }
+  #savePngBtn::before { content: '存'; }
+  #mirrorBtn[aria-pressed="true"] { color: var(--pl-gold) !important; border-color: var(--pl-gold) !important; background: var(--pl-gold-soft) !important; }
+  .studio .actions #uploadBtn { height: 42px !important; }
+
+  /* 喷漆 / 重力工具条：同样是像素字键帽 */
+  .studio .spray-tools .gtool, .studio .gravity-tools .gtool {
+    position: relative; display: flex !important; align-items: center; justify-content: center;
+    font-family: var(--pl-font-pixel); color: var(--pl-text-2);
+  }
+  .studio .spray-tools .gtool .pico, .studio .gravity-tools .gtool .pico { display: none !important; }
+  .studio .spray-tools .gtool::after, .studio .gravity-tools .gtool::after {
+    font-family: var(--pl-font-pixel); font-size: 14px; line-height: 1; content: '';
+  }
+  .studio .spray-tools .gtool[data-tool="brush"]::after { content: '笔'; }
+  .studio .spray-tools .gtool[data-tool="line"]::after { content: '线'; }
+  .studio .spray-tools .gtool[data-tool="rect"]::after { content: '框'; }
+  .studio .spray-tools .gtool[data-tool="circle"]::after { content: '圆'; }
+  .studio .spray-tools .gtool[data-tool="eraser"]::after { content: '擦'; }
+  .studio .spray-tools .gtool[data-tool="picker"]::after { content: '吸'; }
+  #sprayUndo::after, #gravityUndo::after { content: '撤'; }
+  #sprayClear::after, #gravityClear::after { content: '清'; }
+  #gravityShake::after { content: '抖'; }
 
 `
