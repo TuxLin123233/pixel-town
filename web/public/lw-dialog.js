@@ -16,48 +16,70 @@
   var queue = []
 
   var CSS =
+    /* ===== 像素游戏风终端弹窗 ===== */
     '.lwd-mask{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;' +
-    'justify-content:center;padding:22px;background:rgba(20,14,8,.42);' +
-    '-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);' +
-    'animation:lwd-mask-in .18s ease-out;}' +
+    'justify-content:center;padding:22px;background:rgba(15,12,8,.58);' +
+    'animation:lwd-mask-in .16s ease-out;}' +
     '@keyframes lwd-mask-in{from{opacity:0}to{opacity:1}}' +
-    '.lwd-mask.lwd-out{animation:lwd-mask-out .16s ease-in forwards;}' +
+    '.lwd-mask.lwd-out{animation:lwd-mask-out .14s ease-in forwards;}' +
     '@keyframes lwd-mask-out{to{opacity:0}}' +
-    '.lwd-box{width:100%;max-width:330px;background:var(--surface,#fff);' +
-    'border:1px solid var(--border-strong,#d8cfc0);border-radius:16px;padding:18px 16px 14px;' +
-    'box-shadow:0 16px 44px rgba(0,0,0,.28);' +
-    /* 弹性曲线：稍微过冲一点再落回来，比 ease-out 有生气 */
-    'animation:lwd-in .26s cubic-bezier(.2,1.3,.4,1);}' +
+    '.lwd-box{position:relative;width:100%;max-width:330px;overflow:hidden;padding:0;' +
+    'background:var(--pl-surface,#fffdf8);color:var(--pl-text,#1f1c17);' +
+    'border:2px solid #1f1c17;border-radius:4px;' +
+    'box-shadow:4px 4px 0 rgba(31,28,23,.72);' +
+    'font-family:var(--pl-font-ui,-apple-system,"PingFang SC",sans-serif);' +
+    'animation:lwd-in .24s cubic-bezier(.2,1.3,.4,1);}' +
+    'html[data-mood="dark"] .lwd-box{border-color:#8a7a5c;box-shadow:4px 4px 0 rgba(0,0,0,.62);}' +
     '@keyframes lwd-in{from{opacity:0;transform:translateY(10px) scale(.97)}' +
     '60%{opacity:1;transform:translateY(-2px) scale(1.012)}' +
     'to{opacity:1;transform:none}}' +
-    '.lwd-mask.lwd-out .lwd-box{animation:lwd-box-out .16s ease-in forwards;}' +
+    '.lwd-mask.lwd-out .lwd-box{animation:lwd-box-out .14s ease-in forwards;}' +
     '@keyframes lwd-box-out{to{opacity:0;transform:translateY(6px) scale(.97)}}' +
     '@media (prefers-reduced-motion:reduce){.lwd-mask,.lwd-mask.lwd-out,' +
     '.lwd-mask .lwd-box,.lwd-mask.lwd-out .lwd-box{animation:none!important}}' +
-    '.lwd-ico{font-size:30px;text-align:center;line-height:1.1;margin-bottom:8px;}' +
-    '.lwd-title{font-size:15px;font-weight:800;color:var(--text,#2b2b2b);' +
-    'text-align:center;margin-bottom:8px;}' +
-    '.lwd-msg{font-size:13px;line-height:1.85;color:var(--text-muted,#6b6b6b);' +
+    /* 顶部深墨终端条：像素字标题 + 金色分隔线 + 指示灯 */
+    '.lwd-head{display:flex;align-items:center;gap:7px;padding:9px 10px;background:#1f1c17;' +
+    'border-bottom:2px solid var(--pl-gold,#d9901a);}' +
+    'html[data-mood="dark"] .lwd-head{background:#0e1015;}' +
+    '.lwd-led{width:5px;height:5px;flex:none;background:var(--pl-gold,#d9901a);' +
+    'box-shadow:0 0 0 1px rgba(242,180,65,.3);}' +
+    '.lwd-head-t{flex:1;font-family:var(--pl-font-pixel,ui-monospace,monospace);font-size:12px;' +
+    'line-height:1.2;color:#f7f0de;letter-spacing:.06em;white-space:nowrap;overflow:hidden;' +
+    'text-overflow:ellipsis;}' +
+    '.lwd-head-en{flex:none;font-family:var(--pl-font-pixel,ui-monospace,monospace);font-size:8px;' +
+    'color:#8a7f6a;letter-spacing:.12em;}' +
+    '.lwd-body{padding:14px 14px 13px;}' +
+    '.lwd-ico{width:34px;height:34px;margin:0 auto 10px;display:flex;align-items:center;' +
+    'justify-content:center;border:2px solid var(--pl-gold,#d9901a);border-radius:2px;' +
+    'background:var(--pl-gold-soft,rgba(217,144,26,.14));' +
+    'color:var(--pl-gold,#d9901a);font-family:var(--pl-font-pixel,ui-monospace,monospace);' +
+    'font-size:18px;line-height:1;box-shadow:2px 2px 0 rgba(31,28,23,.16);}' +
+    '.lwd-title{font-family:var(--pl-font-pixel,ui-monospace,monospace);font-size:12px;' +
+    'letter-spacing:.04em;color:var(--pl-text,#1f1c17);text-align:center;margin-bottom:8px;}' +
+    '.lwd-msg{font-size:12.5px;line-height:1.85;color:var(--pl-text-2,#5f5847);' +
     'text-align:center;white-space:pre-wrap;word-break:break-word;}' +
     '.lwd-in{display:block;width:100%;box-sizing:border-box;margin-top:11px;' +
-    'border:1px solid var(--border-input,#ccc);background:var(--surface-2,#f6f2ea);' +
-    'color:var(--text,#2b2b2b);border-radius:10px;padding:10px 12px;' +
-    'font-size:14px;font-family:inherit;}' +
-    '.lwd-btns{display:flex;margin-top:16px;}' +
-    '.lwd-btns button{flex:1;border:0;border-radius:11px;padding:11px 0;' +
-    'font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;}' +
-    '.lwd-btns button + button{margin-left:9px;}' +
-    '.lwd-cancel{background:var(--surface-2,#f0ece4);color:var(--text-muted,#6b6b6b);' +
-    'border:1px solid var(--border-input,#ccc)!important;}' +
-    '.lwd-ok{background:var(--accent,#5b8def);color:#fff;}' +
-    '.lwd-ok.danger{background:#c0392b;}' +
+    'border:2px solid var(--pl-line-2,#b8af98);border-radius:2px;' +
+    'background:var(--pl-bg,#f4f1e7);color:var(--pl-text,#1f1c17);padding:9px 10px;' +
+    'font-size:13px;font-family:var(--pl-font-pixel,ui-monospace,monospace);outline:none;}' +
+    '.lwd-in:focus{border-color:var(--pl-gold,#d9901a);}' +
+    /* 键帽按钮：底边 4px，按下去像真的压了一下 */
+    '.lwd-btns{display:flex;gap:8px;margin-top:14px;}' +
+    '.lwd-btns button{flex:1;height:38px;padding:0 6px;border-radius:3px;' +
+    'font-family:var(--pl-font-pixel,ui-monospace,monospace);font-size:12px;font-weight:400;' +
+    'letter-spacing:.04em;cursor:pointer;transition:transform .08s ease,filter .08s ease;}' +
+    '.lwd-cancel{background:var(--pl-bg,#f4f1e7);color:var(--pl-text-2,#5f5847);' +
+    'border:2px solid var(--pl-line-2,#b8af98);border-bottom-width:4px;}' +
+    '.lwd-ok{background:var(--pl-gold,#d9901a);color:var(--pl-gold-ink,#1f1c17);' +
+    'border:2px solid #8f5c0d;border-bottom-width:4px;}' +
+    '.lwd-ok.danger{background:var(--pl-red,#c0392b);color:#fff;border-color:#8a2419;}' +
+    '.lwd-btns button:active{transform:translateY(2px);filter:brightness(.96);}' +
+    '.lwd-btns button:focus-visible{outline:2px solid var(--pl-gold,#d9901a);outline-offset:2px;}' +
     /* 飘字：上浮 + 淡出，末尾保持透明 */
     '@keyframes lwd-float{0%{opacity:0;transform:translate(-50%,6px) scale(.8)}' +
     '18%{opacity:1;transform:translate(-50%,-2px) scale(1.12)}' +
     '34%{transform:translate(-50%,-6px) scale(1)}' +
     '100%{opacity:0;transform:translate(-50%,-42px) scale(1)}}' +
-    /* 弹一下 */
     /* 左右摇：出错/危险操作时强调 */
     '@keyframes lwd-shake{0%,100%{transform:translateX(0)}' +
     '15%{transform:translateX(-8px)}30%{transform:translateX(7px)}' +
@@ -157,14 +179,16 @@
     layer.className = 'lwd-mask'
     layer.innerHTML =
       '<div class="lwd-box" role="dialog" aria-modal="true">' +
+      '<div class="lwd-head"><i class="lwd-led"></i><span class="lwd-head-t">' +
+      esc(o.title || '站内提示') + '</span><span class="lwd-head-en">PIXEL TOWN</span></div>' +
+      '<div class="lwd-body">' +
       (o.icon ? '<div class="lwd-ico">' + esc(o.icon) + '</div>' : '') +
-      (o.title ? '<div class="lwd-title">' + esc(o.title) + '</div>' : '') +
       '<div class="lwd-msg"></div>' +
       (o.input ? '<input class="lwd-in" type="text">' : '') +
       '<div class="lwd-btns">' +
       (isAlert ? '' : '<button class="lwd-cancel" type="button"></button>') +
       '<button class="lwd-ok' + (o.danger ? ' danger' : '') + '" type="button"></button>' +
-      '</div></div>'
+      '</div></div></div>'
 
     // 正文用 textContent 写：里面的换行和特殊字符原样保留，也不怕被当成 HTML
     layer.querySelector('.lwd-msg').textContent = String(o.message == null ? '' : o.message)
@@ -255,7 +279,7 @@
     var o = {}
     for (var k in opts || {}) o[k] = opts[k]
     o.message = message
-    if (!o.icon) o.icon = o.danger ? '⚠️' : '❓'
+    if (!o.icon) o.icon = o.danger ? '!' : '?'
     return open(o).then(function (v) { return v !== null })
   }
 
@@ -264,7 +288,7 @@
     for (var k in opts || {}) o[k] = opts[k]
     o.message = message
     o.cancel = false
-    if (!o.icon) o.icon = '💬'
+    if (!o.icon) o.icon = 'i'
     return open(o).then(function () {})
   }
 
@@ -273,7 +297,7 @@
     for (var k in opts || {}) o[k] = opts[k]
     o.message = message
     o.input = { value: value == null ? '' : value, placeholder: (opts && opts.placeholder) || '' }
-    if (!o.icon) o.icon = '✏️'
+    if (!o.icon) o.icon = '>'
     return open(o).then(function (v) { return v === null ? null : String(v) })
   }
 
@@ -313,8 +337,10 @@
       var box = document.createElement('div')
       box.className = 'lwd-box'
       var ico = o.icon ? '<div class="lwd-ico">' + o.icon + '</div>' : ''
-      var ttl = o.title ? '<div class="lwd-title">' + o.title + '</div>' : ''
-      box.innerHTML = ico + ttl + '<div class="lwd-msg">' + html + '</div>'
+      box.innerHTML =
+        '<div class="lwd-head"><i class="lwd-led"></i><span class="lwd-head-t">' +
+        (o.title || '站内提示') + '</span><span class="lwd-head-en">PIXEL TOWN</span></div>' +
+        '<div class="lwd-body">' + ico + '<div class="lwd-msg">' + html + '</div></div>'
       mask.appendChild(box)
       document.body.appendChild(mask)
 

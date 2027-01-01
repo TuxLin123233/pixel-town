@@ -1047,3 +1047,449 @@ header.hud .hud-lamp .segs i.on { background: #f2b441; }
 header.hud .hl-pct { font-family: var(--pl-font-pixel); font-size: 10px; color: #f2b441; }
 html[data-mood="dark"] header.hud { background: #0e1015; border-bottom-color: #222632; }
 html[data-mood="dark"] header.hud .hud-lamp { background: #0a0c10; border-top-color: #1d212b; }
+
+
+/* ==========================================================================
+   像素游戏弹窗层（全站统一，2027-01）
+   --------------------------------------------------------------------------
+   站里所有「小弹出框」统一成同一套终端硬件语言：
+     · 纸面/夜色面板 + 2px 墨线框 + 4px 硬边投影（无模糊光晕、无大圆角）
+     · 顶部深墨终端条（#1f1c17）+ 2px 金色分隔线 + 像素字标题
+     · 按钮全部做成键帽：2px 描边 + 4px 底边，按下平移 2px
+     · 提示条（toast）同样用深墨底 + 金边，不再用圆润胶囊
+   作用范围：lw-dialog 确认框（JS 内样式）、作品菜单、快捷键面板、
+   展厅/画室的所有 overlay、工坊/聊天小弹层、各页面提示条。
+   ========================================================================== */
+
+/* ---------- 1. 全局 toast / 提示条 ---------- */
+html body #toast {
+  border-radius: 2px !important;
+  border: 2px solid #1f1c17 !important;
+  border-left: 6px solid var(--pl-gold) !important;
+  background: #1f1c17 !important;
+  color: #f7f0de !important;
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0.02em;
+  padding: 10px 14px !important;
+  box-shadow: 3px 3px 0 rgba(31, 28, 23, 0.3) !important;
+}
+html[data-mood='dark'] body #toast {
+  background: #0e1015 !important;
+  border-color: #454c5d !important;
+  border-left-color: var(--pl-gold) !important;
+  color: #f0ede3 !important;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.55) !important;
+}
+
+html body .u-wrap .u-msg {
+  border-radius: 2px !important;
+  border: 2px solid #1f1c17 !important;
+  border-left: 6px solid var(--pl-gold) !important;
+  background: #1f1c17 !important;
+  color: #f7f0de !important;
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  padding: 10px 14px !important;
+  box-shadow: 3px 3px 0 rgba(31, 28, 23, 0.3) !important;
+}
+html body .u-wrap .u-msg.bad {
+  border-left-color: #ffb3a8 !important;
+  background: var(--pl-red) !important;
+  color: #fff !important;
+}
+
+html body .ach-new {
+  border-radius: 3px !important;
+  border: 2px solid #1f1c17 !important;
+  border-left: 6px solid var(--pl-gold) !important;
+  background: var(--pl-surface) !important;
+  box-shadow: 3px 3px 0 rgba(31, 28, 23, 0.42) !important;
+  padding: 11px 14px !important;
+}
+html[data-mood='dark'] body .ach-new { border-color: #8a7a5c !important; }
+html body .ach-new-t {
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--pl-gold) !important;
+  letter-spacing: 0.04em;
+}
+html body .ach-new-l { font-size: 12px !important; color: var(--pl-text) !important; }
+
+/* 页内提示条（聊天/背包/排行/任务）：细线 + 金色左标 */
+html body .ch-msg-box,
+html body .bg-msg,
+html body .rk-msg,
+html body .tk-msg {
+  border-radius: 2px !important;
+  border: 1px solid var(--pl-line) !important;
+  border-left: 4px solid var(--pl-gold) !important;
+  background: var(--pl-surface) !important;
+  color: var(--pl-text-2) !important;
+}
+html body .ch-msg-box.bad,
+html body .bg-msg.bad,
+html body .rk-msg.bad,
+html body .tk-msg.bad {
+  border-left-color: var(--pl-red) !important;
+  background: var(--pl-bg) !important;
+  color: var(--pl-red) !important;
+}
+
+/* ---------- 2. 遮罩：统一深墨薄幕，不糊玻璃 ---------- */
+html body .preview-overlay,
+html body .card-overlay,
+html body .tip-overlay,
+html body .consent-overlay,
+html body .mode-overlay,
+html body .imgmode-overlay,
+html body .ps-overlay,
+html body .anim-overlay,
+html body .lwwm-mask,
+html body #lwfxKeys {
+  background: rgba(15, 12, 8, 0.62) !important;
+}
+html[data-mood='dark'] body .preview-overlay,
+html[data-mood='dark'] body .card-overlay,
+html[data-mood='dark'] body .tip-overlay,
+html[data-mood='dark'] body .consent-overlay,
+html[data-mood='dark'] body .mode-overlay,
+html[data-mood='dark'] body .imgmode-overlay,
+html[data-mood='dark'] body .ps-overlay,
+html[data-mood='dark'] body .anim-overlay {
+  background: rgba(0, 0, 0, 0.72) !important;
+}
+
+/* ---------- 3. 弹窗面板：纸面 + 2px 墨框 + 硬投影 ---------- */
+html body .preview-box,
+html body .card-box,
+html body .tip-box,
+html body .consent-box,
+html body .mode-box,
+html body .start-box,
+html body .imgmode-box {
+  background: var(--pl-surface) !important;
+  color: var(--pl-text) !important;
+  border: 2px solid #1f1c17 !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 rgba(31, 28, 23, 0.6) !important;
+  font-family: var(--pl-font-ui) !important;
+}
+html[data-mood='dark'] body .preview-box,
+html[data-mood='dark'] body .card-box,
+html[data-mood='dark'] body .tip-box,
+html[data-mood='dark'] body .consent-box,
+html[data-mood='dark'] body .mode-box,
+html[data-mood='dark'] body .start-box,
+html[data-mood='dark'] body .imgmode-box {
+  border-color: #8a7a5c !important;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.62) !important;
+}
+
+/* 面板内边距统一，让头部能整条顶到边 */
+html body .preview-box,
+html body .card-box,
+html body .tip-box { padding: 0 14px 14px !important; }
+html body .consent-box,
+html body .mode-box,
+html body .start-box,
+html body .imgmode-box { padding: 0 16px 16px !important; }
+
+/* 拖拽把手在像素面板里收成一条小横杠 */
+html body .preview-grab {
+  width: 30px !important;
+  height: 3px !important;
+  border-radius: 0 !important;
+  background: var(--pl-line-2) !important;
+  margin: 8px auto 6px !important;
+}
+
+/* ---------- 4. 终端头：深墨条 + 金色分隔线 + 像素字标题 ---------- */
+html body .preview-head,
+html body .card-head,
+html body .tip-head {
+  margin: 0 -14px 14px !important;
+  padding: 10px 12px !important;
+  background: #1f1c17 !important;
+  border-bottom: 2px solid var(--pl-gold) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+html[data-mood='dark'] body .preview-head,
+html[data-mood='dark'] body .card-head,
+html[data-mood='dark'] body .tip-head { background: #0e1015 !important; }
+
+html body .mode-box h2,
+html body .consent-box h2,
+html body .imgmode-title {
+  margin: 0 -16px 14px !important;
+  padding: 11px 12px !important;
+  background: #1f1c17 !important;
+  border-bottom: 2px solid var(--pl-gold) !important;
+  color: #f7f0de !important;
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.04em;
+  text-align: left !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+html[data-mood='dark'] body .mode-box h2,
+html[data-mood='dark'] body .consent-box h2,
+html[data-mood='dark'] body .imgmode-title { background: #0e1015 !important; }
+html body .mode-box h2 svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+
+html body .preview-head .preview-title,
+html body .card-head .card-title,
+html body .tip-head .tip-title {
+  flex: 1;
+  margin: 0 !important;
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.05em;
+  color: #f7f0de !important;
+  text-align: left !important;
+}
+
+/* 关闭/取消键：深色键帽 */
+html body .preview-close,
+html body .card-close,
+html body .tip-close,
+html body .ps-close {
+  flex: none;
+  height: 25px !important;
+  padding: 0 9px !important;
+  border: 1px solid #6b6250 !important;
+  border-bottom: 2px solid #0c0b08 !important;
+  border-radius: 2px !important;
+  background: #2a241c !important;
+  color: #f0e6cf !important;
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  line-height: 1;
+  cursor: pointer;
+}
+html body .preview-close:active,
+html body .card-close:active,
+html body .tip-close:active,
+html body .ps-close:active { transform: translateY(1px); }
+
+/* ---------- 5. 画板底部设置弹层（调色舱设置） ---------- */
+html body .ps-sheet {
+  background: var(--pl-surface) !important;
+  color: var(--pl-text) !important;
+  border: 2px solid #1f1c17 !important;
+  border-bottom: 0 !important;
+  border-top: 3px solid var(--pl-gold) !important;
+  border-radius: 4px 4px 0 0 !important;
+  box-shadow: 0 -3px 0 rgba(31, 28, 23, 0.25) !important;
+}
+html[data-mood='dark'] body .ps-sheet { border-color: #8a7a5c !important; border-top-color: var(--pl-gold) !important; }
+html body .ps-head {
+  background: #1f1c17 !important;
+  border-bottom: 2px solid var(--pl-gold) !important;
+  padding: 10px 12px !important;
+}
+html[data-mood='dark'] body .ps-head { background: #0e1015 !important; }
+html body .ps-title { color: #f7f0de !important; font-size: 14px !important; }
+html body .ps-group-h {
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 11px !important;
+  color: var(--pl-text-2) !important;
+  letter-spacing: 0.04em;
+}
+html body .ps-row { border-bottom: 1px dashed var(--pl-line) !important; }
+html body .ps-sheet .switch {
+  border-radius: 2px !important;
+  width: 42px !important;
+  height: 22px !important;
+  border: 2px solid var(--pl-line-2) !important;
+  background: var(--pl-surface-2) !important;
+}
+html body .ps-sheet .switch::after {
+  left: 2px !important;
+  top: 2px !important;
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 1px !important;
+  background: var(--pl-surface) !important;
+}
+html body .ps-sheet .switch:checked { background: var(--pl-gold) !important; border-color: #8f5c0d !important; }
+html body .ps-sheet .switch:checked::after { left: 22px !important; }
+
+/* ---------- 6. 弹窗里的按钮：全部键帽化 ---------- */
+html body .card-btn,
+html body .consent-actions button:last-child,
+html body .start-go,
+html body .cmt-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px solid #8f5c0d !important;
+  border-bottom-width: 4px !important;
+  border-radius: 3px !important;
+  background: var(--pl-gold) !important;
+  color: var(--pl-gold-ink) !important;
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+html body .card-btn:active,
+html body .consent-actions button:last-child:active,
+html body .start-go:active,
+html body .cmt-send:active { transform: translateY(2px); }
+
+html body .consent-actions button,
+html body .start-cancel,
+html body .imgmode-cancel,
+html body .imgmode-opt,
+html body .start-dir,
+html body .start-size,
+html body .start-mode,
+html body .start-join,
+html body .report-reason,
+html body .report-note,
+html body .cmt-in {
+  border-radius: 2px !important;
+  border: 2px solid var(--pl-line-2) !important;
+  background: var(--pl-bg) !important;
+  color: var(--pl-text) !important;
+}
+html body .consent-actions button {
+  border-bottom-width: 4px !important;
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+html body .consent-actions button:last-child { border-color: #8f5c0d #8f5c0d #8f5c0d !important; border-bottom-width: 4px !important; }
+html body .imgmode-opt { border-bottom-width: 3px !important; background: var(--pl-surface) !important; }
+html body .imgmode-opt:active { transform: translateY(1px); }
+html body .imgmode-name { font-size: 13px !important; }
+html body .imgmode-warn {
+  border-radius: 2px !important;
+  border: 1px solid var(--pl-gold) !important;
+  border-left: 4px solid var(--pl-gold) !important;
+  background: var(--pl-gold-soft) !important;
+  color: var(--pl-text-2) !important;
+}
+html body .imgmode-warn b { color: var(--pl-gold) !important; }
+
+html body .start-dir,
+html body .start-mode,
+html body .start-size,
+html body .start-join { border-bottom-width: 3px !important; }
+html body .start-dir.on,
+html body .start-mode.on,
+html body .start-size.on,
+html body .start-join.on {
+  border-color: var(--pl-gold) !important;
+  background: var(--pl-gold-soft) !important;
+}
+html body .start-cancel,
+html body .imgmode-cancel {
+  border-bottom-width: 3px !important;
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 11px !important;
+}
+
+/* 举报弹层 */
+html body .report-reason {
+  border-radius: 2px !important;
+  border: 2px solid var(--pl-line-2) !important;
+  border-bottom-width: 3px !important;
+  background: var(--pl-bg) !important;
+  color: var(--pl-text-2) !important;
+  font-family: var(--pl-font-ui) !important;
+  font-size: 12px !important;
+}
+html body .report-reason.on {
+  border-color: var(--pl-gold) !important;
+  background: var(--pl-gold-soft) !important;
+  color: var(--pl-gold) !important;
+}
+html body .report-note { border-width: 2px !important; padding: 9px 10px !important; }
+
+/* 预览弹窗里的操作行 */
+html body .preview-like .like-btn,
+html body .preview-like .fav-btn,
+html body .preview-like .vote-btn,
+html body .preview-like .share-btn,
+html body .preview-like .report-hold {
+  border-radius: 2px !important;
+  border: 2px solid var(--pl-line-2) !important;
+  border-bottom-width: 3px !important;
+  background: var(--pl-bg) !important;
+  color: var(--pl-text-2) !important;
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 10px !important;
+  height: 30px !important;
+  padding: 0 8px !important;
+}
+html body .preview-like .like-btn.liked {
+  border-color: #8f5c0d !important;
+  background: var(--pl-gold) !important;
+  color: var(--pl-gold-ink) !important;
+}
+html body .preview-like .fav-btn.fav-on { border-color: var(--pl-gold) !important; color: var(--pl-gold) !important; }
+html body .preview-like .vote-btn { border-color: #8f5c0d !important; background: var(--pl-gold) !important; color: var(--pl-gold-ink) !important; }
+html body .preview-like .vote-btn.voted { border-color: var(--pl-line) !important; background: var(--pl-surface-2) !important; color: var(--pl-text-3) !important; }
+html body .cmt-in { border-width: 2px !important; font-size: 12px !important; }
+html body .cmt-in:focus { border-color: var(--pl-gold) !important; }
+html body .preview-box .cmt-box { border-top: 1px dashed var(--pl-line) !important; }
+
+/* 分享/举报卡片里的图与提示 */
+html body #previewCanvas,
+html body #previewImg,
+html body #cardImg,
+html body #animImg {
+  border-radius: 2px !important;
+  border: 2px solid var(--pl-line-2) !important;
+}
+
+/* ---------- 7. 聊天小弹层：表情 / 更多 ---------- */
+html body .ch-emoji,
+html body .ch-plus {
+  border-radius: 3px !important;
+  border: 2px solid #1f1c17 !important;
+  background: var(--pl-surface) !important;
+  box-shadow: 3px 3px 0 rgba(31, 28, 23, 0.35) !important;
+  padding: 8px !important;
+}
+html[data-mood='dark'] body .ch-emoji,
+html[data-mood='dark'] body .ch-plus { border-color: #8a7a5c !important; }
+html body .ch-emoji-tabs button,
+html body .ch-emoji-grid button { border-radius: 2px !important; }
+html body .ch-plus-i {
+  border-radius: 2px !important;
+  border: 2px solid var(--pl-line-2) !important;
+  border-bottom-width: 3px !important;
+  background: var(--pl-bg) !important;
+}
+html body .ch-plus-i.on { border-color: var(--pl-gold) !important; background: var(--pl-gold-soft) !important; }
+
+/* ---------- 8. 其它小浮层 ---------- */
+html body .pwa-tip {
+  border-radius: 3px !important;
+  border: 2px solid #1f1c17 !important;
+  border-left: 6px solid var(--pl-gold) !important;
+  background: var(--pl-surface) !important;
+  box-shadow: 3px 3px 0 rgba(31, 28, 23, 0.32) !important;
+  font-family: var(--pl-font-pixel) !important;
+  font-size: 11px !important;
+}

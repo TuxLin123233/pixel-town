@@ -88,7 +88,7 @@ export function mountWorkshopExtras() {
     })
   }
 
-  function onThemeClick(btn) {
+  async function onThemeClick(btn) {
     const id = btn.getAttribute('data-theme-id')
     const group = btn.getAttribute('data-group')
     const owned = btn.getAttribute('data-owned') === '1'
@@ -102,20 +102,20 @@ export function mountWorkshopExtras() {
     if (!meta) return
     if (!state.loggedIn) { toast('登录后才能解锁涂装'); return }
     const curName = meta.currency === 'star' ? '星币' : '像素币'
-    if (!window.confirm('解锁「' + meta.name + '」要 ' + meta.price + ' ' + curName + '，确定吗？')) return
+    if (!(await lwConfirm('解锁「' + meta.name + '」要 ' + meta.price + ' ' + curName + '，确定吗？'))) return
     unlock('theme', id)
   }
 
   function bindBuys(scope) {
     scope.querySelectorAll('.ws-buy').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const kind = btn.getAttribute('data-kind')
         const id = btn.getAttribute('data-id')
         if (!state.loggedIn) { toast('登录后才能解锁工具'); return }
         const item = kind === 'tool' ? state.tools.find((x) => x.id === id) : state.themes.find((x) => x.id === id)
         if (!item) return
         const curName = item.currency === 'star' ? '星币' : '像素币'
-        if (!window.confirm('花 ' + item.price + ' ' + curName + ' 解锁「' + item.name + '」？')) return
+        if (!(await lwConfirm('花 ' + item.price + ' ' + curName + ' 解锁「' + item.name + '」？'))) return
         unlock(kind, id)
       })
     })

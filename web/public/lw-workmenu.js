@@ -24,47 +24,42 @@ window.LWWorkMenu = (function () {
   var holdClickAt = 0
 
   var CSS = [
-    '.lwwm-mask{position:fixed;inset:0;z-index:100000;background:rgba(20,14,8,.32);',
-    '-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);',
+    /* 像素游戏风作品菜单：深墨头 + 纸面列表 + 硬边投影 */
+    '.lwwm-mask{position:fixed;inset:0;z-index:100000;background:rgba(15,12,8,.55);',
     'display:flex;align-items:center;justify-content:center;padding:24px;}',
     /* 必须显式写这一条。hidden 属性靠的是 UA 样式表里的 [hidden]{display:none}，
        而作者样式表里的 display:flex 优先级更高 —— 少了这行，遮罩第一次创建后
        就永远铺在页面上，把后面所有点击都吃掉（表现是菜单关不掉、页面点不动）。 */
     '.lwwm-mask[hidden]{display:none}',
-    '.lwwm-box{width:100%;max-width:280px;background:#f7f7f7;border-radius:14px;overflow:hidden;',
-    'box-shadow:0 18px 50px rgba(0,0,0,.32);' +
+    '.lwwm-box{width:100%;max-width:280px;overflow:hidden;padding:0;',
+    'background:var(--pl-surface,#fffdf8);color:var(--pl-text,#1f1c17);',
+    'border:2px solid #1f1c17;border-radius:4px;box-shadow:4px 4px 0 rgba(31,28,23,.72);',
+    'font-family:var(--pl-font-ui,-apple-system,"PingFang SC",sans-serif);',
     'animation:lwwm-in .2s cubic-bezier(.2,1.3,.4,1);transform-origin:var(--lwwm-o,50% 50%);}',
-    '@keyframes lwwm-in{from{opacity:0;transform:scale(.9) translateY(6px)}' +
-    '60%{opacity:1;transform:scale(1.015)}to{opacity:1;transform:none}}' +
-    '@media (prefers-reduced-motion:reduce){.lwwm{animation:none}}',
-    /* 深色模式下别变成一块白板 */
-    '@media (prefers-color-scheme:dark){.lwwm-box{background:#2c2a28}}',
-    'html[data-theme="dark"] .lwwm-box{background:#2c2a28}',
-    '.lwwm-head{padding:14px 16px 10px;text-align:center;background:#fff;',
-    'border-bottom:1px solid rgba(0,0,0,.06);}',
-    'html[data-theme="dark"] .lwwm-head{background:#242220;border-bottom-color:rgba(255,255,255,.07)}',
-    '.lwwm-title{font-size:14px;font-weight:700;color:#1c1c1e;word-break:break-all;',
+    'html[data-mood="dark"] .lwwm-box{border-color:#8a7a5c;box-shadow:4px 4px 0 rgba(0,0,0,.62);}',
+    '@keyframes lwwm-in{from{opacity:0;transform:scale(.9) translateY(6px)}',
+    '60%{opacity:1;transform:scale(1.015)}to{opacity:1;transform:none}}',
+    '@media (prefers-reduced-motion:reduce){.lwwm-box{animation:none}}',
+    '.lwwm-head{padding:9px 11px;text-align:left;background:#1f1c17;',
+    'border-bottom:2px solid var(--pl-gold,#d9901a);}',
+    'html[data-mood="dark"] .lwwm-head{background:#0e1015;}',
+    '.lwwm-title{font-family:var(--pl-font-pixel,ui-monospace,monospace);font-size:12px;',
+    'font-weight:400;color:#f7f0de;letter-spacing:.04em;word-break:break-all;',
     'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}',
-    '.lwwm-sub{font-size:11px;color:#8a8a8e;margin-top:3px;}',
-    'html[data-theme="dark"] .lwwm-title{color:#f2f2f7}',
-    '.lwwm-list{background:#fff;padding:4px 0;}',
-    'html[data-theme="dark"] .lwwm-list{background:#2c2a28}',
+    '.lwwm-sub{font-size:10px;color:#b8af98;margin-top:3px;font-family:var(--pl-font-pixel,ui-monospace,monospace);}',
+    '.lwwm-list{background:var(--pl-surface,#fffdf8);padding:3px 0;}',
     '.lwwm-item{display:flex;align-items:center;width:100%;border:0;background:transparent;',
-    'padding:13px 18px;font:inherit;font-size:15px;font-weight:600;color:#1c1c1e;',
-    'cursor:pointer;text-align:left;gap:12px;}',
-    '.lwwm-item:active{background:rgba(0,0,0,.05)}',
-    'html[data-theme="dark"] .lwwm-item{color:#f2f2f7}',
-    'html[data-theme="dark"] .lwwm-item:active{background:rgba(255,255,255,.08)}',
-    '.lwwm-item-ico{font-size:19px;line-height:1;flex:none;width:24px;text-align:center}',
-    '.lwwm-item.danger{color:#d0342c}',
-    '.lwwm-sep{height:1px;background:rgba(0,0,0,.07);margin:4px 12px;}',
-    'html[data-theme="dark"] .lwwm-sep{background:rgba(255,255,255,.09)}',
-    '.lwwm-cancel{width:100%;border:0;background:#fff;padding:14px;font:inherit;',
-    'font-size:15px;font-weight:700;color:#1c1c1e;cursor:pointer;border-top:1px solid rgba(0,0,0,.06);}',
-    'html[data-theme="dark"] .lwwm-cancel{background:#242220;color:#f2f2f7;border-top-color:rgba(255,255,255,.07)}',
-    '.lwwm-tip{padding:9px 16px 11px;font-size:11px;line-height:1.7;color:#8a8a8e;',
-    'background:#fff;text-align:center;}',
-    'html[data-theme="dark"] .lwwm-tip{background:#242220}',
+    'padding:11px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--pl-text,#1f1c17);',
+    'cursor:pointer;text-align:left;gap:10px;}',
+    '.lwwm-item:active{background:var(--pl-surface-2,#eae5d5)}',
+    '.lwwm-item-ico{font-size:16px;line-height:1;flex:none;width:22px;text-align:center}',
+    '.lwwm-item.danger{color:var(--pl-red,#c0392b)}',
+    '.lwwm-sep{height:1px;background:var(--pl-line,#dad3c0);margin:3px 10px;}',
+    '.lwwm-cancel{width:100%;border:0;background:var(--pl-bg,#f4f1e7);padding:11px;',
+    'font-family:var(--pl-font-pixel,ui-monospace,monospace);font-size:12px;',
+    'color:var(--pl-text-2,#5f5847);cursor:pointer;border-top:1px solid var(--pl-line,#dad3c0);}',
+    '.lwwm-tip{padding:8px 12px;font-size:10px;line-height:1.7;color:var(--pl-text-3,#8f8773);',
+    'background:var(--pl-bg,#f4f1e7);text-align:center;border-top:1px solid var(--pl-line,#dad3c0);}',
   ].join('')
 
   function ensure() {

@@ -85,50 +85,61 @@ html.lwfx-theming, html.lwfx-theming * {
 /* ============ 键盘快捷键面板 ============ */
 #lwfxKeys {
   position: fixed; inset: 0; z-index: 99997;
-  background: rgba(28,24,20,.55);
+  background: rgba(15,12,8,.58);
   display: flex; align-items: center; justify-content: center;
   padding: 22px;
   opacity: 0; pointer-events: none;
   transition: opacity .18s ease-out;
-  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
 }
 #lwfxKeys.on { opacity: 1; pointer-events: auto }
 .lwfx-keys-box {
   width: 100%; max-width: 380px;
   max-height: 76vh; overflow-y: auto;
-  background: var(--surface, #fff);
-  border: 1px solid var(--border, #efe7da);
-  border-radius: var(--lwp-r-lg, 18px);
-  padding: 20px;
-  box-shadow: var(--lwp-sh-5, 0 18px 52px rgba(0,0,0,.3));
+  box-sizing: border-box;
+  background: var(--pl-surface, #fffdf8);
+  color: var(--pl-text, #1f1c17);
+  border: 2px solid #1f1c17;
+  border-radius: 4px;
+  padding: 0 16px 14px;
+  box-shadow: 4px 4px 0 rgba(31,28,23,.72);
   transform: translateY(14px) scale(.96);
   transition: transform .24s cubic-bezier(.2,1.2,.4,1);
+  font-family: var(--pl-font-ui, -apple-system, "PingFang SC", sans-serif);
 }
+html[data-mood="dark"] .lwfx-keys-box { border-color: #8a7a5c; box-shadow: 4px 4px 0 rgba(0,0,0,.62); }
 #lwfxKeys.on .lwfx-keys-box { transform: none }
 .lwfx-keys-box h3 {
-  margin: 0 0 4px; font-size: 17px; font-weight: 900; color: var(--text);
+  margin: 0 -16px 12px;
+  padding: 10px 12px;
+  background: #1f1c17;
+  border-bottom: 2px solid var(--pl-gold, #d9901a);
+  font-family: var(--pl-font-pixel, ui-monospace, monospace);
+  font-size: 13px; font-weight: 400; color: #f7f0de;
+  display: flex; align-items: baseline; gap: 8px;
 }
+html[data-mood="dark"] .lwfx-keys-box h3 { background: #0e1015; }
+.lwfx-keys-box h3 .en { font-size: 8px; color: #8a7f6a; letter-spacing: .12em; }
 .lwfx-keys-box .sub {
-  font-size: 12px; color: var(--text-faint); margin-bottom: 14px;
+  font-size: 11px; color: var(--pl-text-3, #8f8773); margin-bottom: 12px;
 }
-.lwfx-keys-grid { display: flex; flex-direction: column; gap: 2px }
+.lwfx-keys-grid { display: flex; flex-direction: column; gap: 0 }
 .lwfx-key-row {
   display: flex; align-items: center; gap: 10px;
-  padding: 7px 0; font-size: 13px; color: var(--text-muted);
-  border-bottom: 1px solid var(--border, #efe7da);
+  padding: 8px 0; font-size: 12px; color: var(--pl-text-2, #5f5847);
+  border-bottom: 1px dashed var(--pl-line, #dad3c0);
 }
 .lwfx-key-row:last-child { border-bottom: 0 }
 .lwfx-key-row span { flex: 1 }
 kbd {
   display: inline-block; min-width: 20px;
   padding: 2px 6px; margin-left: 3px;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 11px; font-weight: 700; text-align: center;
-  color: var(--text);
-  background: var(--surface-2, #f6f2ea);
-  border: 1px solid var(--border-input, #e0d8d0);
-  border-bottom-width: 2px;
-  border-radius: 5px;
+  font-family: var(--pl-font-pixel, ui-monospace, monospace);
+  font-size: 10px; font-weight: 400; text-align: center;
+  color: var(--pl-text, #1f1c17);
+  background: var(--pl-bg, #f4f1e7);
+  border: 1px solid var(--pl-line-2, #b8af98);
+  border-bottom-width: 3px;
+  border-radius: 2px;
 }
 
 /* ============ 节日氛围（给 body 加 .lwfx-festival-xxx） ============ */
@@ -326,7 +337,7 @@ body.lwfx-fest-xmas .card-title { color: #2f7d54 !important }
     }
     el.innerHTML =
       '<div class="lwfx-keys-box">' +
-      '<h3>⌨️ 键盘快捷键</h3>' +
+      '<h3>键盘快捷键 <span class="en">KEYS</span></h3>' +
       '<div class="sub">手机上用不到，桌面端更快</div>' +
       '<div class="lwfx-keys-grid">' + rows + '</div>' +
       '</div>'
