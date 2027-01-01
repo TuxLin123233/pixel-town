@@ -122,6 +122,7 @@ node web/tools/test-gravity.cjs        # lw-gravity 物理逻辑测试
 4. **经济解锁**：工具分档解锁 + 20 套主题改为涂装解锁（2 免费 / 8 星币 / 10 像素币，可预览、账号绑定，价格见 `DESIGN.md`）。
 5. **委托内容**：任务文案按 `DESIGN.md` 口吻表重写并落成数据。
 6. 尚未做：Cloudflare Web Analytics 接入（等用户提供 token）、CX 3 件作品删除（需 `ADMIN_KEY`，用户自行在 `/admin` 操作或提供口令）、`lw-anim.js` 旧选择器清理、Vue 移除。
+7. **软件打包**（用户已定：**等游戏改版做完再打包**）：届时把像素小镇做成独立应用。现状已有 PWA（`manifest.webmanifest` + `sw.js` + `lw-dust.js` 的 `beforeinstallprompt`），但 manifest 的 `shortcuts` 还写着已不存在的 `/room`、文案还提「联机」，打包时一并修；候选方案 Windows/桌面 Electron（本机有 Node 无 Rust）或 Tauri（需装 Rust）、安卓 Capacitor/TWA（本机缺 Android SDK/Gradle）。
 
 ## 8. 工作完成时怎么更新（交接模板）
 
