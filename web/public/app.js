@@ -200,6 +200,8 @@ function resolveEntrance() {
     }
     const want = localStorage.getItem('lw-entrance') || ''
     if (ENTRANCE_PATHS.indexOf(want) >= 0) target = want
+    // 没登录的人落到 /mine /settings 会被闸门弹去登录页，没意义
+    if (!authToken() && target !== '/gallery') target = '/paint'
   } catch (e) {}
   return target
 }
@@ -252,10 +254,11 @@ const router = createRouter({
 
 /* ---------- 登录闸门 ----------
    没有登录凭证、或凭证已经过期时，直接把人送到 /login（登录 / 注册都在那一页）。
-   公开页例外，否则条款、版权这些没人能看。
+   公开页例外：条款、版权这些没人能看；画板 / 社区 / 数据 / 画师主页让游客直接进，
+   先看先画，只有发布、送光尘、评论、收藏这些写操作才要求登录（各视图自己拦）。
    凭证校验结果在内存里缓存 60 秒，避免每切一次页面都打一次 /api/auth；
    切回标签页时清掉缓存，重新确认一次。 */
-const PUBLIC_PATHS = ['/login', '/terms', '/copyright', '/faq', '/changelog']
+const PUBLIC_PATHS = ['/login', '/terms', '/copyright', '/faq', '/changelog', '/paint', '/gallery', '/stats', '/u']
 const TOKEN_KEY = 'lw-token'
 const USER_KEY = 'lw-user'
 
@@ -311,7 +314,11 @@ function checkAuth() {
 
 router.beforeEach((to) => {
   const path = to.path || '/'
-  if (PUBLIC_PATHS.indexOf(path) >= 0) return true
+  if (PUBLIC_PATHS.indexOf(path) >= 0) {
+    // 公开页不拦人，但带着过期凭证的还是要顺手清掉，免得页面上「像是登录着」
+    if (authToken() && Date.now() - authCheckedAt > 60000) checkAuth()
+    return true
+  }
   if (!authToken()) {
     return { path: '/login', query: to.fullPath && to.fullPath !== '/' ? { next: to.fullPath } : {} }
   }

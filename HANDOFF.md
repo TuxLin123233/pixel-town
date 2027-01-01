@@ -58,6 +58,7 @@ node web/tools/screenshot/server.mjs          # 后台常驻建议用 setsid / n
 ```
 
 `__boot` 会先注入 mock 登录态与画板草稿再跳转；`/api/auth` 必须返回 `loggedIn: true`，否则会被 app.js 的登录闸门踢到 `/login`（已修过）。
+要截**未登录（游客）态**就加 `?guest=1`（如 `/__boot?guest=1&to=/gallery`）：它不写 `lw-token`，并给 mock 种 `mock_guest=1` cookie，让 `/api/auth` 也返回未登录。
 
 截图（仓库自带脚本）：
 
@@ -111,15 +112,30 @@ chromium --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
 8. 不要用 CSS `columns` 做瀑布流（会先填满第一列、翻页时重排跳列）。社区的瀑布流是 JS 分列：
    `gallery.js` 里 `resetCols()` / `placeCard()`（两张 `.pl-col`，卡片进当前较矮的一列）。
 
+## 游客（免登录）公开路由
+
+新用户不再先撞注册页。`app.js` 的 `PUBLIC_PATHS` 已加入 `/paint`、`/gallery`、`/stats`、`/u`：
+游客可以直接看社区、看画师主页、在画板画画（`paintDraft` 草稿仍存 localStorage）。
+写操作仍要登录，各自在视图里拦，跳转统一带 `?next=当前页`，登录后自动回原页：
+
+- 画板：`paint.js` 的 `requireLogin()` → `/login?next=`；作者标签未登录显示「未登录 · 可先画」
+- 社区：`gallery.js` 的 `goLogin(msg)`；送光尘 / 收藏 / 评论（含 401 失效分支）都走它；游客可先打评论，点发表再引导登录
+- 画师主页：`user.js` 送光尘（未登录 / 401）、加好友三处跳转均带 `next`
+- 登录页：`login.js` 底部两个 44px 游客入口「先画一幅 →」「先逛逛社区 →」
+- 根路径 `/`：`resolveEntrance()` 在未登录时只落到 `/paint` 或 `/gallery`，不会弹去登录页
+- 有旧 token 但已失效的：公开页在后台校验，过期即清 `lw-token` / `lw-user`
+
+**新增公开页面时记得加进 `PUBLIC_PATHS`**；新增需要登录才能做的按钮，照 `goLogin(msg)` 的模式带 `next`。
+
 ## 已知遗留 / 建议的下一步
 
 按重要性排：
 
-1. **动画变少**（用户反馈过）。原因：V2 重写后页面根类名变成 `.pl-page / .mine-wrap / .tw-wrap / .u-wrap / .stats-wrap / #studioFrame`，
-   而 `lw-anim.js` 的页面级入场写的是 `.page`、`.page > section`，自动交错写的是 `.gallery-grid / .mine-grid / …`，
-   这些选择器现在匹配不上；另外「动画强度」默认档位是 `low`（见 `lw-pxicon.js readLevel`，`low` 会停掉循环装饰动画）。
-   建议：给 lw-anim 的选择器补上 V2 根类名，或在 V2 样式里写新的入场动效；同时评估把默认档位改成 `std`。
-   注意 `#app > * > .page` 这类规则用 transform 会破坏 `position: fixed` 子元素（画板有 10 个 fixed），页面级只许动 opacity。
+1. **动画变少**（用户反馈过，已部分处理）：V2 重写后页面根类名是 `.pl-page / .mine-wrap / .tw-wrap / .u-wrap / .stats-wrap / #studioFrame`，
+   `lw-anim.js` 的 `.page` / `.page > section` 匹配不上。已在 `styles/pl-ui.css` 末尾新增「动效层（V2）」：
+   页面淡入、区块错峰上浮、快捷入口/作品格依次弹入、按钮/图标/分段/卡片悬停与按下反馈、主按钮掠光、未读红点心跳；
+   并把握手 `lw-pxicon.js` 的默认动画档位从 `low` 改回 `std`（与设置页显示的「标准」一致）。
+   `lw-anim.js` 本身的老选择器仍未改，其余二级页若还要更多动效再按需补。
 2. **主题入口太深**（用户反馈「主题太少，还是说我没找到」）。其实 20 套都在：设置 → 外观 → 配色主题
    （浅色 12 套 + 夜间 8 套）。设置页顶部有个 `guideBox` 引导卡默认展开，会把「外观」往下挤。
    建议把配色主题提到更显眼的位置，或在「我的」页顶部给个快捷入口。

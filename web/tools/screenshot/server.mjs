@@ -82,7 +82,7 @@ const CATALOG = {
 const { defaultPixels } = await import(path.join(FUNCTIONS, '_avatar.js'))
 
 /* ---------- 路由 ---------- */
-function api(u) {
+function api(u, guest) {
   const p = u.pathname
   if (p === '/api/get') {
     /* 按时间取单件：「我的」页的点赞 / 收藏列表每件都走 single=1&locate=，
@@ -164,7 +164,9 @@ function api(u) {
   if (p === '/api/chat') return { ok: true, me: 'u1', list: [], items: [] }
   /* app.js 的登录闸门读的是 d.loggedIn（不是 ok）—— 少了这个字段 mock 会被当成"没登录"，
      每个页面都会被重定向到 /login。 */
-  if (p === '/api/auth') return { ok: true, loggedIn: true, uid: 'u1', username: '我' }
+  if (p === '/api/auth') return guest
+    ? { ok: true, loggedIn: false, uid: '', username: '' }
+    : { ok: true, loggedIn: true, uid: 'u1', username: '我' }
   /* 收藏夹：主页「收藏」标签和 /mine/fav 子页共用同一份数据 */
   if (p === '/api/fav') {
     const times = [works[2].time, works[4].time, works[5].time]
@@ -288,10 +290,17 @@ http.createServer((req, res) => {
     /* ?theme=dark / sakura … 让截图能指定配色主题（不传就跟着系统走）。 */
     const theme = u.searchParams.get('theme')
     const themeJs = theme ? `localStorage.setItem('lw-theme', ${JSON.stringify(theme)});` : ''
+    /* ?guest=1：不写登录凭证，用来截「游客态」（公开路由 / 未登录引导）。
+       cookie 同步给 mock 的 /api/auth，让接口也返回未登录，和客户端状态一致。 */
+    const guest = u.searchParams.get('guest') === '1'
+    const authJs = guest
+      ? `localStorage.removeItem('lw-token');localStorage.removeItem('lw-user');`
+      : `localStorage.setItem('lw-token','mock-token-for-screenshot');\nlocalStorage.setItem('lw-user','小林同学');   // 这个键存的就是用户名本身，不是 JSON`
+    const guestCookie = guest ? `document.cookie = 'mock_guest=1; path=/';` : `document.cookie = 'mock_guest=; path=/; max-age=0';`
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
     res.end(`<!doctype html><meta charset="utf-8"><script>
-localStorage.setItem('lw-token','mock-token-for-screenshot');
-localStorage.setItem('lw-user','小林同学');   // 这个键存的就是用户名本身，不是 JSON
+${authJs}
+${guestCookie}
 // 画板的首次访问提示存在 cookie 里，不设的话会挡住整个页面
 document.cookie = 'paint_consent=1; path=/; max-age=86400';
 // 「装到桌面」横幅会压在底部导航上，宣传图里八张各挂一条太吵。
@@ -305,7 +314,8 @@ location.replace(${JSON.stringify(to)});
   }
   if (u.pathname.startsWith('/api/')) {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
-    res.end(JSON.stringify(api(u)))
+    const guest = /(?:^|;\s*)mock_guest=1/.test(req.headers.cookie || '')
+    res.end(JSON.stringify(api(u, guest)))
     return
   }
   let f = path.join(ROOT, decodeURIComponent(u.pathname))

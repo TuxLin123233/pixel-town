@@ -22,6 +22,17 @@ export default {
          不是审核员的人，接口直接返回 isMod:false，按钮根本不会生成。 */
       let isMod = false
 
+      /* 游客也能逛社区，写操作（送光尘 / 收藏 / 评论）点下去才引导登录。
+         带上 next 回到当前这页，登录完不用自己再找回刚才看的那幅画。 */
+      function goLogin(msg) {
+        toast(msg || '请先登录')
+        if (window.sfx) window.sfx('no')
+        const here = location.pathname + location.search
+        setTimeout(() => {
+          location.href = '/login?next=' + encodeURIComponent(here)
+        }, 800)
+      }
+
       async function loadModState() {
         try {
           const t = localStorage.getItem('lw-token') || ''
@@ -766,11 +777,7 @@ export default {
 
         // 未登录：先引导登录，不做任何本地记账
         if (!window.dust.logged()) {
-          toast('登录后才能送光尘')
-          if (window.sfx) window.sfx('no')
-          setTimeout(() => {
-            location.href = '/login'
-          }, 800)
+          goLogin('登录后才能送光尘')
           return
         }
 
@@ -791,10 +798,7 @@ export default {
             return
           }
           if (d.needLogin || d.code === 'noauth') {
-            toast('登录状态已失效，请重新登录')
-            setTimeout(() => {
-              location.href = '/login'
-            }, 800)
+            goLogin('登录状态已失效，请重新登录')
             return
           }
           if (!d.ok) {
@@ -2428,19 +2432,18 @@ export default {
             cmtList.innerHTML = '<div class="cmt-tip">读取失败：' + esc((e && e.message) || '网络错误') + '</div>'
           }
         }
-        // 输入框状态
+        // 游客也能先把话打完，点发送时再引导登录（别让人点了半天发现框是死的）
         const has = !!t
-        cmtInput.disabled = !has
-        cmtInput.placeholder = has ? '说点什么…' : '说点什么…（登录后才能评论）'
-        // 没登录、或者还没打字，发送按钮都该是灰的。
-        // 之前只判了「有没有登录」，登录后空着框也能点，点了才被服务端拒。
-        cmtSend.disabled = !has || !cmtInput.value.trim()
+        cmtInput.disabled = false
+        cmtInput.placeholder = has ? '说点什么…' : '说点什么…（登录后发布）'
+        // 空着框时发送按钮就该是灰的
+        cmtSend.disabled = !cmtInput.value.trim()
       }
 
       // 有字才能点
       if (cmtInput) {
         cmtInput.addEventListener('input', () => {
-          cmtSend.disabled = !cmtInput.value.trim() || !cmtToken()
+          cmtSend.disabled = !cmtInput.value.trim()
         })
         cmtInput.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) sendComment()
@@ -2449,7 +2452,7 @@ export default {
       async function sendComment() {
         const t = cmtToken()
         if (!t) {
-          toast('登录后才能评论')
+          goLogin('登录后才能评论')
           return
         }
         const text = cmtInput.value.trim()
@@ -2489,7 +2492,7 @@ export default {
           toast('发表失败：' + ((e && e.message) || '网络错误'))
         } finally {
           cmtSend.textContent = '发表'
-          cmtSend.disabled = !cmtInput.value.trim() || !t
+          cmtSend.disabled = !cmtInput.value.trim()
         }
       }
       if (cmtSend) cmtSend.addEventListener('click', sendComment)
@@ -2823,8 +2826,7 @@ export default {
         const btn = document.getElementById('previewFav')
         const t = favToken()
         if (!t) {
-          toast('登录后才能收藏作品')
-          if (window.sfx) window.sfx('no')
+          goLogin('登录后才能收藏作品')
           return
         }
         if (btn.disabled) return

@@ -144,6 +144,29 @@ export default {
       }
       .auth-foot a { color: var(--accent); text-decoration: none; }
 
+      /* 游客入口：不注册也能先画、先逛 */
+      .auth-guest {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .auth-guest a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background .16s ease, border-color .16s ease, transform .1s ease;
+      }
+      .auth-guest a:active { transform: scale(.98); }
+
       /* 已登录态 */
       .auth-done { text-align: center; }
       .auth-done .ad-ico { font-size: 40px; }
@@ -203,6 +226,11 @@ export default {
           为什么要账号？<br />
           以前每台设备只有一串记不住的乱码，换设备就再也管不了自己发过的作品。<br />
           换成账号后：作品归属跟着你走，签到和光尘跨设备同步。
+        </div>
+
+        <div class="auth-guest" id="authGuest">
+          <router-link to="/paint">先画一幅 →</router-link>
+          <router-link to="/gallery">先逛逛社区 →</router-link>
         </div>
       </div>
 

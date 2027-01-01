@@ -340,7 +340,7 @@ export default {
       if (!window.dust.logged()) {
         showMsg('登录后才能送光尘', true)
         setTimeout(() => {
-          location.href = '/login'
+          location.href = '/login?next=' + encodeURIComponent(location.pathname + location.search)
         }, 800)
         return
       }
@@ -372,7 +372,7 @@ export default {
         if (d.needLogin || d.code === 'noauth') {
           showMsg('登录状态已失效，请重新登录', true)
           setTimeout(() => {
-            location.href = '/login'
+            location.href = '/login?next=' + encodeURIComponent(location.pathname + location.search)
           }, 800)
           return
         }
@@ -618,6 +618,9 @@ export default {
         const tk = token()
         if (!tk) {
           showMsg('加好友需要先登录。', true)
+          setTimeout(() => {
+            location.href = '/login?next=' + encodeURIComponent(location.pathname + location.search)
+          }, 800)
           return
         }
         if (!profile) return

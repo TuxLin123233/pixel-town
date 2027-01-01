@@ -1967,13 +1967,16 @@ export default {
       function resolveAuthor() {
         return accountName()
       }
-      /* 发布是贡献行为，必须登录 */
+      /* 发布是贡献行为，必须登录。
+         游客可以随便画（草稿会存本地），点发布时带着 next 回登录页，
+         登录 / 注册完自动回到画板，草稿还在。 */
       function requireLogin() {
         if (authToken() && accountName()) return true
-        toast('发布作品需要先登录')
+        toast('发布作品需要先登录，画已经存好了')
         if (window.sfx) window.sfx('no')
+        const here = location.pathname + location.search
         setTimeout(() => {
-          location.href = '/login'
+          location.href = '/login?next=' + encodeURIComponent(here)
         }, 800)
         return false
       }
@@ -1981,7 +1984,7 @@ export default {
         const el = document.getElementById('authorTag')
         if (!el) return
         const n = accountName()
-        el.textContent = n ? '作者 ' + n : '未登录'
+        el.textContent = n ? '作者 ' + n : '未登录 · 可先画'
         el.classList.toggle('need', !n)
       }
 
