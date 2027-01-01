@@ -12,6 +12,7 @@ web/tools/poster/*.json
 web/tools/poster/*.png
 ui-shots/
 .spec/
+.tiles/
 设计规范*.png
 功能介绍*.png
 .lw-dev/

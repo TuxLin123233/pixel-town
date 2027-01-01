@@ -64,3 +64,22 @@ chromium --headless --disable-gpu --no-sandbox --hide-scrollbars \
 
 用 `--window-size` 的高度要够，但**别用「最后一行非背景」判断内容底部** ——
 页面底部的空白会骗过它，裁出一大段空的。找**页脚的深色横条**更准。
+
+
+---
+
+## 朋友圈九宫格（tiles.mjs · 游戏化版 拾光号）
+
+`tiles.mjs` 生成 9 张 1080×1080 的朋友圈九宫格信息卡（HTML/CSS 渲染后切图，不是网站截图）。
+数据全部读当前仓库：委托台词（`web/functions/api/_commission.js`）、
+工具柜价格（`web/functions/api/unlock.js`）、20 套涂装（`web/public/themes.js` 的 `sw` 三色）。
+旧版依赖的 `/home/tux/编程/归档/光域` 已不存在，重写为只依赖当前仓库。
+
+```bash
+node web/tools/design-spec/tiles.mjs   # 生成 .tiles/tiles.html → chromium 2x 渲染 → 切图
+# 产物：宣传图/朋友圈九宫格/01-封面.png … 09-免费.png + 00-九宫格总览.png
+```
+
+- 逻辑尺寸 540×540 一格，3×3 整页 1620×1620，`--force-device-scale-factor=2` 截成 3240×3240 再切九张
+- 像素小图用字符画 + CSS 方块阵（`pix()`），像素字体走 `public/styles/pixel-font.css`
+- 需要本机有 chromium 与 python3 + Pillow；`.tiles/` 是中间产物，已 ignore
