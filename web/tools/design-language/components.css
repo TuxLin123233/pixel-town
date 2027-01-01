@@ -109,7 +109,130 @@
 .icon-btn:active { background: var(--surface-2); }
 .icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
-/* ---------- 底部导航 ---------- */
+/* ---------- 顶部：驻站工牌（固定状态条） ----------
+   头像 38 + 名字 / 等级 + 两枚货币胶囊，下一行是主灯分段进度。
+   它取代了传统 App 的「顶部标题栏」：一级页面不再写大标题，直接用工牌。 */
+.crewbar {
+  flex: none;
+  padding: var(--sp-1) var(--sp-4) 0;
+  border-bottom: var(--line-w) solid var(--line);
+  background: var(--surface);
+}
+.crew-main {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: var(--h-crewbar);
+}
+.crew-avatar {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: var(--line-w) solid var(--line-2);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+.crew-who { min-width: 0; flex: 1; }
+.crew-name { display: flex; align-items: center; gap: 6px; font: 600 var(--fs-body) / 1.3 var(--font-ui); }
+.crew-lv {
+  padding: 0 4px;
+  border: var(--line-w) solid var(--gold);
+  border-radius: var(--r-xs);
+  color: var(--gold);
+  font: var(--fs-px-s) / 15px var(--font-pixel);
+}
+.crew-rank { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--text-2); }
+.crew-rank .stars { color: var(--gold); letter-spacing: 1px; }
+
+/* 货币胶囊：星币（工分）/ 像素币（余色） */
+.purse { display: flex; gap: 6px; }
+.purse-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 var(--sp-2);
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--r-full);
+  background: var(--bg);
+}
+.purse-chip svg { width: 16px; height: 16px; color: var(--gold); }
+.purse-chip b { font: var(--fs-px-s) / 1 var(--font-pixel); font-weight: 400; }
+
+/* 主灯进度：分段条，只跟委托与交付走 */
+.lamp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: var(--h-lamp);
+  margin-top: 2px;
+  border-top: 1px dashed var(--line);
+  font-size: 10px;
+  color: var(--text-2);
+}
+.lamp-segs { flex: 1; display: flex; gap: 3px; }
+.lamp-segs i { flex: 1; height: 5px; background: var(--surface-2); }
+.lamp-segs i.on { background: var(--gold); }
+.lamp-pct { font: var(--fs-px-s) / 1 var(--font-pixel); color: var(--gold); }
+
+/* ---------- 底部：四扇舱门（一级页导航） ----------
+   四层四个入口：画室 STUDIO / 委托 ORDERS / 展厅 GALLERY / 工坊 WORKSHOP。
+   当前项 = 门灯亮起（2px 金色顶线 + 金色柔光底 + 32px 图标框），其余墨灰。
+   只在一级舱室出现；二级页收起，沿用左上返回。 */
+.dock {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 4px 6px 8px;
+  border-top: var(--line-w) solid var(--line);
+  background: var(--surface);
+}
+.dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 5px 0 3px;
+  color: var(--text-3);
+  text-decoration: none;
+}
+.dock-item .ico-wrap {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--line-w) solid transparent;
+  border-radius: var(--r-sm);
+}
+.dock-item svg { width: var(--w-nav-icon); height: var(--w-nav-icon); display: block; }
+.dock-item .lab { font: var(--fs-px-s) / 1.15 var(--font-pixel); letter-spacing: 0.02em; }
+.dock-item .en { font: 8px / 1.2 var(--font-pixel); letter-spacing: 0.1em; opacity: 0.55; }
+.dock-item.on { color: var(--gold); }
+.dock-item.on .ico-wrap { border-color: var(--gold); background: var(--gold-soft); }
+.dock-item.on .en { opacity: 0.9; }
+.dock-item.on::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  background: var(--gold);
+}
+.dock-item.on::after {
+  content: '';
+  position: absolute;
+  inset: -1px 4px 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--gold-soft), transparent 70%);
+}
+
+/* 旧版社区底栏（仅旧 mocks 还在用，新页面一律用 .dock） */
 .tabbar {
   display: flex;
   border-top: var(--line-w) solid var(--line);

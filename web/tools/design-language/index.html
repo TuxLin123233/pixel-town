@@ -201,7 +201,7 @@
       <div class="spec">系统字 15px / 600 · 小标题</div>
     </div>
     <div class="dl-type">
-      <div class="dl-t-body">登录后，你的画、光尘和连续签到都跟着账号走，换台设备也在。</div>
+      <div class="dl-t-body">登录后，你的画、像素币和连续签到都跟着账号走，换台设备也在。</div>
       <div class="spec">系统字 13px / 400 · 正文</div>
     </div>
     <div class="dl-type">
@@ -298,39 +298,58 @@
       </div>
     </div>
 
-    <h3>底部导航</h3>
+    <h3>游戏外壳 · 驻站工牌</h3>
+    <div class="dl-stage" style="padding:0; max-width:390px; margin:0 auto; overflow:hidden; border-radius:var(--r-sm)">
+      <div class="crewbar">
+        <div class="crew-main">
+          <div class="crew-avatar" style="background:#2b3350; display:flex; align-items:center; justify-content:center; color:#f0c9a0; font-family:var(--font-pixel); font-size:14px">林</div>
+          <div class="crew-who">
+            <div class="crew-name">小林同学 <span class="crew-lv">Lv.2</span></div>
+            <div class="crew-rank"><span class="stars">★★☆</span> 见习画师 · 拾光号</div>
+          </div>
+          <div class="purse">
+            <span class="purse-chip"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h4v1h-4zM1 1h6v1h-6zM0 2h8v1h-8zM0 3h2v1h-2zM6 3h2v1h-2zM0 4h2v1h-2zM6 4h2v1h-2zM0 5h8v1h-8zM1 6h6v1h-6zM2 7h4v1h-4z"/></svg><b>1,280</b></span>
+            <span class="purse-chip"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h2v1h-2zM2 1h4v1h-4zM1 2h6v1h-6zM0 3h8v1h-8zM1 4h6v1h-6zM2 5h4v1h-4zM3 6h2v1h-2z"/></svg><b>36</b></span>
+          </div>
+        </div>
+        <div class="lamp-row">
+          <span class="num-sm">主灯</span>
+          <span class="lamp-segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+          <span class="lamp-pct">42%</span>
+        </div>
+      </div>
+    </div>
+    <p class="dl-note" style="margin-top:10px">固定顶部，不随内容滚动。头像 / 等级 / <b>星币</b>（工分）/ <b>像素币</b>（原光尘，余色）/ 主灯进度一屏全见。</p>
+
+    <h3>底部：四扇舱门</h3>
     <div class="dl-tabbar">
-      <nav class="tabbar">
-        <a href="#" class="active">
-          <svg viewBox="0 0 24 24"><path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/><path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/></svg>
-          画板
+      <nav class="dock" style="position:relative; z-index:0">
+        <a href="#" class="dock-item on">
+          <span class="ico-wrap"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M1 1h10v1h-10zM1 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM4 4h3v1h-3zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM6 6h2v1h-2zM10 6h1v1h-1zM1 7h1v1h-1zM5 7h4v1h-4zM10 7h1v1h-1zM1 8h10v1h-10zM5 9h2v1h-2zM4 10h4v1h-4zM2 11h2v1h-2zM5 11h2v1h-2zM8 11h2v1h-2z"/></svg></span>
+          <span class="lab">画室</span><span class="en">STUDIO</span>
         </a>
-        <a href="#">
-          <svg viewBox="0 0 24 24"><path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zm-4 8h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2zm-8 0h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2z"/><path d="M20 16h2v2h-2zM8 16h2v2H8zm-2 2h2v2H6zM8 6h2v2H8zM6 8h2v2H6zm2 2h2v2H8zm2-2h2v2h-2z"/></svg>
-          社区
+        <a href="#" class="dock-item">
+          <span class="ico-wrap"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h6v1h-6zM2 1h1v1h-1zM9 1h1v1h-1zM2 2h1v1h-1zM4 2h4v1h-4zM9 2h1v1h-1zM2 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM4 4h4v1h-4zM9 4h1v1h-1zM2 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM9 6h1v1h-1zM2 7h1v1h-1zM9 7h1v1h-1zM2 8h1v1h-1zM5 8h3v1h-3zM9 8h1v1h-1zM2 9h1v1h-1zM9 9h1v1h-1zM2 10h8v1h-8z"/></svg></span>
+          <span class="lab">委托</span><span class="en">ORDERS</span>
         </a>
-        <a href="#">
-          <svg viewBox="0 0 24 24"><path d="M4 20h16v2H4zm16-10h2v10h-2zM2 10h2v10H2zm2-2h2v2H4zm2-2h2v2H6zm2-2h2v2H8zm2-2h4v2h-4zm4 2h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2zM8 14h2v6H8zm2-2h4v2h-4zm4 2h2v6h-2z"/></svg>
-          小镇
+        <a href="#" class="dock-item">
+          <span class="ico-wrap"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h2v1h-2zM5 1h2v1h-2zM1 2h10v1h-10zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM1 8h1v1h-1zM5 8h5v1h-5zM11 8h1v1h-1zM1 9h10v1h-10z"/></svg></span>
+          <span class="lab">展厅</span><span class="en">GALLERY</span>
         </a>
-        <a href="#">
-          <svg viewBox="0 0 24 24"><path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM7 11h2v6H7zm4-4h2v10h-2zm4 6h2v4h-2z"/></svg>
-          数据
-        </a>
-        <a href="#">
-          <svg viewBox="0 0 24 24"><path d="M9 2h6v2H9zm0 8h6v2H9zm6-6h2v6h-2zM7 4h2v6H7zM4 18h2v4H4zm14 0h2v4h-2zM8 14h8v2H8zm-2 2h2v2H6zm10 0h2v2h-2z"/></svg>
-          我的
+        <a href="#" class="dock-item">
+          <span class="ico-wrap"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M9 0h3v1h-3zM8 1h4v1h-4zM7 2h2v1h-2zM10 2h2v1h-2zM6 3h2v1h-2zM10 3h2v1h-2zM5 4h2v1h-2zM9 4h2v1h-2zM4 5h2v1h-2zM8 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM2 7h2v1h-2zM6 7h2v1h-2zM1 8h2v1h-2zM5 8h2v1h-2zM1 9h1v1h-1zM4 9h2v1h-2zM2 10h3v1h-3zM1 11h3v1h-3z"/></svg></span>
+          <span class="lab">工坊</span><span class="en">WORKSHOP</span>
         </a>
       </nav>
     </div>
-    <p class="dl-note" style="margin-top:10px">贴底整条，<b>1px 顶线</b>。当前项只有金色 + 2px 指示条，没有底色块。</p>
+    <p class="dl-note" style="margin-top:10px">四格等高，高 <b>80px</b>。当前项「门灯亮起」：2px 金色顶线 + 金色柔光底 + 金色描边图标框；其余墨灰。二级页收起。</p>
 
     <h3>弹窗与提示</h3>
     <div class="dl-stage" style="position:relative; padding:0; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center">
       <div class="scrim" style="position:absolute"></div>
       <div class="dialog" style="margin:16px; position:relative">
         <h3>退出登录？</h3>
-        <p>账号里的作品和光尘不会丢，下次登录还能接着用。</p>
+        <p>账号里的作品和像素币不会丢，下次登录还能接着用。</p>
         <div class="dialog-actions">
           <button class="btn btn-ghost">取消</button>
           <button class="btn btn-primary">退出</button>

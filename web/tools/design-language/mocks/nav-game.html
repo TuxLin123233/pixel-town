@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素小镇 · 游戏导航设计稿 v1</title>
+<link rel="stylesheet" href="../../../public/styles/pixel-font.css">
+<link rel="stylesheet" href="../../../public/styles/pl-tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #e9e4d6;
+    color: var(--pl-text);
+    font-family: var(--pl-font-ui);
+    font-size: 13px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .pix { font-family: var(--pl-font-pixel); font-weight: 400; }
+
+  .board { width: 1424px; padding: 40px 48px 48px; margin: 0 auto; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; }
+  .head h1 { margin: 0; font-family: var(--pl-font-pixel); font-size: 36px; font-weight: 400; letter-spacing: .02em; }
+  .head p { margin: 6px 0 0; color: var(--pl-text-2); font-size: 13px; }
+  .ver { font-family: var(--pl-font-pixel); font-size: 12px; color: var(--pl-text-3); text-align: right; line-height: 1.8; }
+
+  .main { display: flex; gap: 40px; align-items: flex-start; }
+  .phones { display: flex; gap: 36px; }
+  .phone-col { display: flex; flex-direction: column; gap: 12px; width: 390px; }
+  .phone-cap { display: flex; align-items: center; gap: 8px; color: var(--pl-text-2); font-size: 12px; }
+  .phone-cap b { font-family: var(--pl-font-pixel); font-size: 12px; font-weight: 400; color: var(--pl-text); }
+  .phone-cap .tag {
+    margin-left: auto; padding: 1px 8px; border: 1px solid var(--pl-line); border-radius: 99px;
+    font-size: 11px; color: var(--pl-text-3); background: rgba(255,255,255,.45);
+  }
+
+  .device {
+    width: 390px; height: 844px; border-radius: 40px; padding: 10px;
+    background: #211f1a; box-shadow: 0 18px 48px rgba(31,28,23,.22), 0 2px 0 rgba(255,255,255,.12) inset;
+  }
+  .screen {
+    position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden;
+    background: var(--pl-bg); color: var(--pl-text); display: flex; flex-direction: column;
+  }
+  .screen.night {
+    --pl-bg: #14161c; --pl-surface: #1d2029; --pl-surface-2: #262a35;
+    --pl-line: #2f3441; --pl-line-2: #454c5d; --pl-text: #f0ede3; --pl-text-2: #b2ada0;
+    --pl-text-3: #7e7a6e; --pl-gold: #f2b441; --pl-gold-ink: #22190a;
+    --pl-gold-soft: rgba(242,180,65,.14);
+  }
+
+  /* ---------- 系统状态条 ---------- */
+  .sysbar {
+    height: 34px; flex: none; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px; font-size: 11px; font-weight: 600; color: var(--pl-text-2);
+  }
+  .sysbar .dots { display: flex; gap: 4px; align-items: center; }
+  .sysbar .dots i { width: 4px; height: 4px; background: var(--pl-text-2); display: block; }
+  .sysbar .dots i:nth-child(2) { opacity: .6 }
+  .sysbar .dots i:nth-child(3) { opacity: .3 }
+  .sysbar .bat { width: 18px; height: 9px; border: 1px solid var(--pl-text-2); border-radius: 2px; position: relative; margin-left: 5px; }
+  .sysbar .bat::before { content: ''; position: absolute; inset: 1.5px; right: 4px; background: var(--pl-text-2); }
+
+  /* ---------- 驻站工牌（顶部状态条） ---------- */
+  .crewbar {
+    flex: none; background: var(--pl-surface); border-bottom: 1px solid var(--pl-line);
+    padding: 6px 16px 0;
+  }
+  .crew-main { display: flex; align-items: center; gap: 10px; height: 48px; }
+  .avatar {
+    width: 38px; height: 38px; flex: none; border: 1px solid var(--pl-line-2); border-radius: 4px;
+    background: #2b3350; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .avatar svg { width: 32px; height: 32px; image-rendering: pixelated; }
+  .who { min-width: 0; flex: 1; }
+  .who .name { font-size: 13px; font-weight: 600; line-height: 1.3; display: flex; align-items: center; gap: 6px; }
+  .who .name em {
+    font-style: normal; font-family: var(--pl-font-pixel); font-size: 10px; font-weight: 400;
+    color: var(--pl-gold); border: 1px solid var(--pl-gold); border-radius: 2px; padding: 0 4px; line-height: 15px;
+  }
+  .who .rank { font-size: 10px; color: var(--pl-text-2); line-height: 1.5; display: flex; align-items: center; gap: 4px; }
+  .who .rank .s { color: var(--pl-gold); letter-spacing: 1px; font-size: 9px; }
+
+  .purse { display: flex; gap: 6px; flex: none; }
+  .chip {
+    display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 8px 0 6px;
+    border: 1px solid var(--pl-line); border-radius: 99px; background: var(--pl-bg);
+  }
+  .chip svg { width: 16px; height: 16px; display: block; color: var(--pl-gold); }
+  .chip b { font-family: var(--pl-font-pixel); font-size: 12px; font-weight: 400; line-height: 1; color: var(--pl-text); }
+  .chip small { font-size: 9px; color: var(--pl-text-3); margin-left: -2px; }
+
+  .lamp {
+    display: flex; align-items: center; gap: 8px; height: 30px; border-top: 1px dashed var(--pl-line);
+    margin-top: 2px; font-size: 10px; color: var(--pl-text-2);
+  }
+  .lamp .lbl { font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-text-2); flex: none; }
+  .lamp .segs { flex: 1; display: flex; gap: 3px; align-items: center; }
+  .lamp .segs i { height: 5px; flex: 1; background: var(--pl-surface-2); display: block; }
+  .lamp .segs i.on { background: var(--pl-gold); }
+  .lamp .pct { font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-gold); flex: none; }
+
+  /* ---------- 页面内容占位 ---------- */
+  .page { flex: 1; overflow: hidden; padding: 14px 16px 0; position: relative; }
+  .page-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .page-head h2 { margin: 0; font-family: var(--pl-font-pixel); font-size: 24px; font-weight: 400; line-height: 1.2; }
+  .page-head span { font-size: 10px; color: var(--pl-text-3); letter-spacing: .08em; text-transform: uppercase; }
+  .page-head .right { margin-left: auto; font-size: 11px; color: var(--pl-text-2); border: 1px solid var(--pl-line); border-radius: 99px; padding: 2px 9px; background: var(--pl-surface); }
+
+  /* 画室 */
+  .canvas-card {
+    margin: 2px auto 12px; width: 314px; padding: 12px; background: var(--pl-surface);
+    border: 1px solid var(--pl-line); border-radius: 6px; box-shadow: var(--pl-sh-1);
+  }
+  .canvas-art {
+    width: 288px; height: 288px; display: block; background: #2b3350;
+    border: 1px solid var(--pl-line-2); border-radius: 2px;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+  }
+  .tool-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
+  .tool {
+    width: 46px; height: 40px; border: 1px solid var(--pl-line); background: var(--pl-surface);
+    border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    font-family: var(--pl-font-pixel); font-size: 12px; color: var(--pl-text-2);
+  }
+  .tool.on { border-color: var(--pl-gold); color: var(--pl-gold); background: var(--pl-gold-soft); }
+  .pub-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; }
+  .pub-row .draft { font-size: 11px; color: var(--pl-text-3); }
+  .btn-gold {
+    height: 36px; padding: 0 18px; border-radius: 4px; background: var(--pl-gold); color: var(--pl-gold-ink);
+    display: inline-flex; align-items: center; font-family: var(--pl-font-pixel); font-size: 12px; font-weight: 400;
+  }
+
+  /* 委托 */
+  .order-feature {
+    background: var(--pl-surface); border: 1px solid var(--pl-line); border-radius: 8px;
+    padding: 12px; box-shadow: var(--pl-sh-1); margin-bottom: 10px;
+  }
+  .of-top { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .of-av {
+    width: 38px; height: 38px; flex: none; border-radius: 4px; background: var(--pl-surface-2);
+    border: 1px solid var(--pl-line); display: flex; align-items: center; justify-content: center;
+    font-family: var(--pl-font-pixel); font-size: 14px; color: var(--pl-text-2);
+  }
+  .of-name { font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .of-role { font-size: 11px; color: var(--pl-text-3); }
+  .of-say { font-size: 12px; color: var(--pl-text-2); line-height: 1.6; margin: 0 0 10px; }
+  .of-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .of-meta span { font-size: 10px; color: var(--pl-text-2); background: var(--pl-surface-2); border-radius: 2px; padding: 2px 7px; }
+  .of-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--pl-line); padding-top: 9px; }
+  .reward { display: flex; gap: 10px; align-items: center; }
+  .reward span { display: flex; align-items: center; gap: 4px; font-family: var(--pl-font-pixel); font-size: 12px; color: var(--pl-text); }
+  .reward svg { width: 15px; height: 15px; color: var(--pl-gold); }
+
+  /* 画室里指向委托的站内广播条 */
+  .radio-strip {
+    margin-top: 12px; display: flex; align-items: center; gap: 8px; padding: 9px 12px;
+    border: 1px dashed var(--pl-line-2); border-radius: 4px; background: rgba(255,253,248,.5);
+    font-size: 11px; color: var(--pl-text-2);
+  }
+  .radio-strip .dot { width: 6px; height: 6px; background: var(--pl-gold); border-radius: 50%; flex: none; }
+  .radio-strip b { color: var(--pl-text); font-weight: 600; }
+  .radio-strip .go { margin-left: auto; color: var(--pl-gold); font-family: var(--pl-font-pixel); font-size: 11px; }
+  .screen.night .radio-strip { background: rgba(29,32,41,.7); }
+  .btn-take {
+    height: 30px; padding: 0 14px; border: 1px solid var(--pl-gold); border-radius: 4px;
+    color: var(--pl-gold); background: var(--pl-gold-soft); display: inline-flex; align-items: center;
+    font-family: var(--pl-font-pixel); font-size: 12px;
+  }
+  .order-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 8px;
+    background: var(--pl-surface); border: 1px solid var(--pl-line); border-radius: 8px;
+  }
+  .order-row .of-av { width: 32px; height: 32px; font-size: 12px; }
+  .order-row .txt { flex: 1; min-width: 0; }
+  .order-row .t1 { font-size: 12px; font-weight: 600; line-height: 1.4; }
+  .order-row .t2 { font-size: 11px; color: var(--pl-text-3); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .order-row .pay { font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-text-2); flex: none; text-align: right; line-height: 1.6; }
+  .order-row .pay b { color: var(--pl-gold); font-weight: 400; }
+
+  /* ---------- 四扇舱门（底部导航） ---------- */
+  .dock {
+    flex: none; position: relative; display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--pl-surface); border-top: 1px solid var(--pl-line);
+    padding: 4px 6px 8px;
+  }
+  .dock::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--pl-line-2) 18%, var(--pl-line-2) 82%, transparent);
+  }
+  .dock-item {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1px; padding: 5px 0 3px; color: var(--pl-text-3);
+  }
+  .dock-item .ico-wrap {
+    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid transparent; border-radius: 4px;
+  }
+  .dock-item .ico { width: 24px; height: 24px; display: block; }
+  .dock-item .lab { font-family: var(--pl-font-pixel); font-size: 12px; line-height: 1.15; letter-spacing: .02em; }
+  .dock-item .en { font-family: var(--pl-font-pixel); font-size: 8px; line-height: 1.2; letter-spacing: .1em; opacity: .55; }
+
+  .dock-item.on { color: var(--pl-gold); }
+  .dock-item.on .ico-wrap { background: var(--pl-gold-soft); border-color: rgba(217,144,26,.42); }
+  .dock-item.on .en { opacity: .9; }
+  .dock-item.on::before {
+    content: ''; position: absolute; top: -4px; left: 16%; right: 16%; height: 2px;
+    background: var(--pl-gold); border-radius: 1px;
+  }
+  .dock-item.on::after {
+    content: ''; position: absolute; inset: -1px 4px 0; z-index: -1;
+    background: linear-gradient(180deg, var(--pl-gold-soft), transparent 70%);
+  }
+  /* 门缝小铆钉 */
+  .dock-item + .dock-item .ico-wrap::before {
+    content: ''; position: absolute; left: -13px; top: 50%; width: 2px; height: 2px; margin-top: -1px;
+    background: var(--pl-line-2); opacity: .55;
+  }
+  .screen.night .dock-item.on .ico-wrap { border-color: rgba(242,180,65,.5); }
+  .dock-item.on::before { box-shadow: 0 0 10px rgba(217,144,26,.45); }
+
+  /* ---------- 右侧说明面板 ---------- */
+  .side { width: 420px; flex: none; display: flex; flex-direction: column; gap: 16px; padding-top: 34px; }
+  .panel {
+    background: rgba(255,253,248,.82); border: 1px solid #d6cfbb; border-radius: 10px; padding: 16px 18px 18px;
+    box-shadow: 0 2px 0 rgba(31,28,23,.03);
+  }
+  .panel h3 { margin: 0 0 2px; font-family: var(--pl-font-pixel); font-size: 15px; font-weight: 400; display: flex; align-items: center; gap: 8px; }
+  .panel h3 i { font-style: normal; width: 18px; height: 18px; border-radius: 99px; background: var(--pl-gold); color: var(--pl-gold-ink); font-family: var(--pl-font-pixel); font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
+  .panel .sub { font-size: 11px; color: var(--pl-text-3); margin: 0 0 12px; }
+  .specimen { border: 1px solid var(--pl-line); border-radius: 6px; overflow: hidden; background: var(--pl-bg); }
+  .specimen .dock { padding-top: 8px; }
+  .specimen .dock-item + .dock-item .ico-wrap::before { display: none; }
+  .note { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--pl-text-2); line-height: 1.75; }
+  .note li { position: relative; padding-left: 14px; }
+  .note li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 4px; height: 4px; background: var(--pl-gold); }
+  .note b { color: var(--pl-text); font-weight: 600; }
+  .dim { color: var(--pl-text-3); font-size: 11px; }
+  .meas { display: flex; gap: 8px; margin-top: 10px; }
+  .meas div { flex: 1; background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 4px; padding: 6px 8px; text-align: center; }
+  .meas b { display: block; font-family: var(--pl-font-pixel); font-size: 14px; font-weight: 400; }
+  .meas span { font-size: 10px; color: var(--pl-text-3); }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="head">
+    <div>
+      <h1>像素小镇 · 游戏导航设计稿</h1>
+      <p>顶部「驻站工牌」+ 底部「四扇舱门」：把社区底栏换成站内 HUD，只在四个一级舱室出现。</p>
+    </div>
+    <div class="ver">v1 · 2027-01-01<br>纸 / 夜 两套</div>
+  </div>
+
+  <div class="main">
+    <div class="phones">
+      <!-- 手机 1：画室 · 纸 -->
+      <div class="phone-col">
+        <div class="phone-cap"><b>01 · 画室（纸）</b><span>当前：画室，门灯亮在「画室」</span><span class="tag">390 × 844</span></div>
+        <div class="device">
+          <div class="screen">
+            <div class="sysbar"><span>08:14</span><span class="dots"><i></i><i></i><i></i><span class="bat"></span></span></div>
+
+            <div class="crewbar">
+              <div class="crew-main">
+                <div class="avatar" data-avatar></div>
+                <div class="who">
+                  <div class="name">小林同学 <em>Lv.2</em></div>
+                  <div class="rank"><span class="s">★★☆</span> 见习画师 · 拾光号</div>
+                </div>
+                <div class="purse">
+                  <span class="chip"><span data-ico="coin" data-size="16"></span><b>1,280</b></span>
+                  <span class="chip"><span data-ico="gem" data-size="16"></span><b>36</b></span>
+                </div>
+              </div>
+              <div class="lamp">
+                <span class="lbl">主灯</span>
+                <span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+                <span class="pct">42%</span>
+              </div>
+            </div>
+
+            <div class="page">
+              <div class="page-head">
+                <h2>调色舱</h2>
+                <span>Studio</span>
+                <span class="right">自由创作</span>
+              </div>
+              <div class="canvas-card">
+                <canvas class="canvas-art" data-art width="16" height="16"></canvas>
+              </div>
+              <div class="tool-row">
+                <div class="tool on">笔</div>
+                <div class="tool">喷</div>
+                <div class="tool">取</div>
+                <div class="tool">对</div>
+                <div class="tool">图</div>
+              </div>
+              <div class="pub-row">
+                <span class="draft">草稿已保存 · 2 分钟前</span>
+                <span class="btn-gold">发布作品</span>
+              </div>
+              <div class="radio-strip">
+                <span class="dot"></span>
+                <span><b>信使</b>：委托大厅新到 3 件委托</span>
+                <span class="go">去看 →</span>
+              </div>
+            </div>
+
+            <div class="dock">
+              <div class="dock-item on">
+                <span class="ico-wrap"><span class="ico" data-ico="studio" data-size="24"></span></span>
+                <span class="lab">画室</span><span class="en">STUDIO</span>
+              </div>
+              <div class="dock-item">
+                <span class="ico-wrap"><span class="ico" data-ico="orders" data-size="24"></span></span>
+                <span class="lab">委托</span><span class="en">ORDERS</span>
+              </div>
+              <div class="dock-item">
+                <span class="ico-wrap"><span class="ico" data-ico="gallery" data-size="24"></span></span>
+                <span class="lab">展厅</span><span class="en">GALLERY</span>
+              </div>
+              <div class="dock-item">
+                <span class="ico-wrap"><span class="ico" data-ico="workshop" data-size="24"></span></span>
+                <span class="lab">工坊</span><span class="en">WORKSHOP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 手机 2：委托 · 夜 -->
+      <div class="phone-col">
+        <div class="phone-cap"><b>02 · 委托（夜）</b><span>夜班模式，同一套结构换 token</span><span class="tag">390 × 844</span></div>
+        <div class="device">
+          <div class="screen night">
+            <div class="sysbar"><span>23:41</span><span class="dots"><i></i><i></i><i></i><span class="bat"></span></span></div>
+
+            <div class="crewbar">
+              <div class="crew-main">
+                <div class="avatar" data-avatar></div>
+                <div class="who">
+                  <div class="name">小林同学 <em>Lv.2</em></div>
+                  <div class="rank"><span class="s">★★☆</span> 见习画师 · 拾光号</div>
+                </div>
+                <div class="purse">
+                  <span class="chip"><span data-ico="coin" data-size="16"></span><b>1,280</b></span>
+                  <span class="chip"><span data-ico="gem" data-size="16"></span><b>36</b></span>
+                </div>
+              </div>
+              <div class="lamp">
+                <span class="lbl">主灯</span>
+                <span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+                <span class="pct">42%</span>
+              </div>
+            </div>
+
+            <div class="page">
+              <div class="page-head">
+                <h2>委托大厅</h2>
+                <span>Reception</span>
+                <span class="right">3 件可接</span>
+              </div>
+
+              <div class="order-feature">
+                <div class="of-top">
+                  <div class="of-av">渡</div>
+                  <div>
+                    <div class="of-name">老渡 · 温室管理员</div>
+                    <div class="of-role">来自顶楼温室</div>
+                  </div>
+                </div>
+                <p class="of-say">「想请你画下三十年前开过的那种花。已经没人记得它长什么样了，但我还记得颜色。」</p>
+                <div class="of-meta"><span>尺寸 32×32</span><span>颜色 ≤ 4 种</span><span>余色 2</span></div>
+                <div class="of-bottom">
+                  <div class="reward">
+                    <span><span data-ico="coin" data-size="15"></span>+120</span>
+                    <span><span data-ico="gem" data-size="15"></span>+2</span>
+                  </div>
+                  <span class="btn-take">接取委托</span>
+                </div>
+              </div>
+
+              <div class="order-row">
+                <div class="of-av">信</div>
+                <div class="txt">
+                  <div class="t1">信使 · 站务</div>
+                  <div class="t2">画一张能挂在大厅的站徽</div>
+                </div>
+                <div class="pay"><b>+80</b><br>星币</div>
+              </div>
+              <div class="order-row">
+                <div class="of-av">潮</div>
+                <div class="txt">
+                  <div class="t1">水母族群 · 站底住户</div>
+                  <div class="t2">画出我们听得到的那首歌</div>
+                </div>
+                <div class="pay"><b>+150</b><br>星币</div>
+              </div>
+            </div>
+
+            <div class="dock">
+              <div class="dock-item">
+                <span class="ico-wrap"><span class="ico" data-ico="studio" data-size="24"></span></span>
+                <span class="lab">画室</span><span class="en">STUDIO</span>
+              </div>
+              <div class="dock-item on">
+                <span class="ico-wrap"><span class="ico" data-ico="orders" data-size="24"></span></span>
+                <span class="lab">委托</span><span class="en">ORDERS</span>
+              </div>
+              <div class="dock-item">
+                <span class="ico-wrap"><span class="ico" data-ico="gallery" data-size="24"></span></span>
+                <span class="lab">展厅</span><span class="en">GALLERY</span>
+              </div>
+              <div class="dock-item">
+                <span class="ico-wrap"><span class="ico" data-ico="workshop" data-size="24"></span></span>
+                <span class="lab">工坊</span><span class="en">WORKSHOP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧规范 -->
+    <div class="side">
+      <div class="panel">
+        <h3><i>1</i>驻站工牌（顶部状态条）</h3>
+        <p class="sub">固定不随页面滚动；头像、等级、两种钱和主灯进度一屏全见。</p>
+        <div class="specimen">
+          <div class="crewbar" style="border-bottom:0">
+            <div class="crew-main">
+              <div class="avatar" data-avatar></div>
+              <div class="who">
+                <div class="name">小林同学 <em>Lv.2</em></div>
+                <div class="rank"><span class="s">★★☆</span> 见习画师 · 拾光号</div>
+              </div>
+              <div class="purse">
+                <span class="chip"><span data-ico="coin" data-size="16"></span><b>1,280</b></span>
+                <span class="chip"><span data-ico="gem" data-size="16"></span><b>36</b></span>
+              </div>
+            </div>
+            <div class="lamp">
+              <span class="lbl">主灯</span>
+              <span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+              <span class="pct">42%</span>
+            </div>
+          </div>
+        </div>
+        <ul class="note">
+          <li><b>星币</b> = 站内工分（委托报酬、基础工具）</li>
+          <li><b>像素币</b> = 画里析出的余色（高级工具、余色小费）</li>
+          <li>主灯进度只跟委托和交付走，是玩家的长期进度条</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3><i>2</i>四扇舱门（底部导航）</h3>
+        <p class="sub">一层一扇门，门灯亮着的那扇就是你现在的舱室。</p>
+        <div class="specimen">
+          <div class="dock">
+            <div class="dock-item">
+              <span class="ico-wrap"><span class="ico" data-ico="studio" data-size="24"></span></span>
+              <span class="lab">画室</span><span class="en">STUDIO</span>
+            </div>
+            <div class="dock-item on">
+              <span class="ico-wrap"><span class="ico" data-ico="orders" data-size="24"></span></span>
+              <span class="lab">委托</span><span class="en">ORDERS</span>
+            </div>
+            <div class="dock-item">
+              <span class="ico-wrap"><span class="ico" data-ico="gallery" data-size="24"></span></span>
+              <span class="lab">展厅</span><span class="en">GALLERY</span>
+            </div>
+            <div class="dock-item">
+              <span class="ico-wrap"><span class="ico" data-ico="workshop" data-size="24"></span></span>
+              <span class="lab">工坊</span><span class="en">WORKSHOP</span>
+            </div>
+          </div>
+        </div>
+        <div class="meas">
+          <div><b>80px</b><span>舱门条高</span></div>
+          <div><b>24px</b><span>像素图标</span></div>
+          <div><b>12px</b><span>中文像素字</span></div>
+          <div><b>8px</b><span>舱位英文</span></div>
+        </div>
+        <ul class="note">
+          <li><b>当前项</b>：门灯亮起 —— 2px 金色顶线 + 金色柔光底 + 图标框；其余三项保持墨灰色</li>
+          <li><b>切页</b>：旧门灯灭、新门灯亮，新内容淡入 0.26s，像舱门滑开</li>
+          <li>只在一级页出现；画师主页、设置、聊天、排行等二级页自动收起，沿用左上返回</li>
+          <li>窄屏（&lt; 360px）图标缩到 20px、去掉英文小字；支持左右手习惯也只换顺序，不换形态</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3><i>3</i>和旧底栏的区别</h3>
+        <ul class="note">
+          <li>旧底栏是社区 App 的“标签页”，平铺五项、只换图标颜色，看起来像论坛</li>
+          <li>新导航把页面当成<b>站内舱室</b>：顶部是工牌和进度，底部是有门灯、门缝、编号的舱门</li>
+          <li>一屏只有一处金色：要么在工牌/主灯，要么在当前门灯，不同时抢</li>
+          <li>小镇整块下线后，底部不再有「小镇」，换成「委托」</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- 像素图形数据（12×12 图标 / 8×8 货币 / 10×10 头像 / 16×16 示例画） ---------- */
+const ICON_GRIDS = {
+  studio: [
+    '............',
+    '.##########.',
+    '.#........#.',
+    '.#...#....#.',
+    '.#..###...#.',
+    '.#........#.',
+    '.#....##..#.',
+    '.#...####.#.',
+    '.##########.',
+    '.....##.....',
+    '....####....',
+    '..##.##.##..',
+  ],
+  orders: [
+    '...######...',
+    '..#......#..',
+    '..#.####.#..',
+    '..#......#..',
+    '..#.####.#..',
+    '..#......#..',
+    '..#.###..#..',
+    '..#......#..',
+    '..#..###.#..',
+    '..#......#..',
+    '..########..',
+    '............',
+  ],
+  gallery: [
+    '.....##.....',
+    '.....##.....',
+    '.##########.',
+    '.#........#.',
+    '.#..#.....#.',
+    '.#.###....#.',
+    '.#........#.',
+    '.#....###.#.',
+    '.#...#####.#',
+    '.##########.',
+    '............',
+    '............',
+  ],
+  workshop: [
+    '.........###',
+    '........####',
+    '.......##.##',
+    '......##..##',
+    '.....##..##.',
+    '....##..##..',
+    '...##..##...',
+    '..##..##....',
+    '.##..##.....',
+    '.#..##......',
+    '..###.......',
+    '.###........',
+  ],
+  coin: [
+    '..####..',
+    '.######.',
+    '########',
+    '##oooo##',
+    '##oooo##',
+    '########',
+    '.######.',
+    '..####..',
+  ],
+  gem: [
+    '...##...',
+    '..#++#..',
+    '.#++++#.',
+    '#++##++#',
+    '.#++++#.',
+    '..#++#..',
+    '...##...',
+    '........',
+  ],
+}
+
+const ART_PALETTE = {
+  b: '#2b3350', '#': '#f2d27c', r: '#c0563f', w: '#e8dfc9',
+  g: '#f2b441', d: '#6b4a3a', a: '#46516b',
+}
+const ART_GRID = [
+  'bbbbbbbbbbbbbbbb',
+  'bb#bbbbbbbb#bbbb',
+  'bbbbbbbb#bbbbbbb',
+  'bbbbbbbbrrbbbbbb',
+  'bbbbbbbrrrrbbbbb',
+  'bbbbbbrrrrrrbbbb',
+  'bbbbbrrrrrrrrbbb',
+  'bbbbwwwwwwwwwwbb',
+  'bbbbwggwwddwbbbb',
+  'bbbbwggwwddwbbbb',
+  'bbbbwwwwwddwbbbb',
+  'bbbbwwwwwddwbbbb',
+  'bbbaaaaaaaaaaabb',
+  'bbaaaaaaaaaaaabb',
+  'bbbbbbbbbbbb#bbb',
+  'bbbbbbbbbbbbbbbb',
+]
+
+const AVATAR = [
+  'bkkkkkkkkb',
+  'kkkkkkkkkk',
+  'kksssssskk',
+  'kssssssssk',
+  'ksessssesk',
+  'kssssssssk',
+  'ksssrrsssk',
+  'bksrrrrskb',
+  'bbssssssbb',
+  'bbrrrrrrbb',
+]
+const AVATAR_PAL = { b: '#2b3350', k: '#1f1c17', s: '#f0c9a0', e: '#1f1c17', r: '#c0563f' }
+
+function svgFromGrid(grid, palette, unit, extra) {
+  const h = grid.length, w = grid[0].length
+  let rects = ''
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const ch = grid[y][x]
+      const fill = palette ? palette[ch] : null
+      if (!fill) continue
+      rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`
+    }
+  }
+  const size = unit ? unit * w : null
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${size ? `width="${size}" height="${size}"` : ''} shape-rendering="crispEdges" ${extra || ''}>${rects}</svg>`
+}
+
+function renderIcons() {
+  document.querySelectorAll('[data-ico]').forEach((el) => {
+    const key = el.getAttribute('data-ico')
+    const grid = ICON_GRIDS[key]
+    if (!grid) return
+    const isGem = key === 'gem'
+    const pal = {}
+    for (let y = 0; y < grid.length; y++) for (let x = 0; x < grid[0].length; x++) {
+      const ch = grid[y][x]
+      if (ch === '#') pal[ch] = 'currentColor'
+      if (ch === 'o') pal[ch] = isGem ? '#fff' : '#f4f1e7'
+      if (ch === '+') pal[ch] = 'currentColor'
+    }
+    // coin 的孔用底色（纸/夜），通过 CSS 变量取
+    if (key === 'coin') pal['o'] = 'var(--pl-bg)'
+    if (key === 'gem') { pal['#'] = 'currentColor'; pal['+'] = 'color-mix(in srgb, currentColor 55%, transparent)' }
+    const size = Number(el.getAttribute('data-size')) || 16
+    el.innerHTML = svgFromGrid(grid, pal, null).replace('<svg', `<svg width="${size}" height="${size}"`)
+    el.style.display = 'inline-flex'
+  })
+}
+
+function renderAvatars() {
+  document.querySelectorAll('[data-avatar]').forEach((el) => {
+    el.innerHTML = svgFromGrid(AVATAR, AVATAR_PAL, null).replace('<svg', '<svg width="32" height="32"')
+  })
+}
+
+function renderArt() {
+  const c = document.querySelector('[data-art]')
+  if (!c) return
+  const ctx = c.getContext('2d')
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    ctx.fillStyle = ART_PALETTE[ART_GRID[y][x]] || '#2b3350'
+    ctx.fillRect(x, y, 1, 1)
+  }
+}
+
+renderIcons()
+renderAvatars()
+renderArt()
+</script>
+</body>
+</html>
