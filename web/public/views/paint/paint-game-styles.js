@@ -270,4 +270,23 @@ export const paintGameStyles = `
   #sprayClear::after, #gravityClear::after { content: '清'; }
   #gravityShake::after { content: '抖'; }
 
+
+  /* ---------- 色板 + 工具左右并排（对齐设计稿 tray-row） ---------- */
+  .studio .studio-trays {
+    order: 2; display: flex !important; align-items: stretch; gap: 8px;
+    margin: 0 !important; padding: 0 !important; min-width: 0;
+  }
+  body.spray-on .studio .studio-trays,
+  body.gravity-on .studio .studio-trays { display: none !important; }
+  .studio .studio-trays > #pixelDock,
+  .studio .studio-trays > .studio-pal {
+    order: 0 !important; flex: 1.15 1 0; min-width: 0; width: auto !important; margin: 0 !important;
+  }
+  .studio .studio-trays .swatch { width: 20px !important; height: 20px !important; }
+  .studio .studio-trays > .tools {
+    order: 1 !important; flex: 1 1 0; min-width: 0; width: auto !important; margin: 0 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 5px !important;
+    align-content: start;
+  }
+  .studio .studio-trays .tool { height: 38px !important; }
 `

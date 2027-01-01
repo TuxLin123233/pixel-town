@@ -161,9 +161,21 @@ export const paintTemplate = `<div class="consent-overlay" id="consentOverlay" h
     <!-- Pixel Studio 风格外壳：顶色板坞 + 画布 + 底部方块工具坞 -->
     <div class="studio" id="studioFrame">
 
-    <!-- 顶部色板坞（像素画） -->
+    <!-- 色板 + 绘画工具：左右并排（设计稿 tray-row） -->
+    <div class="studio-trays" id="studioTrays">
     <div class="studio-pal" id="pixelDock">
       <div class="preset-row" id="presetRow"></div>
+    </div>
+    <div class="tools">
+      <button id="toolBrush" class="tool active" type="button" data-tool="brush" title="画笔（B）"><i class="pico" data-svg="brush"></i></button>
+      <button id="toolEraser" class="tool" type="button" data-tool="eraser" title="橡皮擦（E）"><i class="pico" data-svg="eraser"></i></button>
+      <button id="toolFill" class="tool" type="button" data-tool="fill" title="颜料桶（F）"><i class="pico" data-svg="fill"></i></button>
+      <button id="toolPick" class="tool" type="button" data-tool="picker" title="取色器（I）：点一下画布吸取该格颜色"><i class="pico" data-svg="picker"></i></button>
+      <button id="toolPan" class="tool" type="button" data-tool="pan" title="移动画布（H）：只拖动不落笔，任何尺寸都能用"><i class="pico" data-svg="pan"></i></button>
+      <button id="toolLock" class="tool" type="button" title="拖动锁：开启后不管用哪个工具，拖动都是移动画布而不落笔"><i class="pico" data-svg="lock"></i></button>
+      <button id="toolColor" class="tool" type="button" title="颜色（C）"><span class="tool-swatch" id="toolSwatch"></span></button>
+    </div>
+
     </div>
 
     <!-- 喷漆工具条 -->
@@ -255,16 +267,6 @@ export const paintTemplate = `<div class="consent-overlay" id="consentOverlay" h
       <canvas id="miniCanvas" title="小地图：预览当前取景位置。按住边框可以拖动位置"></canvas>
     </div>
   <button class="mini-show" id="miniShow" type="button" title="显示小地图" aria-label="显示小地图" hidden></button>
-
-    <div class="tools">
-      <button id="toolBrush" class="tool active" type="button" data-tool="brush" title="画笔（B）"><i class="pico" data-svg="brush"></i></button>
-      <button id="toolEraser" class="tool" type="button" data-tool="eraser" title="橡皮擦（E）"><i class="pico" data-svg="eraser"></i></button>
-      <button id="toolFill" class="tool" type="button" data-tool="fill" title="颜料桶（F）"><i class="pico" data-svg="fill"></i></button>
-      <button id="toolPick" class="tool" type="button" data-tool="picker" title="取色器（I）：点一下画布吸取该格颜色"><i class="pico" data-svg="picker"></i></button>
-      <button id="toolPan" class="tool" type="button" data-tool="pan" title="移动画布（H）：只拖动不落笔，任何尺寸都能用"><i class="pico" data-svg="pan"></i></button>
-      <button id="toolLock" class="tool" type="button" title="拖动锁：开启后不管用哪个工具，拖动都是移动画布而不落笔"><i class="pico" data-svg="lock"></i></button>
-      <button id="toolColor" class="tool" type="button" title="颜色（C）"><span class="tool-swatch" id="toolSwatch"></span></button>
-    </div>
 
     <div class="pick-wrap" id="pickWrap" hidden>
       <div class="cur">
