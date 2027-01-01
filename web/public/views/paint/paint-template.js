@@ -153,6 +153,11 @@ export const paintTemplate = `<div class="consent-overlay" id="consentOverlay" h
       </select>
     </div>
 
+    <!-- 游戏化：调色舱抬头 + 委托条 -->
+    <div class="gp-head"><h2>调色舱</h2><span class="gp-en">STUDIO · BAY 03</span><span class="gp-right" id="gpModeBadge">自由创作</span></div>
+    <div class="gp-readout"><span>画布 <b id="gpSize">16×16</b></span><i></i><span>草稿自动保存</span><i></i><span>点色板换色</span></div>
+    <div class="gp-quest" id="gpQuest" hidden><span class="q-tag">委托</span><span class="q-txt" id="gpQuestTxt"></span><a class="q-go" href="/commission">交单 ›</a></div>
+
     <!-- Pixel Studio 风格外壳：顶色板坞 + 画布 + 底部方块工具坞 -->
     <div class="studio" id="studioFrame">
 
@@ -318,7 +323,7 @@ export const paintTemplate = `<div class="consent-overlay" id="consentOverlay" h
       <button id="savePngBtn" type="button" title="导出 PNG" class="abtn">
         <i class="pico" data-svg="download"></i>
       </button>
-      <button id="uploadBtn" type="button"><i class="pico" data-svg="upload"></i><span class="abtn-tx">上传</span></button>
+      <button id="uploadBtn" type="button"><i class="pico" data-svg="upload"></i><span class="abtn-tx">发布作品</span></button>
     </div>
 
     </div><!-- /.studio-dock -->

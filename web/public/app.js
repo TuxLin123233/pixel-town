@@ -518,23 +518,19 @@ const App = {
   },
   template: `
     <div id="appShell">
-      <header class="crewbar" id="crewbar" v-show="showShell">
-        <div class="crew-main">
-          <div class="crew-avatar"><canvas id="crewAvCanvas" width="8" height="8"></canvas></div>
-          <div class="crew-who">
-            <div class="crew-name">{{ userName }} <span class="crew-lv">Lv.{{ lv }}</span></div>
-            <div class="crew-rank"><span class="stars">{{ stars }}</span> {{ rankName }} · 拾光号</div>
+      <header class="hud" id="crewbar" v-show="showShell">
+        <div class="hud-top">
+          <div class="hud-ava"><canvas id="crewAvCanvas" width="8" height="8"></canvas><span class="hud-lv">Lv.{{ lv }}</span></div>
+          <div class="hud-id">
+            <div class="hud-name">{{ userName }}</div>
+            <div class="hud-sub">{{ rankName }} · 拾光号</div>
           </div>
-          <div class="purse">
-            <span class="purse-chip" title="星币"><span class="pc-ico" v-html="icoCoin"></span><b>{{ starText }}</b></span>
-            <span class="purse-chip" title="像素币"><span class="pc-ico" v-html="icoGem"></span><b>{{ pixelText }}</b></span>
+          <div class="hud-purse">
+            <div class="hm"><span class="hm-ico" v-html="icoCoin"></span><b>{{ starText }}</b><span class="hm-lab">星币</span></div>
+            <div class="hm"><span class="hm-ico" v-html="icoGem"></span><b>{{ pixelText }}</b><span class="hm-lab">像素币</span></div>
           </div>
         </div>
-        <div class="lamp-row">
-          <span class="lamp-lbl">主灯</span>
-          <span class="lamp-segs"><i v-for="n in 10" :key="n" :class="{ on: n <= lampSegs }"></i></span>
-          <span class="lamp-pct">{{ lampPct }}%</span>
-        </div>
+        <div class="hud-lamp"><span class="hl-lab">主灯</span><span class="segs"><i v-for="n in 10" :key="n" :class="{ on: n <= lampSegs }"></i></span><span class="hl-pct">{{ lampPct }}%</span></div>
       </header>
       <div id="siteRoot">
         <router-view :key="$route.fullPath" />

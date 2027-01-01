@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素小镇 · 画室 / 展厅 游戏化界面设计稿</title>
+<link rel="stylesheet" href="../../../public/styles/pixel-font.css">
+<link rel="stylesheet" href="../../../public/styles/pl-tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #e8e2d3;
+    background-image: linear-gradient(rgba(31,28,23,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(31,28,23,.035) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--pl-text);
+    font-family: var(--pl-font-ui);
+    font-size: 13px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .board { width: 1480px; padding: 36px 44px 44px; margin: 0 auto; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+  .head h1 { margin: 0; font-family: var(--pl-font-pixel); font-size: 34px; font-weight: 400; letter-spacing: .02em; }
+  .head p { margin: 4px 0 0; color: var(--pl-text-2); font-size: 13px; }
+  .head .stamp { text-align: right; font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-text-3); line-height: 1.8; }
+  .head .stamp b { display: inline-block; color: var(--pl-gold); border: 1px solid var(--pl-gold); border-radius: 2px; padding: 0 6px; font-weight: 400; }
+
+  .main { display: flex; gap: 34px; align-items: flex-start; }
+  .phones { display: flex; gap: 30px; }
+  .phone-col { width: 390px; display: flex; flex-direction: column; gap: 10px; }
+  .phone-cap { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--pl-text-2); }
+  .phone-cap b { font-family: var(--pl-font-pixel); font-size: 12px; font-weight: 400; color: var(--pl-text); }
+  .phone-cap .tag { margin-left: auto; border: 1px solid #cfc7b2; border-radius: 99px; padding: 1px 8px; font-size: 11px; color: var(--pl-text-3); background: rgba(255,255,255,.4); }
+
+  .device { width: 390px; height: 844px; border-radius: 40px; padding: 10px; background: #211f1a; box-shadow: 0 18px 48px rgba(31,28,23,.22), inset 0 2px 0 rgba(255,255,255,.12); }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: var(--pl-bg); color: var(--pl-text); display: flex; flex-direction: column; }
+  .screen.night {
+    --pl-bg: #14161c; --pl-surface: #1d2029; --pl-surface-2: #262a35;
+    --pl-line: #2f3441; --pl-line-2: #454c5d; --pl-text: #f0ede3; --pl-text-2: #b2ada0;
+    --pl-text-3: #7e7a6e; --pl-gold: #f2b441; --pl-gold-ink: #22190a; --pl-gold-soft: rgba(242,180,65,.14);
+  }
+
+  /* ---------- 系统栏 & 驻站工牌（沿用已定稿导航） ---------- */
+  .sysbar { height: 30px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 11px; font-weight: 600; color: var(--pl-text-2); }
+  .sysbar .dots { display: flex; gap: 4px; align-items: center; }
+  .sysbar .dots i { width: 4px; height: 4px; background: var(--pl-text-2); display: block; }
+  .sysbar .dots i:nth-child(2) { opacity: .6 } .sysbar .dots i:nth-child(3) { opacity: .3 }
+  .sysbar .bat { width: 18px; height: 9px; border: 1px solid var(--pl-text-2); border-radius: 2px; position: relative; margin-left: 5px; }
+  .sysbar .bat::before { content: ''; position: absolute; inset: 1.5px; right: 4px; background: var(--pl-text-2); }
+
+  .crewbar { flex: none; background: var(--pl-surface); border-bottom: 1px solid var(--pl-line); padding: 5px 14px 0; }
+  .crew-main { display: flex; align-items: center; gap: 9px; height: 44px; }
+  .avatar { width: 36px; height: 36px; flex: none; border: 1px solid var(--pl-line-2); border-radius: 4px; background: #2b3350; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .avatar svg { width: 30px; height: 30px; display: block; }
+  .who { min-width: 0; flex: 1; }
+  .who .name { font-size: 13px; font-weight: 600; line-height: 1.3; display: flex; align-items: center; gap: 6px; }
+  .who .name em { font-style: normal; font-family: var(--pl-font-pixel); font-size: 10px; font-weight: 400; color: var(--pl-gold); border: 1px solid var(--pl-gold); border-radius: 2px; padding: 0 4px; line-height: 15px; }
+  .who .rank { font-size: 10px; color: var(--pl-text-2); line-height: 1.5; display: flex; align-items: center; gap: 4px; }
+  .who .rank .s { color: var(--pl-gold); letter-spacing: 1px; font-size: 9px; }
+  .purse { display: flex; gap: 5px; flex: none; }
+  .chip { display: flex; align-items: center; gap: 4px; height: 26px; padding: 0 7px 0 5px; border: 1px solid var(--pl-line); border-radius: 99px; background: var(--pl-bg); }
+  .chip svg { width: 14px; height: 14px; display: block; color: var(--pl-gold); }
+  .chip b { font-family: var(--pl-font-pixel); font-size: 11px; font-weight: 400; line-height: 1; }
+  .lamp { display: flex; align-items: center; gap: 8px; height: 27px; border-top: 1px dashed var(--pl-line); font-size: 10px; color: var(--pl-text-2); }
+  .lamp .lbl { font-family: var(--pl-font-pixel); font-size: 11px; flex: none; }
+  .lamp .segs { flex: 1; display: flex; gap: 3px; align-items: center; }
+  .lamp .segs i { height: 4px; flex: 1; background: var(--pl-surface-2); display: block; }
+  .lamp .segs i.on { background: var(--pl-gold); }
+  .lamp .pct { font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-gold); flex: none; }
+
+  /* ---------- 通用：游戏面板（硬线 + 硬投影 + 角螺栓） ---------- */
+  .panel {
+    position: relative; background: var(--pl-surface); border: 1px solid var(--pl-line-2);
+    border-radius: 3px; box-shadow: 3px 3px 0 rgba(31, 28, 23, .12);
+  }
+  .screen.night .panel { box-shadow: 3px 3px 0 rgba(0, 0, 0, .35); }
+  .panel::before, .panel::after { content: ''; position: absolute; width: 3px; height: 3px; background: var(--pl-line-2); }
+  .panel::before { left: 3px; top: 3px; }
+  .panel::after { right: 3px; top: 3px; }
+
+  .page { flex: 1; overflow: hidden; padding: 9px 14px 6px; display: flex; flex-direction: column; gap: 7px; min-height: 0; }
+
+  .bay-head { display: flex; align-items: baseline; gap: 7px; flex: none; }
+  .bay-head h2 { margin: 0; font-family: var(--pl-font-pixel); font-size: 24px; font-weight: 400; line-height: 1.1; }
+  .bay-head .en { font-family: var(--pl-font-pixel); font-size: 9px; color: var(--pl-text-3); letter-spacing: .1em; }
+  .bay-head .right { margin-left: auto; font-size: 10px; color: var(--pl-text-2); border: 1px solid var(--pl-line-2); border-radius: 2px; padding: 1px 7px; background: var(--pl-surface); font-family: var(--pl-font-pixel); }
+
+  /* ---------- 画室 ---------- */
+  .quest {
+    flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--pl-gold);
+    background: linear-gradient(180deg, var(--pl-gold-soft), transparent 85%), var(--pl-surface);
+    border-radius: 2px; box-shadow: 2px 2px 0 rgba(217,144,26,.18); position: relative;
+  }
+  .quest .q-tag { font-family: var(--pl-font-pixel); font-size: 10px; background: var(--pl-gold); color: var(--pl-gold-ink); padding: 0 5px; line-height: 16px; flex: none; border-radius: 1px; }
+  .quest .q-txt { flex: 1; min-width: 0; font-size: 11px; color: var(--pl-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .quest .q-txt b { font-weight: 600; }
+  .quest .q-go { font-family: var(--pl-font-pixel); font-size: 10px; color: var(--pl-gold); flex: none; }
+
+  .readout { flex: none; display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--pl-text-3); margin-top: -3px; }
+  .readout .hi { color: var(--pl-text-2); }
+  .readout i { width: 2px; height: 2px; background: var(--pl-line-2); display: inline-block; }
+
+  .mode-tabs { flex: none; display: flex; gap: 0; border: 1px solid var(--pl-line-2); border-radius: 3px; overflow: hidden; background: var(--pl-surface); box-shadow: 2px 2px 0 rgba(31,28,23,.10); }
+  .mode-tabs span { flex: 1; text-align: center; height: 28px; line-height: 28px; font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-text-2); border-right: 1px solid var(--pl-line); }
+  .mode-tabs span:last-child { border-right: 0; }
+  .mode-tabs span.on { background: var(--pl-gold); color: var(--pl-gold-ink); }
+
+  .monitor {
+    flex: none; align-self: center; position: relative; padding: 7px; background: #241f18;
+    border: 2px solid #3a3227; border-radius: 4px; box-shadow: 0 3px 0 rgba(31,28,23,.25), inset 0 0 0 1px rgba(255,255,255,.06);
+  }
+  .monitor::before, .monitor::after, .monitor .bolt { content: ''; position: absolute; width: 4px; height: 4px; background: #8a7a5c; }
+  .monitor::before { left: 3px; top: 3px; }
+  .monitor::after { right: 3px; top: 3px; }
+  .monitor .bolt.b1 { left: 3px; bottom: 3px; }
+  .monitor .bolt.b2 { right: 3px; bottom: 3px; }
+  .monitor .art { display: block; width: 288px; height: 288px; image-rendering: pixelated; background: #2b3350; border: 1px solid #0e0c09; }
+
+  .tray-row { flex: none; display: flex; gap: 8px; min-height: 0; }
+  .panel-palette { flex: 1.15; padding: 7px 8px 8px; }
+  .panel-tools { flex: 1; padding: 7px 8px 8px; }
+  .pnl-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .pnl-head .h { font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-text); }
+  .pnl-head .sub { font-family: var(--pl-font-pixel); font-size: 8px; color: var(--pl-text-3); letter-spacing: .08em; margin-top: 1px; }
+  .pnl-head .r { margin-left: auto; font-size: 9px; color: var(--pl-text-3); }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 4px; }
+  .swatches i { width: 20px; height: 20px; display: block; border: 1px solid rgba(31,28,23,.28); border-radius: 1px; position: relative; }
+  .swatches i.on { outline: 2px solid var(--pl-gold); outline-offset: 1px; }
+  .swatches .add { width: 20px; height: 20px; border: 1px dashed var(--pl-line-2); border-radius: 1px; display: flex; align-items: center; justify-content: center; color: var(--pl-text-3); font-size: 13px; line-height: 1; }
+
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .key {
+    height: 32px; display: flex; align-items: center; justify-content: center; gap: 3px;
+    background: var(--pl-bg); border: 1px solid var(--pl-line-2); border-bottom-width: 3px; border-radius: 3px;
+    font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-text-2); line-height: 1;
+  }
+  .key.on { background: var(--pl-gold-soft); border-color: var(--pl-gold); color: var(--pl-gold); }
+
+  .action-row { flex: none; display: flex; gap: 8px; align-items: stretch; }
+  .btn-ghost2 {
+    width: 108px; height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    background: var(--pl-surface); border: 1px solid var(--pl-line-2); border-bottom: 3px solid var(--pl-line-2); border-radius: 3px;
+    font-family: var(--pl-font-pixel); font-size: 12px; color: var(--pl-text-2);
+  }
+  .btn-gold2 {
+    flex: 1; height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--pl-gold); border: 1px solid #8f5c0d; border-bottom: 3px solid #8f5c0d; border-radius: 3px;
+    color: var(--pl-gold-ink); font-family: var(--pl-font-pixel); font-size: 13px;
+    box-shadow: 0 3px 0 rgba(31,28,23,.10);
+  }
+  .btn-gold2 small { font-size: 9px; opacity: .75; font-family: var(--pl-font-ui); }
+
+  /* ---------- 展厅 ---------- */
+  .daily {
+    flex: none; position: relative; display: flex; align-items: center; gap: 9px; padding: 6px 9px;
+    border: 1px solid var(--pl-gold); border-radius: 2px; background: var(--pl-surface);
+    box-shadow: 3px 3px 0 rgba(217,144,26,.16);
+  }
+  .daily::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--pl-gold); }
+  .daily .d-tag { flex: none; font-family: var(--pl-font-pixel); font-size: 9px; color: var(--pl-gold); border: 1px solid var(--pl-gold); padding: 0 4px; line-height: 15px; margin-left: 4px; }
+  .daily .d-main { flex: 1; min-width: 0; }
+  .daily .d-t { font-family: var(--pl-font-pixel); font-size: 12px; line-height: 1.35; color: var(--pl-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .daily .d-s { font-size: 9px; color: var(--pl-text-3); line-height: 1.4; }
+  .daily .d-btn { flex: none; height: 26px; padding: 0 8px; display: inline-flex; align-items: center; background: var(--pl-gold); color: var(--pl-gold-ink); font-family: var(--pl-font-pixel); font-size: 10px; border-radius: 2px; border-bottom: 2px solid #8f5c0d; }
+
+  .artists { flex: none; }
+  .sec-line { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .sec-line .st { font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-text); }
+  .sec-line .se { font-family: var(--pl-font-pixel); font-size: 8px; color: var(--pl-text-3); letter-spacing: .08em; }
+  .sec-line .all { margin-left: auto; font-size: 10px; color: var(--pl-text-3); }
+  .artist-row { display: flex; gap: 6px; }
+  .ast { width: 44px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .ast .av { width: 40px; height: 40px; border: 1px solid var(--pl-line-2); border-radius: 3px; background: #2b3350; overflow: hidden; }
+  .ast .av svg { width: 32px; height: 32px; display: block; margin: 3px auto; }
+  .ast.on .av { border-color: var(--pl-gold); box-shadow: 0 0 0 1px var(--pl-gold), 2px 2px 0 rgba(242,180,65,.22); }
+  .ast .an { font-family: var(--pl-font-pixel); font-size: 9px; color: var(--pl-text-2); line-height: 1.3; }
+  .ast.on .an { color: var(--pl-gold); }
+
+  .finder2 { flex: none; display: flex; align-items: center; gap: 6px; }
+  .search2 {
+    flex: 1; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px;
+    background: var(--pl-surface); border: 1px solid var(--pl-line-2); border-radius: 2px; box-shadow: 2px 2px 0 rgba(0,0,0,.16);
+    font-size: 11px; color: var(--pl-text-3);
+  }
+  .search2 .ico { width: 11px; height: 11px; border: 1.5px solid var(--pl-text-3); border-radius: 50%; position: relative; flex: none; }
+  .search2 .ico::after { content: ''; position: absolute; right: -4px; bottom: -3px; width: 5px; height: 1.5px; background: var(--pl-text-3); transform: rotate(45deg); }
+  .sort-chips { display: flex; gap: 0; border: 1px solid var(--pl-line-2); border-radius: 2px; overflow: hidden; background: var(--pl-surface); flex: none; box-shadow: 2px 2px 0 rgba(0,0,0,.16); }
+  .sort-chips span { height: 28px; line-height: 28px; padding: 0 7px; font-family: var(--pl-font-pixel); font-size: 10px; color: var(--pl-text-3); border-right: 1px solid var(--pl-line); }
+  .sort-chips span:last-child { border-right: 0; }
+  .sort-chips span.on { background: var(--pl-gold); color: var(--pl-gold-ink); }
+
+  .wall { flex: 1; min-height: 0; overflow: hidden; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; align-content: start; padding: 3px 2px 0; }
+  .wall::before { content: ''; position: absolute; inset: -4px -14px -80px; pointer-events: none;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 26px); }
+  .frame { position: relative; background: #2d261e; border: 1px solid #4c4031; border-radius: 2px; padding: 5px; box-shadow: 0 3px 0 rgba(0,0,0,.28); }
+  .frame::before, .frame::after { content: ''; position: absolute; top: 2px; width: 3px; height: 3px; background: #8a7554; }
+  .frame::before { left: 2px; } .frame::after { right: 2px; }
+  .frame { display: flex; flex-direction: column; align-items: center; }
+  .frame canvas { display: block; width: 144px; height: 144px; image-rendering: pixelated; background: #1f2438; }
+  .plaque { width: 100%; background: var(--pl-surface); border: 1px solid var(--pl-line); border-radius: 2px; margin-top: 4px; padding: 3px 5px 4px; }
+  .plaque .pt { display: flex; align-items: baseline; gap: 5px; }
+  .plaque .pn { font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-text); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plaque .pa { font-size: 9px; color: var(--pl-text-3); flex: none; margin-left: auto; }
+  .plaque .pm { display: flex; align-items: center; gap: 6px; font-size: 9px; color: var(--pl-text-2); margin-top: 1px; }
+  .plaque .heart { width: 7px; height: 6px; display: inline-block; background: var(--pl-gold); clip-path: polygon(0 0, 35% 0, 50% 28%, 65% 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+  .plaque .dim { color: var(--pl-text-3); margin-left: auto; font-family: var(--pl-font-pixel); font-size: 9px; }
+  .frame .frame-tag { position: absolute; left: 4px; top: 4px; font-family: var(--pl-font-pixel); font-size: 8px; background: var(--pl-gold); color: var(--pl-gold-ink); padding: 0 3px; line-height: 12px; }
+  .frame.empty { background: transparent; border: 1px dashed var(--pl-line-2); box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; color: var(--pl-text-3); gap: 4px; }
+  .frame.empty::before, .frame.empty::after { display: none; }
+  .frame.empty b { font-family: var(--pl-font-pixel); font-size: 12px; font-weight: 400; color: var(--pl-text-2); }
+  .frame.empty span { font-size: 10px; }
+
+  /* ---------- 四扇舱门 ---------- */
+  .dock { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--pl-surface); border-top: 1px solid var(--pl-line); padding: 4px 6px 7px; position: relative; }
+  .dock::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--pl-line-2) 18%, var(--pl-line-2) 82%, transparent); }
+  .dock-item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 5px 0 3px; color: var(--pl-text-3); }
+  .dock-item .ico-wrap { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 4px; }
+  .dock-item .ico-wrap svg { width: 24px; height: 24px; display: block; }
+  .dock-item .lab { font-family: var(--pl-font-pixel); font-size: 12px; line-height: 1.15; letter-spacing: .02em; }
+  .dock-item .en { font-family: var(--pl-font-pixel); font-size: 8px; line-height: 1.2; letter-spacing: .1em; opacity: .55; }
+  .dock-item.on { color: var(--pl-gold); }
+  .dock-item.on .ico-wrap { background: var(--pl-gold-soft); border-color: rgba(217,144,26,.42); }
+  .dock-item.on .en { opacity: .9; }
+  .dock-item.on::before { content: ''; position: absolute; top: -4px; left: 16%; right: 16%; height: 2px; background: var(--pl-gold); border-radius: 1px; }
+  .dock-item.on::after { content: ''; position: absolute; inset: -1px 4px 0; z-index: -1; background: linear-gradient(180deg, var(--pl-gold-soft), transparent 70%); }
+  .screen.night .dock-item.on .ico-wrap { border-color: rgba(242,180,65,.5); }
+
+  /* ---------- 右侧说明 ---------- */
+  .side { width: 408px; flex: none; display: flex; flex-direction: column; gap: 14px; padding-top: 26px; }
+  .card { background: rgba(255,253,248,.86); border: 1px solid #d3cbb6; border-radius: 8px; padding: 15px 17px 16px; box-shadow: 0 2px 0 rgba(31,28,23,.04); }
+  .card h3 { margin: 0 0 2px; font-family: var(--pl-font-pixel); font-size: 15px; font-weight: 400; display: flex; align-items: center; gap: 8px; }
+  .card h3 i { font-style: normal; width: 18px; height: 18px; border-radius: 2px; background: var(--pl-gold); color: var(--pl-gold-ink); font-family: var(--pl-font-pixel); font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
+  .card .sub { margin: 0 0 10px; font-size: 11px; color: var(--pl-text-3); }
+  .card ul { margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--pl-text-2); line-height: 1.75; }
+  .card li { position: relative; padding-left: 13px; }
+  .card li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 4px; height: 4px; background: var(--pl-gold); }
+  .card li b { color: var(--pl-text); font-weight: 600; }
+  .spec-row { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .spec { flex: 1; min-width: 72px; background: #f4f1e7; border: 1px solid var(--pl-line); border-radius: 3px; padding: 6px 4px; text-align: center; }
+  .spec b { display: block; font-family: var(--pl-font-pixel); font-size: 13px; font-weight: 400; color: var(--pl-text); }
+  .spec span { font-size: 9px; color: var(--pl-text-3); }
+  .sample-keys { display: flex; gap: 6px; margin-top: 10px; }
+  .sample-keys .k { flex: 1; height: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--pl-line-2); border-bottom: 3px solid var(--pl-line-2); border-radius: 3px; background: #f4f1e7; font-family: var(--pl-font-pixel); font-size: 11px; color: var(--pl-text-2); }
+  .sample-keys .k.g { background: rgba(217,144,26,.14); border-color: var(--pl-gold); color: var(--pl-gold); }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="head">
+    <div>
+      <h1>像素小镇 · 画室 &amp; 展厅</h1>
+      <p>游戏化重做设计稿（第二轮）：不复用旧页面模板，按「拾光号」舱段设备重新设计。</p>
+    </div>
+    <div class="stamp"><b>GAME UI · ROUND 2</b><br>2027-01-01 · v1</div>
+  </div>
+
+  <div class="main">
+    <div class="phones">
+      <!-- ============ 01 画室 · 调色舱（纸） ============ -->
+      <div class="phone-col">
+        <div class="phone-cap"><b>01 · 画室 · 调色舱（纸）</b><span>当前：画室</span><span class="tag">390 × 844</span></div>
+        <div class="device">
+          <div class="screen">
+            <div class="sysbar"><span>08:14</span><span class="dots"><i></i><i></i><i></i><span class="bat"></span></span></div>
+
+            <div class="crewbar">
+              <div class="crew-main">
+                <div class="avatar" data-avatar></div>
+                <div class="who">
+                  <div class="name">小林同学 <em>Lv.2</em></div>
+                  <div class="rank"><span class="s">★★☆</span> 见习画师 · 拾光号</div>
+                </div>
+                <div class="purse">
+                  <span class="chip"><span data-ico="coin"></span><b>1,280</b></span>
+                  <span class="chip"><span data-ico="gem"></span><b>36</b></span>
+                </div>
+              </div>
+              <div class="lamp">
+                <span class="lbl">主灯</span>
+                <span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="pct">42%</span>
+              </div>
+            </div>
+
+            <div class="page">
+              <div class="quest">
+                <span class="q-tag">委托</span>
+                <span class="q-txt"><b>老渡</b>：能帮我画一株那种花吗？颜色对就行。</span>
+                <span class="q-go">交单 ›</span>
+              </div>
+
+              <div class="bay-head">
+                <h2>调色舱</h2><span class="en">STUDIO · BAY 03</span>
+                <span class="right">自由创作</span>
+              </div>
+              <div class="readout"><span class="hi">画布 16×16</span><i></i><span>已落 64 格</span><i></i><span>草稿已存</span><i></i><span>色数 8</span></div>
+
+              <div class="mode-tabs">
+                <span class="on">像素画</span><span>喷漆</span><span>重力</span><span>帧动画</span>
+              </div>
+
+              <div class="monitor">
+                <canvas class="art" data-art="studio" width="16" height="16"></canvas>
+                <span class="bolt b1"></span><span class="bolt b2"></span>
+              </div>
+
+              <div class="tray-row">
+                <div class="panel panel-palette">
+                  <div class="pnl-head"><span class="h">色板</span><span class="sub">PALETTE</span><span class="r">已用 8 / 16</span></div>
+                  <div class="swatches">
+                    <i class="on" style="background:#f2b441"></i><i style="background:#c0563f"></i><i style="background:#e8dfc9"></i><i style="background:#2b3350"></i>
+                    <i style="background:#6f7a8c"></i><i style="background:#d98f5a"></i><i style="background:#3f7a4f"></i><i style="background:#f2d27c"></i>
+                    <i style="background:#8b72d8"></i><i style="background:#e0698a"></i><span class="add">+</span>
+                  </div>
+                </div>
+                <div class="panel panel-tools">
+                  <div class="pnl-head"><span class="h">工具</span><span class="sub">TOOLS</span></div>
+                  <div class="keys">
+                    <span class="key on">笔</span><span class="key">擦</span><span class="key">填</span>
+                    <span class="key">吸</span><span class="key">撤</span><span class="key">清</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <span class="btn-ghost2">存草稿</span>
+                <span class="btn-gold2">发布作品 <small>+1 像素币</small></span>
+              </div>
+            </div>
+
+            <div class="dock">
+              <div class="dock-item on"><span class="ico-wrap" data-ico="studio"></span><span class="lab">画室</span><span class="en">STUDIO</span></div>
+              <div class="dock-item"><span class="ico-wrap" data-ico="orders"></span><span class="lab">委托</span><span class="en">ORDERS</span></div>
+              <div class="dock-item"><span class="ico-wrap" data-ico="gallery"></span><span class="lab">展厅</span><span class="en">GALLERY</span></div>
+              <div class="dock-item"><span class="ico-wrap" data-ico="workshop"></span><span class="lab">工坊</span><span class="en">WORKSHOP</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 02 展厅 · 陈列廊（夜） ============ -->
+      <div class="phone-col">
+        <div class="phone-cap"><b>02 · 展厅 · 陈列廊（夜）</b><span>站夜模式，同一套结构</span><span class="tag">390 × 844</span></div>
+        <div class="device">
+          <div class="screen night">
+            <div class="sysbar"><span>23:41</span><span class="dots"><i></i><i></i><i></i><span class="bat"></span></span></div>
+
+            <div class="crewbar">
+              <div class="crew-main">
+                <div class="avatar" data-avatar></div>
+                <div class="who">
+                  <div class="name">小林同学 <em>Lv.2</em></div>
+                  <div class="rank"><span class="s">★★☆</span> 见习画师 · 拾光号</div>
+                </div>
+                <div class="purse">
+                  <span class="chip"><span data-ico="coin"></span><b>1,280</b></span>
+                  <span class="chip"><span data-ico="gem"></span><b>36</b></span>
+                </div>
+              </div>
+              <div class="lamp">
+                <span class="lbl">主灯</span>
+                <span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="pct">42%</span>
+              </div>
+            </div>
+
+            <div class="page">
+              <div class="bay-head">
+                <h2>陈列廊</h2><span class="en">GALLERY · HALL 01</span>
+                <span class="right">120 件</span>
+              </div>
+
+              <div class="daily">
+                <span class="d-tag">今日命题</span>
+                <div class="d-main">
+                  <div class="d-t">画一只住在站底的生物</div>
+                  <div class="d-s">已有 12 位镇民交卷 · 明天零点换题</div>
+                </div>
+                <span class="d-btn">去画室</span>
+              </div>
+
+              <div class="artists">
+                <div class="sec-line"><span class="st">驻站画师</span><span class="se">RESIDENTS</span><span class="all">全部 32 位 ›</span></div>
+                <div class="artist-row" data-artists></div>
+              </div>
+
+              <div class="finder2">
+                <div class="search2"><span class="ico"></span>搜作品 / 画师 / 标签…</div>
+                <div class="sort-chips"><span class="on">最新</span><span>最热</span><span>今日</span></div>
+              </div>
+
+              <div class="wall" data-wall></div>
+            </div>
+
+            <div class="dock">
+              <div class="dock-item"><span class="ico-wrap" data-ico="studio"></span><span class="lab">画室</span><span class="en">STUDIO</span></div>
+              <div class="dock-item"><span class="ico-wrap" data-ico="orders"></span><span class="lab">委托</span><span class="en">ORDERS</span></div>
+              <div class="dock-item on"><span class="ico-wrap" data-ico="gallery"></span><span class="lab">展厅</span><span class="en">GALLERY</span></div>
+              <div class="dock-item"><span class="ico-wrap" data-ico="workshop"></span><span class="lab">工坊</span><span class="en">WORKSHOP</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 右侧说明 ============ -->
+    <div class="side">
+      <div class="card">
+        <h3><i>1</i>画室 · 调色舱</h3>
+        <p class="sub">把「画板工具页」改造成一台舱内终端：状态、画布、色板、工具、发布各有明确位置。</p>
+        <ul>
+          <li><b>顶部委托条</b>：手头有委托时一直挂在最上面，点「交单 ›」进委托页</li>
+          <li><b>状态读数</b>：画布尺寸 / 已落格子 / 草稿 / 色数，用一行小字像设备仪表</li>
+          <li><b>模式分段</b>：像素画 / 喷漆 / 重力 / 帧动画，整条实心切换，选中格是金色</li>
+          <li><b>画布显示器</b>：深色金属框 + 四角螺栓，画是屏；作品不被任何装饰压住</li>
+          <li><b>色板托盘 &amp; 键帽工具</b>：方形色块和 3px 底边的键帽，按下去有手感</li>
+          <li><b>金色主按钮</b>：整屏只有「发布作品」是实心金，右下角带奖励提示</li>
+        </ul>
+        <div class="sample-keys"><span class="k g">笔</span><span class="k">擦</span><span class="k">填</span><span class="k">吸</span><span class="k">撤</span><span class="k">清</span></div>
+      </div>
+
+      <div class="card">
+        <h3><i>2</i>展厅 · 陈列廊</h3>
+        <p class="sub">不再是一列白卡片的信息流，而是一面挂着画框的展墙，每个舱段都有它的用途。</p>
+        <ul>
+          <li><b>今日命题横幅</b>：每天一个题目，像站内广播，带参与人数和「去画室」</li>
+          <li><b>驻站画师</b>：一排方形像素头像，当前高亮的那位带金框</li>
+          <li><b>检索台 + 排序键</b>：搜索框做成设备输入口，最新 / 最热 / 今日三格切换</li>
+          <li><b>画框 + 铜色铭牌</b>：画在木框里，标题 / 作者 / 赞 / 尺寸写在下方铭牌上</li>
+          <li><b>空位引导</b>：最后一格虚线空框「这里还空着 · 去画室挂一幅」</li>
+          <li>本周大赛、佳作展示、投稿投票全部移除，不再出现在展厅里</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><i>3</i>这套 UI 的规矩</h3>
+        <ul>
+          <li><b>没有通用白卡片</b>：所有区块都是「设备面板」——1px 线、硬投影、角上螺栓</li>
+          <li><b>像素字只做标签</b>：舱名 24px、标签 11px、读数 9–10px，正文仍然系统字体</li>
+          <li><b>金色只给三件事</b>：当前舱门、当前选项、主操作按钮（或今日命题）</li>
+          <li><b>站夜</b>是独立灯光：深色底 + 暖金，不是把亮色反过来</li>
+          <li>页面不做社区式的标题栏 + 通知图标，抬头就是「舱名 + 英文编号 + 状态」</li>
+        </ul>
+        <div class="spec-row">
+          <div class="spec"><b>3px</b><span>硬投影偏移</span></div>
+          <div class="spec"><b>1px</b><span>面板描边</span></div>
+          <div class="spec"><b>24px</b><span>舱名像素字</span></div>
+          <div class="spec"><b>3px</b><span>键帽底边</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- 像素图标 ---------- */
+const ICON_GRIDS = {
+  studio: ['............','.##########.','.#........#.','.#...#....#.','.#..###...#.','.#........#.','.#....##..#.','.#...####.#.','.##########.','.....##.....','....####....','..##.##.##..'],
+  orders: ['...######...','..#......#..','..#.####.#..','..#......#..','..#.####.#..','..#......#..','..#.###..#..','..#......#..','..#..###.#..','..#......#..','..########..','............'],
+  gallery: ['.....##.....','.....##.....','.##########.','.#........#.','.#..#.....#.','.#.###....#.','.#........#.','.#....###.#.','.#...#####.#','.##########.','............','............'],
+  workshop: ['.........###','........####','.......##.##','......##..##','.....##..##.','....##..##..','...##..##...','..##..##....','.##..##.....','.#..##......','..###.......','.###........'],
+  coin: ['..####..','.######.','########','##oooo##','##oooo##','########','.######.','..####..'],
+  gem: ['...##...','..#++#..','.#++++#.','#++##++#','.#++++#.','..#++#..','...##...','........'],
+}
+const AVATAR = ['bkkkkkkkkb','kkkkkkkkkk','kksssssskk','kssssssssk','ksessssesk','kssssssssk','ksssrrsssk','bksrrrrskb','bbssssssbb','bbrrrrrrbb']
+const AVATAR_PAL = { b: '#2b3350', k: '#1f1c17', s: '#f0c9a0', e: '#1f1c17', r: '#c0563f' }
+const AVATAR_ALT = [
+  { b: '#3a2f4f', k: '#2b1d3a', s: '#f2d3b3', e: '#1f1c17', r: '#8b72d8' },
+  { b: '#2d4034', k: '#1f2d24', s: '#f0c9a0', e: '#1f1c17', r: '#3f9c5c' },
+  { b: '#4a3225', k: '#2e1c14', s: '#f5dcc0', e: '#1f1c17', r: '#d9823e' },
+  { b: '#2b3350', k: '#1f1c17', s: '#e8c3a0', e: '#1f1c17', r: '#e0698a' },
+  { b: '#3a3a48', k: '#24242e', s: '#d8b390', e: '#1f1c17', r: '#2f93a8' },
+]
+
+function gridSvg(grid, palette, size) {
+  let rects = ''
+  for (let y = 0; y < grid.length; y++) for (let x = 0; x < grid[0].length; x++) {
+    const c = palette[grid[y][x]]
+    if (c) rects += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + c + '"/>'
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + grid[0].length + ' ' + grid.length + '" width="' + size + '" height="' + size + '" shape-rendering="crispEdges">' + rects + '</svg>'
+}
+function colorSvg(grid, size) {
+  const pal = {}
+  for (let y = 0; y < grid.length; y++) for (let x = 0; x < grid[y].length; x++) {
+    const ch = grid[y][x]
+    if (ch === '#') pal[ch] = 'currentColor'
+    else if (ch === 'o') pal[ch] = 'var(--pl-bg)'
+    else if (ch === '+') pal[ch] = 'currentColor'
+  }
+  return gridSvg(grid, pal, size)
+}
+
+document.querySelectorAll('[data-ico]').forEach((el) => {
+  const k = el.getAttribute('data-ico')
+  const g = ICON_GRIDS[k]
+  if (!g) return
+  if (k === 'coin') el.innerHTML = colorSvg(g, 14)
+  else if (k === 'gem') el.innerHTML = colorSvg(g, 14)
+  else el.innerHTML = colorSvg(g, 24)
+})
+document.querySelectorAll('[data-avatar]').forEach((el) => {
+  el.innerHTML = gridSvg(AVATAR, AVATAR_PAL, 30)
+})
+
+/* ---------- 像素画 ---------- */
+const ART = {}
+ART.studio = {
+  pal: { b: '#2b3350', '#': '#f2d27c', r: '#c0563f', w: '#e8dfc9', g: '#f2b441', d: '#6b4a3a', a: '#46516b' },
+  grid: [
+    'bbbbbbbbbbbbbbbb','bb#bbbbbbbb#bbbb','bbbbbbbb#bbbbbbb','bbbbbbbbrrbbbbbb',
+    'bbbbbbbrrrrbbbbb','bbbbbbrrrrrrbbbb','bbbbbrrrrrrrrbbb','bbbbwwwwwwwwwwbb',
+    'bbbbwggwwddwbbbb','bbbbwggwwddwbbbb','bbbbwwwwwddwbbbb','bbbbwwwwwddwbbbb',
+    'bbbaaaaaaaaaaabb','bbaaaaaaaaaaaabb','bbbbbbbbbbbb#bbb','bbbbbbbbbbbbbbbb',
+  ],
+}
+ART.lighthouse = {
+  pal: { s: '#1f2a44', '*': '#f2d27c', m: '#f5e6c8', w: '#22405c', v: '#2f5875', b: '#e8dfc9', r: '#c0563f', g: '#f2b441', l: '#3a4a5a' },
+  grid: [
+    'ssssssssssssssss','ss*sssssssss*sss','ssssssssssssssss','sssssssss*ssssss',
+    'ssssssssmmssssss','sssssssmmmmmssss','ssssssssmmssssss','ssssssssssssssss',
+    'ssssssrrrrssssss','ssssssbbbbssssss','sssssgbbbbgsssss','ssssssbbbbssssss',
+    'ssssssbbbbssssss','ssssssbbbbssssss','wwwwwwwwwwwwwwww','vvvvvvvvvvvvvvvv',
+  ],
+}
+ART.flower = {
+  pal: { b: '#f6ecd8', f: '#e0698a', F: '#f4a4bb', y: '#f2d27c', L: '#5fa365', l: '#3f7a4f', p: '#c96f4a', q: '#9a4e34' },
+  grid: [
+    'bbbbbbbbbbbbbbbb','bbbbbbbbbbbbbbbb','bbbbbffFFffbbbbb','bbbbfFFyyFFfbbbb',
+    'bbbbfFFyyFFfbbbb','bbbbbffFFffbbbbb','bbbbbbbbLLbbbbbb','bbbbbbbbLLbbbbbb',
+    'bbbbbLlbbLbbbbbb','bbbbLlbbbbLbbbbb','bbbbbbbbLLbbbbbb','bbbbpqqqqqqpbbbb',
+    'bbbbppppppppbbbb','bbbbbppppppbbbbb','bbbbbbppppbbbbbb','bbbbbbbbbbbbbbbb',
+  ],
+}
+
+function drawGrid(canvas, art) {
+  const ctx = canvas.getContext('2d')
+  const n = art.grid.length
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    ctx.fillStyle = art.pal[art.grid[y][x]] || '#2b3350'
+    ctx.fillRect(x, y, 1, 1)
+  }
+}
+function drawPlanet(canvas) {
+  const ctx = canvas.getContext('2d')
+  const W = 16
+  const bg = '#222a4d'
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, W)
+  const px = (x, y, c) => { if (x >= 0 && y >= 0 && x < W && y < W) { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1) } }
+  // stars
+  ;[[2,1],[11,2],[14,4],[3,9],[12,12],[1,13],[6,14],[14,13],[8,1]].forEach(([x, y]) => px(x, y, '#f2d27c'))
+  // ring behind
+  for (let x = 2; x <= 13; x++) {
+    const y = 7 + Math.round(Math.sin((x - 2) / 11 * Math.PI) * 2)
+    if (x < 6 || x > 10) px(x, y - 3, '#9a8f7a')
+  }
+  // planet
+  for (let y = 3; y <= 12; y++) for (let x = 4; x <= 12; x++) {
+    const dx = x - 8, dy = y - 7.5
+    const d = Math.sqrt(dx * dx + dy * dy)
+    if (d <= 4.2) {
+      let c = '#d98f5a'
+      if (dx + dy > 2.6) c = '#b25f3c'
+      if (dx < -1.4 && dy < -1.6) c = '#f2b441'
+      if (Math.abs(dy - 0.5) < 0.6 && dx > -2.5) c = '#b25f3c'
+      px(x, y, c)
+    }
+  }
+  // ring front
+  for (let x = 1; x <= 14; x++) {
+    const y = 7 + Math.round(Math.sin((x - 1) / 13 * Math.PI) * 2) + 1
+    if (x >= 5 && x <= 11) px(x, y + 1, '#e8dfc9')
+  }
+}
+
+/* 画室主画布 */
+document.querySelectorAll('[data-art]').forEach((c) => drawGrid(c, ART.studio))
+
+/* 驻站画师 */
+const artistsHost = document.querySelector('[data-artists]')
+if (artistsHost) {
+  const names = ['小林', '墨白', '星野', '青禾', '拾光', '半夏']
+  artistsHost.innerHTML = names.map((n, i) => {
+    const pal = i === 0 ? AVATAR_PAL : (AVATAR_ALT[i - 1] || AVATAR_PAL)
+    return '<div class="ast' + (i === 1 ? ' on' : '') + '"><div class="av">' + gridSvg(AVATAR, pal, 36) + '</div><div class="an">' + n + '</div></div>'
+  }).join('')
+}
+
+/* 展墙画框 */
+const wallHost = document.querySelector('[data-wall]')
+if (wallHost) {
+  const works = [
+    { title: '晚灯', author: '星野', likes: 23, size: '16×16', tag: '新', art: 'lighthouse' },
+    { title: '温室里那株花', author: '墨白', likes: 41, size: '16×16', art: 'flower' },
+    { title: '带环的星', author: '拾光', likes: 17, size: '16×16', art: 'planet' },
+    { title: '小屋的灯还亮着', author: '青禾', likes: 35, size: '16×16', art: 'studio' },
+  ]
+  // 只放 3 幅 + 空位，正好两列两行
+  const cells = works.slice(0, 3).map((w) => (
+    '<div class="frame"><canvas data-w="' + w.art + '" width="16" height="16"></canvas>' +
+    (w.tag ? '<span class="frame-tag">' + w.tag + '</span>' : '') +
+    '<div class="plaque"><div class="pt"><span class="pn">' + w.title + '</span><span class="pa">' + w.author + '</span></div>' +
+    '<div class="pm"><i class="heart"></i>' + w.likes + '<span class="dim">' + w.size + '</span></div></div></div>'
+  )).join('')
+  wallHost.innerHTML = cells +
+    '<div class="frame empty"><b>这里还空着</b><span>去画室挂上第一幅</span></div>'
+  wallHost.querySelectorAll('canvas[data-w]').forEach((c) => {
+    const k = c.getAttribute('data-w')
+    if (k === 'planet') drawPlanet(c)
+    else drawGrid(c, ART[k])
+  })
+}
+</script>
+</body>
+</html>

@@ -122,8 +122,9 @@ node web/tools/test-gravity.cjs        # lw-gravity 物理逻辑测试
 4. **货币**：全站「光尘」文案改为「像素币」；新增星币（KV `star:<uid>`，`/api/coin` 返回两种余额给工牌）。
 5. **工坊**：`mine-template.js` 重写为工坊（工牌/钱包/创作账本/工具柜/舱室涂装/快捷入口/作品），保留全部旧 id；`mine-workshop-styles.js` + `workshop-extras.js`；工具与主题解锁走 `functions/api/unlock.js`（目录+价格+按账号 `unlocks:<uid>`，星币扣 `star:<uid>`、像素币扣 dust 账本；免费主题直接可用）。设置页主题选择加了未解锁提示。
 6. **展厅**：`gallery-template.js` 标题改「展厅」，本周大赛/佳作展示/投票按钮用 CSS 隐藏（模板节点与 JS 逻辑仍在，后续可删干净）。
-7. 尚未做/已知缺口：工具解锁目前只记录归属，尚未接进画板实际工具效果；主题解锁弹窗用原生 confirm（未做预览确认弹窗）；未删 town 源文件与 API。
-8. 尚未做：Cloudflare Web Analytics 接入（等用户提供 token）、CX 3 件作品删除（需 `ADMIN_KEY`，用户自行在 `/admin` 操作或提供口令）、`lw-anim.js` 旧选择器清理、Vue 移除。
+7. **UI 第二轮（按设计稿重做画室 / 展厅 / 工坊）**：全局顶栏改为深墨「驻站 HUD」（`app.js` + `pl-ui.css`）；画室外壳 `paint/paint-game-styles.js` + 模板 gp-head/委托条（暗色显示器框、色板托盘、键帽工具、金色发布）；展厅 `gallery/gallery-game-styles.js` + 模板「陈列廊」抬头/驻站画师标题（木框画作 + 白铭牌，隐藏比赛/佳作/投票）；工坊模板重写为报到条 + 工具槽 + 涂装托盘 + 抽屉一行（取消重复个人卡，旧 id 藏 `.ws-hidden`）。SW 1.28.0 / `__LW_VER` 1.10.0。
+8. 尚未做/已知缺口：工具解锁目前只记录归属，尚未接进画板实际工具效果；主题解锁弹窗用原生 confirm（未做预览确认弹窗）；未删 town 源文件与 API。
+9. 尚未做：Cloudflare Web Analytics 接入（等用户提供 token）、CX 3 件作品删除（需 `ADMIN_KEY`，用户自行在 `/admin` 操作或提供口令）、`lw-anim.js` 旧选择器清理、Vue 移除。
 9. **软件打包**（用户已定：**等游戏改版做完再打包**）：届时把像素小镇做成独立应用。现状已有 PWA（`manifest.webmanifest` + `sw.js` + `lw-dust.js` 的 `beforeinstallprompt`），但 manifest 的 `shortcuts` 还写着已不存在的 `/room`、文案还提「联机」，打包时一并修；候选方案 Windows/桌面 Electron（本机有 Node 无 Rust）或 Tauri（需装 Rust）、安卓 Capacitor/TWA（本机缺 Android SDK/Gradle）。
 
 ## 8. 工作完成时怎么更新（交接模板）

@@ -51,7 +51,7 @@ export function mountWorkshopExtras() {
         '<span class="ws-tool-ico" aria-hidden="true">' + glyph + '</span>' +
         '<div class="ws-tool-main"><div class="ws-tool-name">' + t.name + '</div><div class="ws-tool-desc">' + t.desc + '</div></div>' +
         (owned
-          ? '<span class="ws-tool-own">已拥有</span>'
+          ? '<span class="ws-tool-own">已认领</span>'
           : '<button class="ws-buy" type="button" data-kind="tool" data-id="' + t.id + '">' + fmtPrice(t) + '</button>') +
         '</div>'
       )

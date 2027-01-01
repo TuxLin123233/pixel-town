@@ -16,6 +16,7 @@ import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 �
 import { paintStyles } from './paint/paint-styles.js'
 import { paintV2Styles } from './paint/paint-v2-styles.js'
 import { paintTemplate } from './paint/paint-template.js'
+import { paintGameStyles } from './paint/paint-game-styles.js'
 import { initPaintSettings } from './paint/paint-settings.js'
 import {
   PRESET_COLORS,
@@ -34,9 +35,30 @@ export default {
   title: '画板',
   noZoom: true,
   // V2 样式接在后面：同权重时后出现的赢，覆盖旧皮肤
-  css: paintStyles + '\n' + paintV2Styles,
+  css: paintStyles + '\n' + paintV2Styles + '\n' + paintGameStyles,
   template: paintTemplate,
   mounted() {
+    setTimeout(function () {
+      try {
+        const raw = localStorage.getItem('lw-comm-active')
+        const quest = document.getElementById('gpQuest')
+        if (raw && quest) {
+          const c = JSON.parse(raw)
+          if (c && c.client) {
+            document.getElementById('gpQuestTxt').textContent = c.client + '：' + (c.line || '等你把这幅画交上去')
+            quest.hidden = false
+          }
+        }
+        const sz = document.getElementById('gpSize')
+        const badge = document.getElementById('gpModeBadge')
+        if (sz) {
+          const m = /(?:^|\s)(\d{2})×\1/.exec(document.querySelector('.size-btn.active')?.textContent || '') || []
+          sz.textContent = m[1] ? m[1] + '×' + m[1] : '16×16'
+        }
+        // 抬头右侧固定写模式，不跟旧 modeChip 文本联动
+      } catch (e) {}
+    }, 0)
+
       ;(function () {
         try {
           var has =

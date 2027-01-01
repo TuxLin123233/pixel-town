@@ -1000,3 +1000,50 @@ html[data-mood="dark"] nav.dock .dock-item.on .ico-wrap { border-color: rgba(242
 
 /* 展厅：本周大赛 / 佳作展示已移除（模板里保留隐藏节点给旧脚本挂载，视觉与交互全部关掉） */
 #contestPanel, #featured, .vote-btn, #previewVoteBtn { display: none !important; }
+
+/* ==========================================================================
+   驻站 HUD（深墨终端条）：替代早期白底工牌，亮 / 夜都用同一块硬件
+   ========================================================================== */
+header.hud {
+  position: sticky; top: 0; z-index: 80; flex: none;
+  background: #1f1c17; color: #f0ede3;
+  border-bottom: 1px solid #0d0c09;
+  box-shadow: 0 2px 0 rgba(31, 28, 23, .14);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+header.hud .hud-top { display: flex; align-items: center; gap: 9px; padding: 7px 14px 6px; max-width: 430px; margin: 0 auto; }
+header.hud .hud-ava {
+  position: relative; width: 38px; height: 38px; flex: none; background: #2b3350;
+  border: 1px solid #8a7a5c; border-radius: 2px; display: flex; align-items: center; justify-content: center;
+}
+header.hud .hud-ava canvas { width: 32px; height: 32px; display: block; image-rendering: pixelated; }
+header.hud .hud-lv {
+  position: absolute; right: -7px; bottom: -6px; font-family: var(--pl-font-pixel); font-size: 8px;
+  line-height: 13px; padding: 0 3px; background: #f2b441; color: #1f1c17; border: 1px solid #1f1c17; border-radius: 1px;
+}
+header.hud .hud-id { flex: 1; min-width: 0; }
+header.hud .hud-name {
+  font-family: var(--pl-font-pixel); font-size: 14px; line-height: 1.3; color: #f7f0de;
+  letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+header.hud .hud-sub { font-size: 10px; color: #b8af98; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+header.hud .hud-purse { display: flex; gap: 5px; flex: none; }
+header.hud .hm {
+  display: flex; align-items: center; gap: 3px; height: 26px; padding: 0 6px;
+  background: #2a241c; border: 1px solid #453b2c; border-radius: 2px;
+}
+header.hud .hm-ico { display: inline-flex; color: #f2b441; }
+header.hud .hm-ico svg { width: 12px; height: 12px; display: block; }
+header.hud .hm b { font-family: var(--pl-font-pixel); font-size: 11px; font-weight: 400; color: #f7f0de; line-height: 1; }
+header.hud .hm-lab { font-family: var(--pl-font-pixel); font-size: 8px; color: #9d927d; line-height: 1; }
+header.hud .hud-lamp {
+  display: flex; align-items: center; gap: 7px; height: 24px; padding: 0 14px;
+  background: #191612; border-top: 1px solid #2e271e; font-size: 9px; color: #b8af98;
+}
+header.hud .hl-lab { font-family: var(--pl-font-pixel); font-size: 10px; color: #cfc3a9; }
+header.hud .hud-lamp .segs { flex: 1; display: flex; gap: 2px; align-items: center; max-width: none; }
+header.hud .hud-lamp .segs i { flex: 1; height: 4px; background: #332c22; display: block; }
+header.hud .hud-lamp .segs i.on { background: #f2b441; }
+header.hud .hl-pct { font-family: var(--pl-font-pixel); font-size: 10px; color: #f2b441; }
+html[data-mood="dark"] header.hud { background: #0e1015; border-bottom-color: #222632; }
+html[data-mood="dark"] header.hud .hud-lamp { background: #0a0c10; border-top-color: #1d212b; }

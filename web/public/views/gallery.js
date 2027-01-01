@@ -2,14 +2,15 @@ import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 �
 // 由 gallery.html 自动转换为 Vue 3 视图（无构建）
 import { galleryStyles } from './gallery/gallery-styles.js'
 import { galleryV2Styles } from './gallery/gallery-v2-styles.js'
+import { galleryGameStyles } from './gallery/gallery-game-styles.js'
 import { galleryTemplate } from './gallery/gallery-template.js'
 import { HOLD_MS, CMT_PAGE, EXTRA_DEFS, SORT_DEFS, RANGE_DEFS, SIZE_DEFS, METHOD_DEFS, PAGE, PX_STAR, PX_HEART } from './gallery/gallery-constants.js'
 
 export default {
   name: 'gallery',
-  title: '展厅',
+  title: '陈列廊',
   // V2 样式接在后面：同权重时后出现的赢，覆盖旧皮肤
-  css: galleryStyles + '\n' + galleryV2Styles,
+  css: galleryStyles + '\n' + galleryV2Styles + '\n' + galleryGameStyles,
   template: galleryTemplate,
   mounted() {
 

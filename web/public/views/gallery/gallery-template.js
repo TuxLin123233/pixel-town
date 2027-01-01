@@ -9,7 +9,8 @@
 
 export const galleryTemplate = `<div class="container pl-page">
       <header class="pl-bar">
-        <h1 class="pl-bar-title">展厅</h1>
+        <h1 class="pl-bar-title">陈列廊</h1>
+        <span class="g-hall">GALLERY · HALL 01</span>
         <div id="count" class="pl-bar-sub">加载中…</div>
         <span class="pl-bar-spacer"></span>
         <router-link class="pl-icon-btn ig-bell" to="/notifications" aria-label="通知">
@@ -18,6 +19,7 @@ export const galleryTemplate = `<div class="container pl-page">
       </header>
 
       <!-- 今日画师：一排方形头像，点进去看作者主页。由 gallery.js 填充 -->
+      <div class="g-sec"><span>驻站画师</span><em>RESIDENTS</em></div>
       <div class="stories" id="stories"></div>
 
       <!-- 搜索 / 筛选：默认只留「当前筛选」这一行胶囊（无筛选时 chipRow 自带 hidden）。
