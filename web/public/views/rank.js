@@ -2,9 +2,9 @@ import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 �
 // 排行榜（/rank）
 //
 // 三个页签：
-//   每日榜 —— 今天谁收到的光尘最多
+//   每日榜 —— 今天谁收到的像素币最多
 //   每周榜 —— 本周主题赛的票数榜
-//   我的奖励 —— 我拿过几次、光尘共多少
+//   我的奖励 —— 我拿过几次、像素币共多少
 //
 // 榜单每行带头像：uid 交给 LWAvatar 去取，没设过头像的账号会拿到
 // 客户端生成的默认头像，所以每行都有图，不会空着。
@@ -154,7 +154,7 @@ export default {
     }
 
     /* rules 是数组 [{rank, dust, label}]，其中 rank:0 表示「其余上榜的人」。
-       之前按「名次 → 光尘」的对象写的，取出来全是 undefined。 */
+       之前按「名次 → 像素币」的对象写的，取出来全是 undefined。 */
     function rulesText(rules) {
       if (!Array.isArray(rules) || !rules.length) return ''
       const named = rules
@@ -181,7 +181,7 @@ export default {
       const rules = d.rules
       const isDaily = d.type === 'daily'
       $('rkSub').textContent = isDaily
-        ? '今天谁收到的光尘最多 · ' + (d.periodLabel || '')
+        ? '今天谁收到的像素币最多 · ' + (d.periodLabel || '')
         : '本周主题《' + (d.theme || '') + '》的票数榜 · ' + (d.periodLabel || '')
 
       const rt = $('rkRules')
@@ -191,7 +191,7 @@ export default {
       if (!board.length) {
         const e = document.createElement('div')
         e.className = 'rk-msg'
-        e.textContent = isDaily ? '今天还没有人收到光尘，明天再来看看。' : '本周还没有人参赛。'
+        e.textContent = isDaily ? '今天还没有人收到像素币，明天再来看看。' : '本周还没有人参赛。'
         list.appendChild(e)
       }
 
@@ -257,8 +257,8 @@ export default {
       const note = $('rkNote')
       note.hidden = false
       note.innerHTML =
-        '榜单每期结束后自动结算，光尘直接打进账本，同时寄一封信到信箱，<b>不用手动领取</b>。<br />' +
-        '每日榜统计的是「作者收到多少光尘」，所以想让别人送你光尘也是上榜的办法。'
+        '榜单每期结束后自动结算，像素币直接打进账本，同时寄一封信到信箱，<b>不用手动领取</b>。<br />' +
+        '每日榜统计的是「作者收到多少像素币」，所以想让别人送你像素币也是上榜的办法。'
     }
 
     function drawMine(d) {
@@ -296,7 +296,7 @@ export default {
       })
       const note = $('rkNote')
       note.hidden = false
-      note.innerHTML = '当前余额 <b>' + ((d.book && d.book.bal) || 0) + '</b> 个光尘，累计收到 <b>' + ((d.book && d.book.got) || 0) + '</b> 个。'
+      note.innerHTML = '当前余额 <b>' + ((d.book && d.book.bal) || 0) + '</b> 个像素币，累计收到 <b>' + ((d.book && d.book.got) || 0) + '</b> 个。'
     }
 
     async function load(force) {

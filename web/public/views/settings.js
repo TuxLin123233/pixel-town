@@ -18,7 +18,7 @@ export default {
       const cells = [
         { n: s.count || 0, lab: '邀请好友' },
         { n: s.rewarded || 0, lab: '已发作品' },
-        { n: s.earned || 0, lab: '赚到光尘' },
+        { n: s.earned || 0, lab: '赚到像素币' },
       ]
       document.getElementById('inviteStat').innerHTML = cells
         .map((c) => '<div class="is-cell"><div class="is-num">' + c.n + '</div><div class="is-lab">' + c.lab + '</div></div>')
@@ -96,7 +96,7 @@ export default {
         paintInvite(d)
         inviteBindInput.value = ''
         if (window.sfx) window.sfx('ok')
- toast(' 绑定成功，' + (d.reward || 0) + ' 光尘已到账')
+ toast(' 绑定成功，' + (d.reward || 0) + ' 像素币已到账')
         if (window.dust) window.dust.refresh()
       } catch (e) {
         toast('网络异常，请稍后再试')
@@ -558,7 +558,17 @@ export default {
               '<span class="tp-bar">' +
               (t.sw || []).slice(0, 3).map((c) => '<span class="tp-dot" style="background:' + c + '"></span>').join('') +
               '</span><span class="tp-name">' + t.name + '</span>'
-            b.addEventListener('click', () => showThemeName(applyTheme(t.id)))
+            b.addEventListener('click', () => {
+              if (window.LWThemeLocked && window.LWThemeLocked(t.id)) {
+                if (window.sfx) window.sfx('no')
+                const hint = document.getElementById('themeNameHint')
+                const p = (window.LWThemePrice && window.LWThemePrice[t.id]) || {}
+                const priceTxt = p.star ? p.star + ' 星币' : (p.pixel ? p.pixel + ' 像素币' : '')
+                if (hint) hint.innerHTML = '「' + t.name + '」还没解锁：去 <b>工坊 → 舱室涂装</b> 用 ' + priceTxt + ' 认领'
+                return
+              }
+              showThemeName(applyTheme(t.id))
+            })
             row.appendChild(b)
           })
           wrap.append(lab, row)

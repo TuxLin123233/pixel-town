@@ -3,6 +3,8 @@ import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 �
 // 身份就是登录账号（令牌），作品归属靠账号 uid。
 import { mineStyles } from './mine/mine-styles.js'
 import { mineTemplate } from './mine/mine-template.js'
+import { workshopStyles } from './mine/mine-workshop-styles.js'
+import { mountWorkshopExtras } from './mine/workshop-extras.js'
 
 /* 纯字面量、全程只读的常量放在模块级即可，不必塞进 mounted()。 */
 const PAGE = 24
@@ -21,10 +23,11 @@ const MEDALS = [
 const CARDS = ['signCard', 'statCard', 'linkCard', 'mineCard', 'likedCard', 'favCard']
 
 export default {
-  title: '我的',
-  css: mineStyles,
+  title: '工坊',
+  css: mineStyles + String.fromCharCode(10) + workshopStyles,
   template: mineTemplate,
   mounted() {
+    setTimeout(function () { mountWorkshopExtras() }, 0)
       /* 主页式排布：直接挪 DOM（CSS order 在这页没生效，靠这个保证顺序）
          目标：头像/名字 → 数据行 → 签到 → 常去的地方 → 作品 */
       try {
@@ -69,7 +72,7 @@ export default {
         })
       }
     }
-    // 社区赠送光尘后回到本页时，余额要跟着变
+    // 社区赠送像素币后回到本页时，余额要跟着变
     const onDust = function () {
       renderDustBalance()
       renderSign()
@@ -90,7 +93,7 @@ export default {
       } catch (e) {}
       loadAchBadge()
     })
-    // 领完每日任务，光尘变了，角标要重新算（强制绕过缓存）
+    // 领完每日任务，像素币变了，角标要重新算（强制绕过缓存）
     window.addEventListener('lw-dust-changed', function () {
       loadTaskBadge(true)
     })
@@ -101,9 +104,9 @@ export default {
     window.addEventListener('lw-dust-changed', onDust)
     window.addEventListener('lw-auth-changed', onDust)
 
-    /* 余额会变：签到、领任务、送光尘、领附件、领成就奖励都会改。
+    /* 余额会变：签到、领任务、送像素币、领附件、领成就奖励都会改。
        订阅账本，变了就重画 —— 以前只有「我的」页在 mounted 里读一次，
-       在别处领了光尘再切回来，数字还是老的，非得整页刷新。 */
+       在别处领了像素币再切回来，数字还是老的，非得整页刷新。 */
     if (window.dust && window.dust.onChange) {
       window.dust.onChange(function () {
         renderDustBalance()
@@ -114,7 +117,7 @@ export default {
     /* ---------- 过滤页模式 ----------
        /mine          完整面板（签到 + 数据 + 快捷入口 + 作品预览）
        /mine/works    只显示「我的作品」的过滤页
-       /mine/gifted   只显示「我送出的光尘」的过滤页
+       /mine/gifted   只显示「我送出的像素币」的过滤页
        /mine/fav      只显示「我的收藏」的过滤页 */
     const path = location.pathname.replace(/\/+$/, '')
     const MODE = path.endsWith('/works')
@@ -208,7 +211,7 @@ export default {
         if (slot) {
           slot.innerHTML =
             '<div class="m-card" id="likedCard">\n' +
- ' <div class="m-card-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4zM5 13h4v2H5zm14 0h-4v2h4zm0-12h2v6h-2z"/><path d="M17 3h6v2h-6zM3 17h2v2H3zm-2 2h2v2H1zm2 2h2v2H3zm2-2h2v2H5z"/></svg> 送过光尘的画<span class="m-tip" id="likedTip"></span></div>\n' +
+ ' <div class="m-card-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4zM5 13h4v2H5zm14 0h-4v2h4zm0-12h2v6h-2z"/><path d="M17 3h6v2h-6zM3 17h2v2H3zm-2 2h2v2H1zm2 2h2v2H3zm2-2h2v2H5z"/></svg> 送过像素币的画<span class="m-tip" id="likedTip"></span></div>\n' +
             '      <div class="mine-grid" id="likedGrid"></div>\n' +
             '      <div id="likedEmpty"></div>\n' +
             '    </div>'
@@ -228,7 +231,7 @@ export default {
       // 过滤页的标题挂在各自卡片上（头部已改为头像+账号名，不再有页面级标题）
       const titleMap = {
         works: ['我的作品', '这里只显示你自己发布的作品', 'mineTip'],
-        gifted: ['送出的光尘', '你送过光尘的作品都在这里', 'likedTip'],
+        gifted: ['送出的像素币', '你送过像素币的作品都在这里', 'likedTip'],
  fav: ['我的收藏', '在社区作品页点 就能收藏', 'favTip'],
       }
       const tm = titleMap[MODE]
@@ -259,7 +262,7 @@ export default {
       el.textContent = name || '未登录'
       el.classList.toggle('guest', !name)
       if (sub) {
-        sub.textContent = name ? '点击头像可以重新画' : '登录后同步光尘与成就'
+        sub.textContent = name ? '点击头像可以重新画' : '登录后同步像素币与成就'
       }
     }
     window.addEventListener('lw-auth-changed', renderHeroName)
@@ -395,15 +398,15 @@ export default {
     window.addEventListener('lw-avatar-changed', renderMyAvatar)
 
     /* ---------- 签到（只走服务端，必须登录） ---------- */
-    // 达成里程碑时额外奖励「等于里程碑天数」的光尘
-        /* 光尘余额：签到、送出后都要刷新 */
+    // 达成里程碑时额外奖励「等于里程碑天数」的像素币
+        /* 像素币余额：签到、送出后都要刷新 */
     function renderDustBalance() {
       const el = $('dustNum')
       if (!el || !window.dust) return
       el.innerHTML = window.dust.balance() + '<small>个</small>'
       const sent = $('lnkLiked')
       if (sent) sent.textContent = window.dust.giftedCount()
-      // 别人送光尘到自己的画上会进账，这里显示累计收到多少
+      // 别人送像素币到自己的画上会进账，这里显示累计收到多少
       const gotEl = $('dustGot')
       if (gotEl) {
         const got = window.dust.received ? window.dust.received() : 0
@@ -539,7 +542,7 @@ export default {
         if (window.achSync) window.achSync()
         if (window.sfx) window.sfx(d.streak > 1 ? 'streak' : 'coin')
         if (d.bonus) {
- toast('达成连续 ' + d.streak + ' 天！额外获得 ' + d.bonus + ' 个光尘 ')
+ toast('达成连续 ' + d.streak + ' 天！额外获得 ' + d.bonus + ' 个像素币 ')
           return
         }
         const hit = MEDALS.find((m) => m.need === d.streak)
@@ -715,7 +718,7 @@ export default {
       grid.innerHTML = ''
       const items = [
         { n: st.works, lab: '发布作品' },
-        { n: st.likes, lab: '收到的光尘' },
+        { n: st.likes, lab: '收到的像素币' },
         /* 原来是「绘制格数」＝历史累计，只涨不掉，当不了进度看。
            改成今日绘制格子数；顺带把今天发了几幅也带出来（0 幅就写「今天还没画」）。 */
         {
@@ -776,7 +779,7 @@ export default {
       if (st.best && st.best.workName) {
         best.hidden = false
         best.innerHTML =
- ' 收到的光尘最多：<b>' + escapeHtml(st.best.workName) + '</b> · ' + (st.best.likes || 0) + ' 份光尘'
+ ' 收到的像素币最多：<b>' + escapeHtml(st.best.workName) + '</b> · ' + (st.best.likes || 0) + ' 份像素币'
       }
     }
 
@@ -1049,7 +1052,7 @@ export default {
        而且容器上做了 10px 位移判定，滑动列表不会误触。 */
 
     /* own：这张画是不是我自己发布的。
-       「送过光尘的」列表里是**别人的作品**，绝不能给删除入口 ——
+       「送过像素币的」列表里是**别人的作品**，绝不能给删除入口 ——
        之前两个列表共用 buildWorkItem，长按会弹出删除确认框
        （用户反馈「长按可以删除别人的作品」）。后端会 403 挡下来，
        但让人以为能删别人的画本身就不对。 */
@@ -1067,8 +1070,8 @@ export default {
       if (w.likes) {
         const n = document.createElement('span')
         n.className = 'mc-dust'
-        n.textContent = '光尘 ' + w.likes
-        n.title = '这幅作品收到了 ' + w.likes + ' 份光尘'
+        n.textContent = '像素币 ' + w.likes
+        n.title = '这幅作品收到了 ' + w.likes + ' 份像素币'
         cap.appendChild(n)
       }
       item.append(cv, cap)
@@ -1160,7 +1163,7 @@ export default {
       })
     }
 
-    /* ---------- 送过光尘的：页内列表 ---------- */
+    /* ---------- 送过像素币的：页内列表 ---------- */
     async function loadLiked() {
       const card = $('likedCard')
       const grid = $('likedGrid')
@@ -1174,12 +1177,12 @@ export default {
       $('likedTip').textContent = window.dust && window.dust.logged() && times.length ? times.length + ' 件' : ''
       grid.innerHTML = ''
       if (!window.dust || !window.dust.logged()) {
-        $('likedEmpty').innerHTML = '送光尘需要登录。<br /><a href="/login">去登录 / 注册</a>'
+        $('likedEmpty').innerHTML = '送像素币需要登录。<br /><a href="/login">去登录 / 注册</a>'
         return
       }
       if (!times.length) {
         $('likedEmpty').innerHTML =
- '还没给别人的画送过光尘。<br />去社区看看，<b><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4zM5 13h4v2H5zm14 0h-4v2h4zm0-12h2v6h-2z"/><path d="M17 3h6v2h-6zM3 17h2v2H3zm-2 2h2v2H1zm2 2h2v2H3zm2-2h2v2H5z"/></svg> 送光尘</b>给喜欢的作品'
+ '还没给别人的画送过像素币。<br />去社区看看，<b><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4zM5 13h4v2H5zm14 0h-4v2h4zm0-12h2v6h-2z"/><path d="M17 3h6v2h-6zM3 17h2v2H3zm-2 2h2v2H1zm2 2h2v2H3zm2-2h2v2H5z"/></svg> 送像素币</b>给喜欢的作品'
         return
       }
       // 逐个取作品；失败的不影响其余
@@ -1203,8 +1206,8 @@ export default {
           ? '<div class="me-empty">有 ' + miss + ' 件没能取到（对方可能已注销，或作品已被删除）</div>'
           : ''
         : times.length
-          ? '<div class="me-empty">送过光尘的 ' + times.length + ' 件作品这会儿都取不到<br />（对方可能已注销，或作品已被删除）</div>'
-          : '<div class="me-empty">还没给别人的画送过光尘</div>'
+          ? '<div class="me-empty">送过像素币的 ' + times.length + ' 件作品这会儿都取不到<br />（对方可能已注销，或作品已被删除）</div>'
+          : '<div class="me-empty">还没给别人的画送过像素币</div>'
     }
 
     /* ---------- 我的收藏：页内列表 ---------- */
@@ -1311,7 +1314,7 @@ export default {
        （这里原本还有一段 $('lnkLikedBtn') 的监听，
         那个 id 页面上同样不存在 —— 又是一段从没生效过的死代码，一并删了。） */
 
-    /* ---------- 送出的光尘数量 ---------- */
+    /* ---------- 送出的像素币数量 ---------- */
     $('lnkLiked').textContent = window.dust ? window.dust.giftedCount() : 0
 
     /* 三个标签的点击：原地换网格，不碰 location / router。

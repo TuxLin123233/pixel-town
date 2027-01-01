@@ -1,6 +1,6 @@
 import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 个人简介
-// 存在服务端，公开可读；每修改一次 10 个光尘（内容没变不扣）。
+// 存在服务端，公开可读；每修改一次 10 个像素币（内容没变不扣）。
 export default {
   name: 'intro',
   title: '个人信息',
@@ -218,7 +218,7 @@ export default {
     let bio = ''
     let saved = ''
     let balance = 0
-    /* 余额会跟着签到、领任务、送光尘变。这里用它判断「够不够付保存简介的钱」，
+    /* 余额会跟着签到、领任务、送像素币变。这里用它判断「够不够付保存简介的钱」，
        不跟上就会拿着旧数字挡住保存。 */
     if (window.dust && window.dust.onChange) {
       window.dust.onChange(function (b) {
@@ -302,7 +302,7 @@ export default {
         '<canvas id="inAv"></canvas>' +
         '<div class="in-me-n">' +
         '<div class="in-me-name">' + esc(username || '未登录') + '</div>' +
-        '<div class="in-me-dust">当前 ' + balance + ' 个光尘</div>' +
+        '<div class="in-me-dust">当前 ' + balance + ' 个像素币</div>' +
         '</div></div>' +
         '<div class="in-tags">' +
         '<span class="in-tag">' + (gender ? GENDER_LABEL[gender] : '性别未填') + '</span>' +
@@ -316,7 +316,7 @@ export default {
             '<div class="in-sum-i"><b>' + (pstats.works || 0) + '</b><span>作品</span></div>' +
             '<div class="in-sum-i"><b>' + (pstats.cells || 0) + '</b><span>绘制格数</span></div>' +
             '<div class="in-sum-i"><b>' + (pstats.likes || 0) + '</b><span>收到赞</span></div>' +
-            '<div class="in-sum-i"><b>' + received + '</b><span>收到光尘</span></div>' +
+            '<div class="in-sum-i"><b>' + received + '</b><span>收到像素币</span></div>' +
             '</div>'
           : '') +
         '</div>' +
@@ -348,7 +348,7 @@ export default {
         '</div>' +
         '<div class="in-cost">生日当天，小镇会往你账本里放 <b>' +
         GIFT +
-        '</b> 个光尘。' +
+        '</b> 个像素币。' +
         (bdLock > 0
           ? '生日一年只能改一次，所以这份礼物一年也只有一次。'
           : '填下之后一年只能改一次，想清楚再填～') +
@@ -362,8 +362,8 @@ export default {
         '<textarea class="in-ta" id="inTa" maxlength="200" placeholder="一句话介绍自己，比如「画像素的猫」「在像素小镇摸鱼三年」"></textarea>' +
         '<div class="in-cost' + (enough ? '' : ' warn') + '">' +
         (enough
-          ? '保存一次花 <b>' + COST + '</b> 个光尘，之后每次修改都要再花。内容没变化不会扣。'
-          : '保存需要 ' + COST + ' 个光尘，你只有 ' + balance + ' 个，还差 ' + (COST - balance) + ' 个。去「我的」签到攒一攒吧。') +
+          ? '保存一次花 <b>' + COST + '</b> 个像素币，之后每次修改都要再花。内容没变化不会扣。'
+          : '保存需要 ' + COST + ' 个像素币，你只有 ' + balance + ' 个，还差 ' + (COST - balance) + ' 个。去「我的」签到攒一攒吧。') +
         '</div>' +
         '<div class="in-preview"><div class="in-preview-t">别人看到的效果</div>' +
         '<div class="in-preview-b' + (clean(bio) ? '' : ' empty') + '" id="inPv">' +
@@ -434,12 +434,12 @@ export default {
         bio = saved
         if (d.book) {
           balance = d.book.bal
-          /* 改简介要扣 10 光尘：喂回全局账本，
+          /* 改简介要扣 10 像素币：喂回全局账本，
              否则切到别的页面看的还是旧的余额 */
           if (window.dust && window.dust.take) window.dust.take(d.book)
         }
         if (window.sfx) window.sfx('ding')
-  toast(d.cost ? '简介已保存，花了 ' + d.cost + ' 个光尘 ' : '内容没变化，没扣光尘')
+  toast(d.cost ? '简介已保存，花了 ' + d.cost + ' 个像素币 ' : '内容没变化，没扣像素币')
         render()
         window.dispatchEvent(new CustomEvent('lw-bio-changed', { detail: { bio: saved } }))
       } catch (err) {
@@ -515,7 +515,7 @@ export default {
         username = d.username || ''
         saved = clean(d.bio || '')
         bio = saved
-        // 余额从光尘账本拿
+        // 余额从像素币账本拿
         const dr = await fetch('/api/dust', { headers: { Authorization: 'Bearer ' + t }, cache: 'no-store' })
         const dd = await dr.json().catch(() => ({}))
         balance = dd && dd.book ? Number(dd.book.bal) || 0 : 0

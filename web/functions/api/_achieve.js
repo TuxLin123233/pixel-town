@@ -6,7 +6,7 @@
 // 两类成就：
 //   progress  进度型：累计作品数、累计绘制格数、累计收到赞、累计创作天数…
 //             每达到一档就永久解锁一格
-//   badge     里程碑型：首次发布、尺寸解锁（16/32/64）、首次被送光尘…
+//   badge     里程碑型：首次发布、尺寸解锁（16/32/64）、首次被送像素币…
 //
 // 数据从作品历史实时统计，不额外维护计数，避免和实际作品数对不上。
 
@@ -24,13 +24,13 @@ export const CATEGORIES = [
   { key: 'run', name: '连续创作' },
   { key: 'days', name: '长期坚持' },
   { key: 'sign', name: '签到' },
-  { key: 'dust', name: '光尘往来' },
+  { key: 'dust', name: '像素币往来' },
   { key: 'canvas', name: '画布运用' },
   { key: 'play', name: '玩法探索' },
   { key: 'moment', name: '创作时刻' },
 ]
 
-/** 进度型成就：need 是门槛，reward 是解锁时发的光尘 */
+/** 进度型成就：need 是门槛，reward 是解锁时发的像素币 */
 export const PROGRESS = [
   /* ---------- 创作数量 ---------- */
   { id: 'w1', ico: '🎨', name: '处女作', desc: '画下第一格像素', cat: 'works', type: 'progress', metric: 'works', need: 1, reward: 5 },
@@ -98,19 +98,19 @@ export const PROGRESS = [
   { id: 'k30', ico: '🥇', name: '连续满月', desc: '连续签到 30 天', cat: 'sign', type: 'progress', metric: 'signStreak', need: 30, reward: 20 },
   { id: 'k100', ico: '💎', name: '百日不辍', desc: '连续签到 100 天', cat: 'sign', type: 'progress', metric: 'signStreak', need: 100, reward: 30 },
 
-  /* ---------- 光尘往来 ---------- */
-  { id: 'go1', ico: '💝', name: '第一份心意', desc: '累计收到 1 个光尘', cat: 'dust', type: 'progress', metric: 'got', need: 1, reward: 2 },
-  { id: 'go10', ico: '🎀', name: '十份心意', desc: '累计收到 10 个光尘', cat: 'dust', type: 'progress', metric: 'got', need: 10, reward: 5 },
-  { id: 'go50', ico: '🧧', name: '众心所赠', desc: '累计收到 50 个光尘', cat: 'dust', type: 'progress', metric: 'got', need: 50, reward: 12 },
-  { id: 'go100', ico: '💌', name: '百份心意', desc: '累计收到 100 个光尘', cat: 'dust', type: 'progress', metric: 'got', need: 100, reward: 18 },
-  { id: 'go500', ico: '🎊', name: '五百份心意', desc: '累计收到 500 个光尘', cat: 'dust', type: 'progress', metric: 'got', need: 500, reward: 25 },
-  { id: 'go1000', ico: '👑', name: '千份心意', desc: '累计收到 1000 个光尘', cat: 'dust', type: 'progress', metric: 'got', need: 1000, reward: 30 },
-  { id: 'gd1', ico: '🤝', name: '第一份赠礼', desc: '送出 1 次光尘', cat: 'dust', type: 'progress', metric: 'gifted', need: 1, reward: 2 },
-  { id: 'gd5', ico: '🎁', name: '慷慨之心', desc: '送出 5 次光尘', cat: 'dust', type: 'progress', metric: 'gifted', need: 5, reward: 5 },
-  { id: 'gd20', ico: '🕊️', name: '雨露均沾', desc: '送出 20 次光尘', cat: 'dust', type: 'progress', metric: 'gifted', need: 20, reward: 10 },
-  { id: 'gd100', ico: '🌸', name: '百礼相赠', desc: '送出 100 次光尘', cat: 'dust', type: 'progress', metric: 'gifted', need: 100, reward: 20 },
-  { id: 'gd300', ico: '🎉', name: '慷慨如风', desc: '送出 300 次光尘', cat: 'dust', type: 'progress', metric: 'gifted', need: 300, reward: 30 },
-  { id: 'go2000', ico: '💝', name: '两千份心意', desc: '累计收到 2000 个光尘', cat: 'dust', type: 'progress', metric: 'got', need: 2000, reward: 30 },
+  /* ---------- 像素币往来 ---------- */
+  { id: 'go1', ico: '💝', name: '第一份心意', desc: '累计收到 1 个像素币', cat: 'dust', type: 'progress', metric: 'got', need: 1, reward: 2 },
+  { id: 'go10', ico: '🎀', name: '十份心意', desc: '累计收到 10 个像素币', cat: 'dust', type: 'progress', metric: 'got', need: 10, reward: 5 },
+  { id: 'go50', ico: '🧧', name: '众心所赠', desc: '累计收到 50 个像素币', cat: 'dust', type: 'progress', metric: 'got', need: 50, reward: 12 },
+  { id: 'go100', ico: '💌', name: '百份心意', desc: '累计收到 100 个像素币', cat: 'dust', type: 'progress', metric: 'got', need: 100, reward: 18 },
+  { id: 'go500', ico: '🎊', name: '五百份心意', desc: '累计收到 500 个像素币', cat: 'dust', type: 'progress', metric: 'got', need: 500, reward: 25 },
+  { id: 'go1000', ico: '👑', name: '千份心意', desc: '累计收到 1000 个像素币', cat: 'dust', type: 'progress', metric: 'got', need: 1000, reward: 30 },
+  { id: 'gd1', ico: '🤝', name: '第一份赠礼', desc: '送出 1 次像素币', cat: 'dust', type: 'progress', metric: 'gifted', need: 1, reward: 2 },
+  { id: 'gd5', ico: '🎁', name: '慷慨之心', desc: '送出 5 次像素币', cat: 'dust', type: 'progress', metric: 'gifted', need: 5, reward: 5 },
+  { id: 'gd20', ico: '🕊️', name: '雨露均沾', desc: '送出 20 次像素币', cat: 'dust', type: 'progress', metric: 'gifted', need: 20, reward: 10 },
+  { id: 'gd100', ico: '🌸', name: '百礼相赠', desc: '送出 100 次像素币', cat: 'dust', type: 'progress', metric: 'gifted', need: 100, reward: 20 },
+  { id: 'gd300', ico: '🎉', name: '慷慨如风', desc: '送出 300 次像素币', cat: 'dust', type: 'progress', metric: 'gifted', need: 300, reward: 30 },
+  { id: 'go2000', ico: '💝', name: '两千份心意', desc: '累计收到 2000 个像素币', cat: 'dust', type: 'progress', metric: 'got', need: 2000, reward: 30 },
 
   /* ---------- 画布运用 ---------- */
   { id: 'v32', ico: '🟦', name: '更大一点', desc: '用 32×32 画过', cat: 'canvas', type: 'progress', metric: 'size32', need: 1, reward: 6 },
@@ -157,9 +157,9 @@ export const PROGRESS = [
   { id: 'mo6', ico: '🍃', name: '半年常客', desc: '在 6 个不同月份发布过作品', cat: 'days', type: 'progress', metric: 'monthsActive', need: 6, reward: 15 },
   { id: 'mo12', ico: '🎡', name: '全年在线', desc: '在 12 个不同月份发布过作品', cat: 'days', type: 'progress', metric: 'monthsActive', need: 12, reward: 35 },
   { id: 'mo24', ico: '🕰️', name: '两年老友', desc: '在 24 个不同月份发布过作品', cat: 'days', type: 'progress', metric: 'monthsActive', need: 24, reward: 60 },
-  { id: 'pw1', ico: '🌟', name: '首幅热门', desc: '有一幅作品收到 20 个以上光尘', cat: 'likes', type: 'progress', metric: 'perfectWorks', need: 1, reward: 15 },
-  { id: 'pw10', ico: '🌻', name: '十幅热门', desc: '有 10 幅作品各收到 20 个以上光尘', cat: 'likes', type: 'progress', metric: 'perfectWorks', need: 10, reward: 40 },
-  { id: 'pw50', ico: '💐', name: '五十幅热门', desc: '有 50 幅作品各收到 20 个以上光尘', cat: 'likes', type: 'progress', metric: 'perfectWorks', need: 50, reward: 70 },
+  { id: 'pw1', ico: '🌟', name: '首幅热门', desc: '有一幅作品收到 20 个以上像素币', cat: 'likes', type: 'progress', metric: 'perfectWorks', need: 1, reward: 15 },
+  { id: 'pw10', ico: '🌻', name: '十幅热门', desc: '有 10 幅作品各收到 20 个以上像素币', cat: 'likes', type: 'progress', metric: 'perfectWorks', need: 10, reward: 40 },
+  { id: 'pw50', ico: '💐', name: '五十幅热门', desc: '有 50 幅作品各收到 20 个以上像素币', cat: 'likes', type: 'progress', metric: 'perfectWorks', need: 50, reward: 70 },
   { id: 'av10', ico: '⚖️', name: '幅幅十赞', desc: '20 幅以上作品、平均每幅 10 个赞', cat: 'likes', type: 'progress', metric: 'avgLikes', need: 10, reward: 35 },
   { id: 'av30', ico: '💠', name: '幅幅三十赞', desc: '20 幅以上作品、平均每幅 30 个赞', cat: 'likes', type: 'progress', metric: 'avgLikes', need: 30, reward: 65 },
   { id: 'we10', ico: '🎪', name: '周末画手', desc: '在周末发布过 10 幅作品', cat: 'moment', type: 'progress', metric: 'weekendCount', need: 10, reward: 15 },
@@ -172,9 +172,9 @@ export const PROGRESS = [
   { id: 'ss365', ico: '🎆', name: '全年签到', desc: '连续签到 365 天', cat: 'sign', type: 'progress', metric: 'signStreak', need: 365, reward: 100 },
   { id: 'st200', ico: '🗓️', name: '签到两百次', desc: '累计签到 200 次', cat: 'sign', type: 'progress', metric: 'signTotal', need: 200, reward: 30 },
   { id: 'st365', ico: '📖', name: '签到一年', desc: '累计签到 365 次', cat: 'sign', type: 'progress', metric: 'signTotal', need: 365, reward: 60 },
-  { id: 'gi100', ico: '🎁', name: '送出百份', desc: '给别人的作品送出 100 份光尘', cat: 'dust', type: 'progress', metric: 'gifted', need: 100, reward: 30 },
-  { id: 'gi300', ico: '🧧', name: '送出三百份', desc: '给别人的作品送出 300 份光尘', cat: 'dust', type: 'progress', metric: 'gifted', need: 300, reward: 60 },
-  { id: 'go5000', ico: '👑', name: '收到五千', desc: '累计收到 5000 个光尘', cat: 'dust', type: 'progress', metric: 'got', need: 5000, reward: 80 },
+  { id: 'gi100', ico: '🎁', name: '送出百份', desc: '给别人的作品送出 100 份像素币', cat: 'dust', type: 'progress', metric: 'gifted', need: 100, reward: 30 },
+  { id: 'gi300', ico: '🧧', name: '送出三百份', desc: '给别人的作品送出 300 份像素币', cat: 'dust', type: 'progress', metric: 'gifted', need: 300, reward: 60 },
+  { id: 'go5000', ico: '👑', name: '收到五千', desc: '累计收到 5000 个像素币', cat: 'dust', type: 'progress', metric: 'got', need: 5000, reward: 80 },
   { id: 'md3', ico: '🌊', name: '一日三画', desc: '同一天发布 3 幅作品', cat: 'run', type: 'progress', metric: 'maxPerDay', need: 3, reward: 12 },
   { id: 'md5', ico: '🌪️', name: '一日五画', desc: '同一天发布 5 幅作品', cat: 'run', type: 'progress', metric: 'maxPerDay', need: 5, reward: 25 },
   { id: 'md10', ico: '☄️', name: '一日十画', desc: '同一天发布 10 幅作品', cat: 'run', type: 'progress', metric: 'maxPerDay', need: 10, reward: 55 },
@@ -211,7 +211,7 @@ export const BADGES = [
   { id: 'g_weekend', ico: '🎪', name: '周末也画', desc: '在周末发布过作品', cat: 'moment' },
   { id: 'g_allsizes', ico: '🧩', name: '尺寸全通', desc: '16 / 32 / 64 三种画布都用过', cat: 'canvas' },
   { id: 'g_deepnight', ico: '🦉', name: '凌晨工作室', desc: '在凌晨 2~5 点发布过作品', cat: 'moment' },
-  { id: 'g_perfect', ico: '🌟', name: '热门之作', desc: '有一幅作品收到 20 个以上光尘', cat: 'likes' },
+  { id: 'g_perfect', ico: '🌟', name: '热门之作', desc: '有一幅作品收到 20 个以上像素币', cat: 'likes' },
 ]
 
 export const ALL = [...PROGRESS, ...BADGES]
@@ -248,7 +248,7 @@ export function computeMetrics(entries, book, user) {
   // 后面这批指标是给「更耐玩」的高阶成就用的
   let weekendCount = 0 // 周末发布的作品数
   let deepNight = 0 // 凌晨 2~5 点发布的作品数
-  let perfectWorks = 0 // 单幅收到 20 个以上光尘的作品数
+  let perfectWorks = 0 // 单幅收到 20 个以上像素币的作品数
   const months = new Set() // 有过作品的「年-月」
 
   for (const e of entries) {
@@ -358,7 +358,7 @@ export function computeMetrics(entries, book, user) {
     likes,
     days: days.size,
     gifted,
-    // 累计收到的光尘（别人送到自己作品上的）
+    // 累计收到的像素币（别人送到自己作品上的）
     got: book ? Number(book.got) || 0 : 0,
     signTotal: book ? Number(book.total) || 0 : 0,
     signStreak: book ? Number(book.streak) || 0 : 0,

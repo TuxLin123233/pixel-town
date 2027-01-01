@@ -1,7 +1,7 @@
 import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 每日任务（/tasks）
 //
-// 每天派 5 个任务，达成后手动领光尘。
+// 每天派 5 个任务，达成后手动领像素币。
 // 进度由服务端按累计指标算，这个视图只负责显示和点领取。
 //
 // 注意：这个项目里所有视图都是「template + mounted 里直接操作 DOM」，
@@ -174,7 +174,7 @@ export default {
       sum.hidden = false
       sum.innerHTML =
         '今天已领 <b>' + (d.claimed || 0) + '</b>/' + items.length +
-        ' 个<br />共 <b>' + (d.gotToday || 0) + '</b> 个光尘'
+        ' 个<br />共 <b>' + (d.gotToday || 0) + '</b> 个像素币'
 
       const bar = $('tkBar')
       const barIn = $('tkBarIn')
@@ -201,7 +201,7 @@ export default {
         const btn = document.createElement('button')
         btn.type = 'button'
         btn.className = 'tk-btn'
-        btn.textContent = it.claimed ? '已领' : it.done ? '领 ' + it.dust : it.dust + ' 光尘'
+        btn.textContent = it.claimed ? '已领' : it.done ? '领 ' + it.dust : it.dust + ' 像素币'
         btn.disabled = !it.done || it.claimed
         if (it.done && !it.claimed) btn.classList.add('can')
         btn.addEventListener('click', () => claim(it, btn))
@@ -214,7 +214,7 @@ export default {
       note.innerHTML =
         '每天换一批，一共 ' + esc(d.total || 100) + ' 个任务轮着来（20 天一轮，刚好走完一遍）。<br />' +
         '任务按你已有的创作数据判定，达成后手动来领；没达成时按钮是灰的。<br />' +
-        '任务送的光尘可以用来改头像、写简介，也能送给别人喜欢的作品。'
+        '任务送的像素币可以用来改头像、写简介，也能送给别人喜欢的作品。'
     }
 
     async function load(force) {
@@ -275,7 +275,7 @@ export default {
           return
         }
         if (window.sfx) window.sfx('task')
-        // 通知「我的」页刷新光尘和角标
+        // 通知「我的」页刷新像素币和角标
         try {
           window.dispatchEvent(new CustomEvent('lw-dust-changed', { detail: d.book || null }))
         } catch (e) {}
@@ -287,7 +287,7 @@ export default {
           gotToday: d.gotToday,
           total: state ? state.total : 100,
         })
-  showMsg(' 领到了 ' + d.dust + ' 个光尘，已经进你的账本。')
+  showMsg(' 领到了 ' + d.dust + ' 个像素币，已经进你的账本。')
       } catch (e) {
         btn.disabled = false
         btn.classList.remove('busy')

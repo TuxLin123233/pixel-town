@@ -5,7 +5,7 @@ import { hitTrade, checkText } from './_illegal.js'
 //
 //   GET  ?list=1                      小镇地图（不用登录）
 //   GET  ?uid=xxx / 不带参数=看自己     某间屋子
-//   POST {action:'buy',  id}          买一件家具（花光尘，买过就不再收费）
+//   POST {action:'buy',  id}          买一件家具（花像素币，买过就不再收费）
 //   POST {action:'save', items}       保存屋里的布置
 import { readActiveUser, pickToken, BANNED_ERROR } from './_auth.js'
 import { readBook, writeBook, giveHome, DUST_COST, publicView, addLedger } from './_dust.js'
@@ -46,7 +46,7 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 }
 
-/* uid 的合法形状。留言和送光尘都要先过这一关，免得把乱七八糟的 key 拼进 KV */
+/* uid 的合法形状。留言和送像素币都要先过这一关，免得把乱七八糟的 key 拼进 KV */
 const RE = /^[A-Za-z0-9_-]{1,40}$/
 
 const json = (body, status = 200) =>
@@ -84,7 +84,7 @@ const catalog = () => ({
 /** 房间尺寸和地板线一起下发：前端画房间、判「有没有站在地上」都要用 */
 const roomInfo = (house) => ({ room: house.size, floor: floorLine(house.size) })
 
-/** 留言板 + 「我给这间屋子送过光尘没有」。看自己家时 liked 恒为 false */
+/** 留言板 + 「我给这间屋子送过像素币没有」。看自己家时 liked 恒为 false */
 async function msgInfo(kv, houseUid, meUid) {
   const msgs = await readMsgs(kv, houseUid)
   let liked = false
@@ -196,7 +196,7 @@ export async function onRequestPost(context) {
     }
     const book = await readBook(kv, who.uid)
     if ((Number(book.bal) || 0) < f.price) {
-      return json({ error: '光尘不够，还差 ' + (f.price - (Number(book.bal) || 0)) + ' 个', need: f.price, book: null }, 400)
+      return json({ error: '像素币不够，还差 ' + (f.price - (Number(book.bal) || 0)) + ' 个', need: f.price, book: null }, 400)
     }
     addLedger(book, -f.price, '购买家具')
     const next = await writeBook(kv, who.uid, book)
@@ -236,16 +236,16 @@ export async function onRequestPost(context) {
     return json({ ok: true, items: house.items, savedAt: house.updatedAt })
   }
 
-  /* 给别人的小屋送光尘。和「给作品送」是两套记录，各送各的 */
+  /* 给别人的小屋送像素币。和「给作品送」是两套记录，各送各的 */
   if (action === 'like') {
     const to = String((body && body.to) || '').trim()
     if (!RE.test(to)) return json({ error: '参数不对' }, 400)
     const r = await giveHome(kv, who.uid, to)
     if (!r.ok) {
       const m =
-        r.reason === 'self' ? '给自己家送光尘就不必了' :
-        r.reason === 'already' ? '你已经给这间屋子送过光尘了' :
-        r.reason === 'poor' ? '光尘不够了，去「我的」签到领一些吧' :
+        r.reason === 'self' ? '给自己家送像素币就不必了' :
+        r.reason === 'already' ? '你已经给这间屋子送过像素币了' :
+        r.reason === 'poor' ? '像素币不够了，去「我的」签到领一些吧' :
         '送不出去'
       return json({ error: m, reason: r.reason, book: r.book ? publicView(r.book) : null }, 400)
     }
@@ -283,7 +283,7 @@ export async function onRequestPost(context) {
     const book = await readBook(kv, who.uid)
     const bal = Number(book.bal) || 0
     if (bal < nx.price) {
-      return json({ error: '扩建要 ' + nx.price + ' 个光尘，还差 ' + (nx.price - bal) + ' 个', need: nx.price }, 400)
+      return json({ error: '扩建要 ' + nx.price + ' 个像素币，还差 ' + (nx.price - bal) + ' 个', need: nx.price }, 400)
     }
     addLedger(book, -nx.price, '扩建院子')
     const after = await writeBook(kv, who.uid, book)

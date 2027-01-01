@@ -1,7 +1,7 @@
 import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
 // 画头像：16×16 像素编辑器
-// 规则：首次保存扣 30 光尘（服务端裁决），之后随便改不再收费。
-// 没画过的用户看到的是默认头像，也可以照样花 30 光尘换成自己的。
+// 规则：首次保存扣 30 像素币（服务端裁决），之后随便改不再收费。
+// 没画过的用户看到的是默认头像，也可以照样花 30 像素币换成自己的。
 export default {
   name: 'avatar',
   title: '画头像',
@@ -393,7 +393,7 @@ export default {
       syncSaveBtn()
     }
 
-    /* 光尘不够时保存按钮置灰。
+    /* 像素币不够时保存按钮置灰。
        之前 draw() / drawPreview() 都无条件 disabled=false，
        余额为 0 也照样能点，点了才被服务端拒绝。 */
     function syncSaveBtn() {
@@ -403,17 +403,17 @@ export default {
       const enough = balance >= cost
       b.disabled = !enough
       b.title = enough
-        ? '保存一次花 ' + cost + ' 个光尘'
-        : '光尘不够，还差 ' + (cost - balance) + ' 个，先去签到或做每日任务攒一攒'
+        ? '保存一次花 ' + cost + ' 个像素币'
+        : '像素币不够，还差 ' + (cost - balance) + ' 个，先去签到或做每日任务攒一攒'
     }
 
     function renderFrame() {
       const cost = COSTS[mode] || 20
       const enough = balance >= cost
       const costHtml = enough
-        ? '保存一次花 <b>' + cost + '</b> 个光尘，你现在有 <b>' + balance + '</b> 个。<b>每改一次都要再花</b>，画坏了重来也得付。'
+        ? '保存一次花 <b>' + cost + '</b> 个像素币，你现在有 <b>' + balance + '</b> 个。<b>每改一次都要再花</b>，画坏了重来也得付。'
         : '<span class="av-cost-warn">' + (mode === 'spray' ? '像素喷漆' : '像素画') + '要 ' + cost +
-          ' 个光尘，你只有 ' + balance + ' 个，还差 ' + (cost - balance) + ' 个。</span> 去「我的」签到攒一攒吧。'
+          ' 个像素币，你只有 ' + balance + ' 个，还差 ' + (cost - balance) + ' 个。</span> 去「我的」签到攒一攒吧。'
       $('avBody').innerHTML =
         /* 当前头像 + 一键切换。
            换默认头像和换回自绘都是免费的，而且**自己画的那张一直留着** ——
@@ -426,7 +426,7 @@ export default {
         (hasDrawing
           ? (useDefault
             ? '自己画的那张还给你留着，随时能换回来'
-            : '换成默认头像不要光尘，画的那张也会留着')
+            : '换成默认头像不要像素币，画的那张也会留着')
           : '你还没画过自己的头像。下面画一张，之后两种就能随便切了') +
         '</div></div>' +
         (hasDrawing
@@ -657,7 +657,7 @@ export default {
       // 已经有头像了还改，等于重新花一次钱，先说清楚
       if (hasAvatar) {
         const again = !(await lwConfirm(
-          '修改头像会再花 ' + cost + ' 个光尘（现在有 ' + balance + ' 个）。\n\n确定要改吗？'
+          '修改头像会再花 ' + cost + ' 个像素币（现在有 ' + balance + ' 个）。\n\n确定要改吗？'
         ))
         if (!again) return
       }
@@ -685,7 +685,7 @@ export default {
         hasAvatar = true
         if (d.book) {
           balance = d.book.bal
-          /* 首次保存头像要扣 30 光尘：喂回全局账本，
+          /* 首次保存头像要扣 30 像素币：喂回全局账本，
              否则「我的」页、别的页面显示的还是扣费前的余额 */
           if (window.dust && window.dust.take) window.dust.take(d.book)
         }
@@ -701,7 +701,7 @@ export default {
         // 让别处立刻用上新头像
         if (A) A.put(d.uid || '', d.pixels)
         if (window.sfx) window.sfx('save')
-  toast(d.charged ? '头像画好啦，花了 ' + d.charged + ' 个光尘 ' : '头像已更新')
+  toast(d.charged ? '头像画好啦，花了 ' + d.charged + ' 个像素币 ' : '头像已更新')
         renderFrame()
         window.dispatchEvent(new CustomEvent('lw-avatar-changed'))
       } catch (err) {
@@ -798,7 +798,7 @@ export default {
     /** 换默认头像 / 换回自绘。都免费，都只动一个标记，绝不碰自己画的那份 */
     async function toggleDefault() {
       const btn = $('avSwitch')
-      if (!(await lwConfirm(useDefault ? '换回你自己画的那张？' : '换成系统默认头像？不要光尘，你画的会留着。'))) return
+      if (!(await lwConfirm(useDefault ? '换回你自己画的那张？' : '换成系统默认头像？不要像素币，你画的会留着。'))) return
       if (btn) btn.disabled = true
       try {
         const t = localStorage.getItem('lw-token') || ''
@@ -832,7 +832,7 @@ export default {
       }
     }
 
-    /* 余额会变：领任务、送光尘、领附件、领成就奖励都会改。
+    /* 余额会变：领任务、送像素币、领附件、领成就奖励都会改。
        这个页面用 balance 判断「够不够画头像」，不跟上就会拿着旧数字
        拦人 —— 明明刚领到 20 个却说不够。订阅账本，变了就重画。 */
     if (window.dust && window.dust.onChange) {

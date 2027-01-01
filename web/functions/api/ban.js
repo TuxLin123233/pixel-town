@@ -7,7 +7,7 @@ import { adminAuth } from './_adminauth.js'
 //   POST {action:'ban',    uid, reason}  封禁
 //   POST {action:'unban',  uid}          解封
 //   POST {action:'lookup', name}         按用户名查 uid（封号前先确认目标）
-//   POST {action:'grant',  uid|name, amount, note}  管理员赠送/扣减光尘
+//   POST {action:'grant',  uid|name, amount, note}  管理员赠送/扣减像素币
 //
 // 为什么封禁要落到 KV 而不是只毁令牌：
 //   令牌是 HMAC 签名的无状态凭证，签发后 30 天内离线也能验过。
@@ -118,7 +118,7 @@ export async function onRequestPost(context) {
     return json({ ok: true, user: view(u) })
   }
 
-  /* 管理员赠送 / 扣减光尘。
+  /* 管理员赠送 / 扣减像素币。
      走 creditDust 而不是直接改账本，签到天数、累计收到这些派生字段才会同步。 */
   if (action === 'grant') {
     const amount = Math.trunc(Number(body && body.amount))
@@ -133,7 +133,7 @@ export async function onRequestPost(context) {
     if (!target) return json({ error: '没有这个用户' }, 404)
 
     const r = await creditDust(env.LIGHTFIELD_KV, target.uid, amount, '管理员发放')
-    if (!r) return json({ error: '光尘调整失败' }, 500)
+    if (!r) return json({ error: '像素币调整失败' }, 500)
     const book = await readBook(env.LIGHTFIELD_KV, target.uid)
     return json({
       ok: true,

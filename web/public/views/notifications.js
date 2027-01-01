@@ -1,5 +1,5 @@
 import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
-// 通知中心：谁给我的作品送了光尘、谁评论了我、谁关注了我。
+// 通知中心：谁给我的作品送了像素币、谁评论了我、谁关注了我。
 // 进页面自动把红点清掉（POST /api/notify {action:'read'}）。
 export default {
   name: 'notifications',
@@ -115,7 +115,7 @@ export default {
       if (!items.length) {
         $('ntfSum').textContent = ''
         list.innerHTML =
-          '<div class="ntf-empty">还没有通知。<br />收到光尘、评论和新粉丝都会出现在这里<br />' +
+          '<div class="ntf-empty">还没有通知。<br />收到像素币、评论和新粉丝都会出现在这里<br />' +
           '<a href="/gallery">去社区逛逛</a></div>'
         return
       }

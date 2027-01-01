@@ -346,7 +346,7 @@ html[data-theme='dark'] .lwa-shine::after {
 .cmt-item ~ .cmt-item .card-tag,
 li:nth-child(n+3) .card-tag { animation: none; }
 
-/* 光尘数字：变大的一瞬间闪一下金色 */
+/* 像素币数字：变大的一瞬间闪一下金色 */
 @keyframes lwa-gold {
   0%   { color: inherit; text-shadow: none }
   40%  { color: #d1944d; text-shadow: 0 0 10px rgba(209,148,77,.55) }

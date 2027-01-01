@@ -2,10 +2,10 @@ import { checkOrigin } from './_origin.js'
 // 每日任务
 //
 //   GET  今天派了哪 5 个、每个的进度、哪些已领
-//   POST {action:'claim', id}  领一个任务的光尘
+//   POST {action:'claim', id}  领一个任务的像素币
 //
 // 领取记录按「期号 + 任务 id」存，所以同一天重复领同一个任务直接被拒，
-// 换一天（换一组任务）就能再领。领完光尘直接进账本，同时寄一封信。
+// 换一天（换一组任务）就能再领。领完像素币直接进账本，同时寄一封信。
 import { readActiveUser, BANNED_ERROR } from './_auth.js'
 import { readBook, creditDust, publicView } from './_dust.js'
 import { computeMetrics } from './_achieve.js'
@@ -49,7 +49,7 @@ async function readClaims(kv, uid, period) {
 
 /** 组出这个账号当前的指标，额外补一批「任务专用字段」。
 
-    成就指标（computeMetrics）只认作品历史和光尘账本，
+    成就指标（computeMetrics）只认作品历史和像素币账本，
     而小镇、商店、好友这些数据各存在自己的 key 里、彼此不通 ——
     所以这里按「一个指标一次读」的原则补进去，读法与 town/craft/follow
     保持一致（宁可读各自的原始记录，也不给它们另建一份汇总，
@@ -201,10 +201,10 @@ export async function onRequestPost(context) {
     await deliver(kv, who.uid, {
       id: 'dtask-' + period + '-' + id,
       claimId: 'dtask-' + period + '-' + id,
-      kind: 'text', // 光尘已直接入账，这封信只是通知
+      kind: 'text', // 像素币已直接入账，这封信只是通知
       icon: '📋',
       title: '每日任务完成：' + task.text,
-      body: '奖励 ' + task.dust + ' 个光尘已经放进你的账本。每天会派 5 个新任务，明天记得回来。',
+      body: '奖励 ' + task.dust + ' 个像素币已经放进你的账本。每天会派 5 个新任务，明天记得回来。',
       dust: 0,
     })
   } catch (e) {

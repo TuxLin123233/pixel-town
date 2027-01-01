@@ -1,9 +1,9 @@
 import { checkOrigin } from './_origin.js'
-// 光尘账本接口（登录用户）
+// 像素币账本接口（登录用户）
 //
 //   GET  ?action=me     取账本
 //   POST {action:'sign'}            每日签到
-//   POST {action:'give', time:xxx}  送光尘给某幅作品（同时给它加赞）
+//   POST {action:'give', time:xxx}  送像素币给某幅作品（同时给它加赞）
 //
 // 未登录返回 401，前端继续使用本地账本。
 import { readActiveUser, pickToken, BANNED_ERROR } from './_auth.js'
@@ -86,7 +86,7 @@ export async function onRequestPost(context) {
   }
 
   if (action === 'give') {
-    // 查出作品作者，好把这份光尘转给他
+    // 查出作品作者，好把这份像素币转给他
     const time = Number(body && body.time)
     let recipient = ''
     let targetWork = null
@@ -94,13 +94,13 @@ export async function onRequestPost(context) {
       const { entries } = await readAllHistory(env.LIGHTFIELD_KV)
       targetWork = entries.find((e) => e && e.time === time) || null
       if (targetWork) {
-        // 像素相机转图的作品不参与光尘赠送。
+        // 像素相机转图的作品不参与像素币赠送。
         // 相机作品是「导入」不是「一笔一笔画」，让它参与赠送等于开了一条
-        // 刷光尘的路：传张图 posted 出来，靠别人送就能稳定拿光尘。
-        // 想要光尘请手绘，手绘作品才是社区要鼓励的东西。
+        // 刷像素币的路：传张图 posted 出来，靠别人送就能稳定拿像素币。
+        // 想要像素币请手绘，手绘作品才是社区要鼓励的东西。
         if (targetWork.fromImage) {
           return json({
-            error: '像素相机转出来的作品不支持送光尘，请给手绘作品点赞',
+            error: '像素相机转出来的作品不支持送像素币，请给手绘作品点赞',
             reason: 'fromImage',
           }, 400)
         }
@@ -108,11 +108,11 @@ export async function onRequestPost(context) {
       }
     }
 
-    /* 自己的作品：什么都不做，光尘不扣也不转，计数也不加。
+    /* 自己的作品：什么都不做，像素币不扣也不转，计数也不加。
        之前这里是「赞照给」—— 每点一次就 incrementLikes 一次，
        没有去重、没有上限。而 likes 正是每日榜的排序依据，
        于是可以对着自己的画狂点把自己顶到榜首，每天白拿冠军奖。
-       作品上的数字现在表示「收到的光尘」，自己没送就不该计。 */
+       作品上的数字现在表示「收到的像素币」，自己没送就不该计。 */
     if (recipient && recipient === who.uid) {
       const book = await readBook(env.LIGHTFIELD_KV, who.uid)
       const mine = (await readAllHistory(env.LIGHTFIELD_KV)).entries.find((e) => e && e.time === time)
@@ -122,7 +122,7 @@ export async function onRequestPost(context) {
         found: true,
         likes: mine ? Number(mine.likes) || 0 : 0,
         credited: 0,
-        message: '这是你自己的画，不能自己送光尘给自己',
+        message: '这是你自己的画，不能自己送像素币给自己',
         book: publicView(book),
       })
     }
@@ -130,29 +130,29 @@ export async function onRequestPost(context) {
     const r = await giveDust(env.LIGHTFIELD_KV, who.uid, body && body.time, recipient)
     if (!r.ok) {
       const msg =
-        r.reason === 'already' ? '这幅作品已经送过光尘了' :
-        r.reason === 'poor' ? '光尘不够啦，先去签到攒一点' :
+        r.reason === 'already' ? '这幅作品已经送过像素币了' :
+        r.reason === 'poor' ? '像素币不够啦，先去签到攒一点' :
         '作品不存在'
       const book = r.book ? publicView(r.book) : null
       return json({ error: msg, reason: r.reason, book }, 400)
     }
     // 扣分成功才加赞；作品若已不存在，账本已扣但不加分
     const liked = await incrementLikes(env.LIGHTFIELD_KV, body.time)
-    // 光尘真的转到作者账上了，再给他一条通知（自己给自己送在上面已拦）
+    // 像素币真的转到作者账上了，再给他一条通知（自己给自己送在上面已拦）
     if (r.credited > 0 && recipient) {
       const wn = targetWork ? String(targetWork.workName || targetWork.name || '未命名').slice(0, 20) : '你的作品'
       await pushNotify(env.LIGHTFIELD_KV, recipient, {
         type: 'like',
         from: who.uid,
         work: time,
-        text: (who.user.username || '有人') + ' 给你的作品《' + wn + '》送了 1 个光尘 ✨',
+        text: (who.user.username || '有人') + ' 给你的作品《' + wn + '》送了 1 个像素币 ✨',
       })
     }
     return json({
       ok: true,
       found: liked.found,
       likes: liked.likes,
-      // credited 为 1 表示这份光尘已转到作品作者账上
+      // credited 为 1 表示这份像素币已转到作品作者账上
       credited: r.credited || 0,
       book: publicView(r.book),
     })

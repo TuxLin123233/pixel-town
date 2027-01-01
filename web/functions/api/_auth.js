@@ -276,7 +276,7 @@ export function pickToken(request, body) {
 }
 
 /* -------------------- 个人简介 --------------------
-   存在用户记录里，公开可读。修改一次 10 个光尘 ——
+   存在用户记录里，公开可读。修改一次 10 个像素币 ——
    跟头像一个思路：内容写在服务端就该有成本，否则会被灌满广告。
    限 60 字，够写一句自我介绍了。 */
 
@@ -298,7 +298,7 @@ export function sanitizeBio(s) {
 export const GENDERS = ['male', 'female', 'secret']
 export const GENDER_LABEL = { male: '男生', female: '女生', secret: '保密' }
 
-/** 生日当天送多少光尘 */
+/** 生日当天送多少像素币 */
 export const BIRTHDAY_GIFT = 100
 /** 生日一年只能改一次 */
 export const BIRTHDAY_COOLDOWN = 365 * 86400000

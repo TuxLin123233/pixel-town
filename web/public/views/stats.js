@@ -345,9 +345,9 @@ export default {
             </div>
           </div>
 
-          <!-- 小镇冷知识 -->
+          <!-- 站内冷知识 -->
           <div class="stat-card">
-  <div class="stat-title"> 小镇冷知识</div>
+  <div class="stat-title"> 站内冷知识</div>
             <div class="fact-grid">
               <div class="fact-item">
                 <div class="fact-num">{{ stats.totalPixels.toLocaleString() }} <small>格</small></div>

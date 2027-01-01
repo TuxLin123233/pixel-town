@@ -51,6 +51,9 @@ const works = NAMES.map((n, i) => ({
   type: 'pixel',
 }))
 
+const { COMMISSIONS } = await import(path.join(FUNCTIONS, '_commission.js'))
+const { THEME_CATALOG, TOOL_CATALOG } = await import(path.join(FUNCTIONS, 'unlock.js'))
+
 /* ---------- 小屋 ---------- */
 const { FURNITURE, SURFACES, PAL: TPAL, sanitizeItems } = await import(path.join(FUNCTIONS, '_town.js'))
 const { FURNITURE_BASE, THEMES, CAT_NAMES } = await import(path.join(FUNCTIONS, '_townitems.js'))
@@ -164,6 +167,9 @@ function api(u, guest) {
   if (p === '/api/chat') return { ok: true, me: 'u1', list: [], items: [] }
   /* app.js 的登录闸门读的是 d.loggedIn（不是 ok）—— 少了这个字段 mock 会被当成"没登录"，
      每个页面都会被重定向到 /login。 */
+  if (p === '/api/coin') return { ok: true, loggedIn: true, star: 1280, pixel: 36 }
+  if (p === '/api/commission') return { ok: true, loggedIn: true, list: COMMISSIONS, done: [], active: '' }
+  if (p === '/api/unlock') return { ok: true, loggedIn: true, catalog: { themes: THEME_CATALOG, tools: TOOL_CATALOG }, owned: { themes: ['sakura'], tools: [] }, star: 1280, pixel: 36 }
   if (p === '/api/auth') return guest
     ? { ok: true, loggedIn: false, uid: '', username: '' }
     : { ok: true, loggedIn: true, uid: 'u1', username: '我' }

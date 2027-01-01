@@ -2415,25 +2415,58 @@ export default {
           const data = await res.json().catch(() => ({}))
           if (res.ok) {
             if (data.time) addMine(data.time)
-            // 发布有光尘奖励，把「得了几个」和「今天还剩几个额度」一起说清楚，
+            // 发布有像素币奖励，把「得了几个」和「今天还剩几个额度」一起说清楚，
             // 不然用户不知道到底给没给
             let msg = '发布「' + (data.workName || '未命名') + '」成功'
             if (typeof data.dust === 'number') {
               if (data.dust > 0) {
-                msg += '，得到 ' + data.dust + ' 个光尘'
+                msg += '，得到 ' + data.dust + ' 个像素币'
                 if (typeof data.dustCapToday === 'number') {
                   msg += '（今天靠发布已得 ' + data.dustTotalToday + '/' + data.dustCapToday + '）'
                 }
-                // 光尘到账了，让「我的」页的余额和角标跟上
+                // 像素币到账了，让「我的」页的余额和角标跟上
                 try {
                   window.dispatchEvent(new CustomEvent('lw-dust-changed', { detail: null }))
                 } catch (e) {}
               } else if (data.dustCapped) {
-                msg += '。今天靠发布的光尘已经拿满 ' + data.dustCapToday + ' 个了，明天再来～'
+                msg += '。今天靠发布的像素币已经拿满 ' + data.dustCapToday + ' 个了，明天再来～'
               }
             }
             toast(msg)
             fetchRecords()
+            /* 手头有接下的委托：发布成功即交单，服务端发星币 + 像素币 */
+            try {
+              const rawC = localStorage.getItem('lw-comm-active')
+              if (rawC) {
+                const c = JSON.parse(rawC)
+                if (c && c.id) {
+                  const arr = JSON.parse(localStorage.getItem('lw-comm-done') || '[]')
+                  if (!arr.includes(c.id)) arr.push(c.id)
+                  localStorage.setItem('lw-comm-done', JSON.stringify(arr))
+                  localStorage.removeItem('lw-comm-active')
+                  window.dispatchEvent(new CustomEvent('lw-commission-changed'))
+                  const tk = authToken()
+                  if (tk) {
+                    fetch('/api/commission', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk },
+                      body: JSON.stringify({ action: 'deliver', id: c.id }),
+                    })
+                      .then((r) => r.json())
+                      .then((d) => {
+                        if (d && d.ok) {
+                          toast('委托交单了：' + (c.client || '镇民') + ' 给了你 ' + (d.starGain || 0) + ' 星币' + (d.pixelGain ? ' 和 ' + d.pixelGain + ' 像素币' : ''))
+                          window.dispatchEvent(new CustomEvent('lw-wallet-changed'))
+                          window.dispatchEvent(new CustomEvent('lw-dust-changed'))
+                        }
+                      })
+                      .catch(() => {})
+                  } else {
+                    toast('委托「' + (c.client || '镇民') + '」画完了，登录后能领到星币')
+                  }
+                }
+              }
+            } catch (e) {}
             return true
           }
           if (res.status === 429) {

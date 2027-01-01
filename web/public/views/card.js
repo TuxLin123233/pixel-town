@@ -159,7 +159,7 @@ export default {
       ['吸管', '💉'], ['填充', '🪣'], ['直线', '📏'], ['圆规', '⭕'],
       ['图层', '📚'], ['描边', '🖊️'], ['渐变', '🌈'], ['对称', '🪞'],
       ['调色', '🎨'], ['滤镜', '🫧'], ['像素', '🟦'], ['网格', '▦'],
-      ['画框', '🖼️'], ['展厅', '🏛️'], ['点赞', '❤️'], ['光尘', '✨'],
+      ['画框', '🖼️'], ['展厅', '🏛️'], ['点赞', '❤️'], ['像素币', '✨'],
       ['护盾', '🛡️'], ['协作', '🤝'], ['比赛', '🏆'], ['冠军', '👑'],
       ['临摹', '📐'], ['灵感', '💡'], ['魔法', '🪄'], ['火箭', '🚀'],
       ['星尘', '🌟'], ['暴风', '🌪️'],
@@ -343,7 +343,7 @@ export default {
       $('crAgain').onclick = () => startRun()
       $('crSum').innerHTML = sumHtml()
     }
-    function sumHtml() { return '最佳：' + state.best + ' 层 · 共玩 ' + state.plays + ' 局 · 每 2 层结 1 个光尘 · 音效：gamersounds.com' }
+    function sumHtml() { return '最佳：' + state.best + ' 层 · 共玩 ' + state.plays + ' 局 · 每 2 层结 1 个像素币 · 音效：gamersounds.com' }
     function render() {
       const e = state.enemy, p = state.run, t = state.turn
       $('crArena').innerHTML =
@@ -373,7 +373,7 @@ export default {
     } catch (e) {}
     state = { best, plays, run: null, enemy: null, hand: [], discard: [], deck: null, deckNow: [], turn: null }
     $('crSum').innerHTML = sumHtml()
-    $('crArena').innerHTML = '<div class="cr-enemy">10 层小塔，每层一只小妖<br>牌组可三选一扩牌，倒下也有光尘</div><div style="font-size:11px;color:var(--text-faint);margin-top:8px">怪兽是站内自绘的像素图</div><div class="cr-row" style="margin-top:8px"><button class="cr-btn primary" id="crStart">开始一局</button></div>'
+    $('crArena').innerHTML = '<div class="cr-enemy">10 层小塔，每层一只小妖<br>牌组可三选一扩牌，倒下也有像素币</div><div style="font-size:11px;color:var(--text-faint);margin-top:8px">怪兽是站内自绘的像素图</div><div class="cr-row" style="margin-top:8px"><button class="cr-btn primary" id="crStart">开始一局</button></div>'
     $('crStart').onclick = () => startRun()
     const t = token()
     if (t) fetch('/api/towngame', { headers: { Authorization: 'Bearer ' + t } })

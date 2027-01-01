@@ -17,7 +17,7 @@ export const CMT_PAGE = 20
 export const EXTRA_DEFS = [['liked', '我赞过的'], ['mine', '我画的'], ['tagged', '带标签的']]
 
 /** 1 行 */
-export const SORT_DEFS = [['new', '最新'], ['hot', '最热'], ['dust', '最多光尘'], ['big', '大画优先']]
+export const SORT_DEFS = [['new', '最新'], ['hot', '最热'], ['dust', '最多像素币'], ['big', '大画优先']]
 
 /** 1 行 */
 export const RANGE_DEFS = [['', '全部'], ['day', '今天'], ['week', '本周'], ['month', '本月']]

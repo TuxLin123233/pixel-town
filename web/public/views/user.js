@@ -6,7 +6,7 @@ import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 �
 //
 // 数据全部来自三个只读接口：
 //   /api/profile?uid=  头像、简介、公开统计
-//   /api/achieve?uid=  创作天数等公开指标（不给光尘余额）
+//   /api/achieve?uid=  创作天数等公开指标（不给像素币余额）
 //   /api/follow?uid=   关注状态
 //   /api/get?author=   他的作品
 //
@@ -186,7 +186,7 @@ export default {
             '<img alt="' + esc(w.workName || '未命名') + '" data-t="' + t +
             '" src="' + pixelsToURL(w.pixels, w.size === 32 || w.size === 64 ? w.size : 16) + '">' +
             /* 方格上不写字；这个按钮保留原来的 class / data / 事件，
-               只是被 CSS 藏起来。主页的送光尘入口在按钮行里。 */
+               只是被 CSS 藏起来。主页的送像素币入口在按钮行里。 */
             '<button class="u-give' + (gave ? ' on' : '') + (noDust ? ' no-dust' : '') +
             '" type="button" data-give="' + t + '" tabindex="-1" aria-hidden="true"></button>' +
             '</div>'
@@ -208,7 +208,7 @@ export default {
           if (w && window.LWOpenWork) window.LWOpenWork(w)
         })
       })
-      // 方格上藏起来的送光尘按钮（保留原来的行为）
+      // 方格上藏起来的送像素币按钮（保留原来的行为）
       ;[...grid.querySelectorAll('[data-give]')].forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation()
@@ -257,7 +257,7 @@ export default {
 
       if ($('uModBadge')) $('uModBadge').hidden = !profile.isMod
 
-      // 三项数据：作品 / 收到的光尘 / 创作天数
+      // 三项数据：作品 / 收到的像素币 / 创作天数
       $('uStatWorks').textContent = fmt(
         s.works != null ? s.works : (profile.works != null ? profile.works : works.length)
       )
@@ -294,7 +294,7 @@ export default {
 
       /* 按钮行：登录后、不是自己时才出现。
          好友 → 聊天 / 逛他家 / 好友；
-         非好友 → 送光尘 / 逛他家 / 加好友。
+         非好友 → 送像素币 / 逛他家 / 加好友。
          两种情况下都正好三个等宽描边按钮。 */
       const canAct = !isMe && !!t
       const actions = $('uActions')
@@ -302,10 +302,10 @@ export default {
       if (canAct) {
         const givable = works.some((w) => w.fromImage !== true)
         $('uChatBtn').hidden = !f.friend
-        $('uVisitBtn').hidden = false
+        var _vb1 = $('uVisitBtn'); if (_vb1) _vb1.hidden = false
         $('uFollowBtn').hidden = false
         $('uGiveBtn').hidden = f.friend || !givable
-        $('uGiveBtn').textContent = '送光尘'
+        $('uGiveBtn').textContent = '送像素币'
         $('uGiveBtn').classList.remove('done')
         $('uGiveBtn').disabled = false
 
@@ -316,7 +316,7 @@ export default {
       } else {
         $('uGiveBtn').hidden = true
         $('uChatBtn').hidden = true
-        $('uVisitBtn').hidden = true
+        var _vb2 = $('uVisitBtn'); if (_vb2) _vb2.hidden = true
         $('uFollowBtn').hidden = true
       }
 
@@ -333,28 +333,28 @@ export default {
       }
     }
 
-    /* 送光尘。和社区里用的是同一套接口与账本，行为一致：
+    /* 送像素币。和社区里用的是同一套接口与账本，行为一致：
        未登录引导登录、余额不足提示、送过的不给重复送。 */
     async function giveDust(t, btn) {
       if (!window.dust) return
       if (!window.dust.logged()) {
-        showMsg('登录后才能送光尘', true)
+        showMsg('登录后才能送像素币', true)
         setTimeout(() => {
           location.href = '/login?next=' + encodeURIComponent(location.pathname + location.search)
         }, 800)
         return
       }
       if (window.dust.gave(String(t))) {
-        showMsg('你已经送过光尘给这幅画了', true)
+        showMsg('你已经送过像素币给这幅画了', true)
         return
       }
       if (window.dust.balance() < window.dust.cost) {
-        showMsg('光尘不够了，去「我的」签到领一些吧', true)
+        showMsg('像素币不够了，去「我的」签到领一些吧', true)
         return
       }
       const w0 = works.find((x) => (x.time || 0) === Number(t))
       if (w0 && w0.fromImage === true) {
-        showMsg('这幅是用像素相机转出来的照片，不支持收光尘，请给手绘作品送光尘', true)
+        showMsg('这幅是用像素相机转出来的照片，不支持收像素币，请给手绘作品送像素币', true)
         return
       }
       const isAct = btn && btn.id === 'uGiveBtn'
@@ -383,7 +383,7 @@ export default {
         if (window.sfx) window.sfx('coin')
         ok = true
         /* mock / 老接口可能不回 charged；按实际扣费（或固定成本）记一笔，
-           这样按钮行上的「收到的光尘」能立刻涨，不用等下次刷新 */
+           这样按钮行上的「收到的像素币」能立刻涨，不用等下次刷新 */
         const inc = Number(d.charged) || Number(window.dust.cost) || 0
         const w = works.find((x) => (x.time || 0) === Number(t))
         if (w) w.likes = (Number(w.likes) || 0) + inc
@@ -394,14 +394,14 @@ export default {
           profile.received = cur + inc
           $('uStatDust').textContent = fmt(profile.received)
         }
-        showMsg('送出了 ' + (d.charged || window.dust.cost) + ' 个光尘　余额 ' + window.dust.balance())
+        showMsg('送出了 ' + (d.charged || window.dust.cost) + ' 个像素币　余额 ' + window.dust.balance())
       } catch (e) {
         showMsg('赠送失败：' + ((e && e.message) || '网络错误'), true)
       } finally {
         if (btn) {
           btn.disabled = false
           if (isAct) {
-            btn.textContent = ok ? '已送光尘' : '送光尘'
+            btn.textContent = ok ? '已送像素币' : '送像素币'
             btn.classList.toggle('done', ok)
           } else {
             const w = works.find((x) => (x.time || 0) === Number(t))
@@ -532,7 +532,7 @@ export default {
     }
 
     /* 「查看更多」：把藏起来的作品放出来。只是去掉 class，不重新渲染 ——
-       重渲染就得把点击 / 送光尘的事件重绑一遍，容易漏。 */
+       重渲染就得把点击 / 送像素币的事件重绑一遍，容易漏。 */
     const moreBtn = $('uMoreBtn')
     if (moreBtn) {
       moreBtn.addEventListener('click', () => {
@@ -545,14 +545,14 @@ export default {
       })
     }
 
-    // 按钮行：送光尘（给最近一件能收光尘的手绘作品）
+    // 按钮行：送像素币（给最近一件能收像素币的手绘作品）
     const gb = $('uGiveBtn')
     if (gb) {
       gb.addEventListener('click', () => {
         const w = works.find((x) => x.fromImage !== true && !(window.dust && window.dust.gave(String(x.time || 0)))) ||
           works.find((x) => x.fromImage !== true)
         if (!w) {
-          showMsg('这位画师的作品暂时不能收光尘', true)
+          showMsg('这位画师的作品暂时不能收像素币', true)
           return
         }
         giveDust(w.time || 0, gb)

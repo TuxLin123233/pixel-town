@@ -235,7 +235,7 @@ export default {
     /* ---------- 客人是**真实的小镇住户** ----------
        原来是 5 个随机 NPC，做完就完了，谁也不知道。
        现在从 /api/town 拿真实名单，做完**真的把菜端过去** ——
-       对方信箱里会多一封带光尘的信。 */
+       对方信箱里会多一封带像素币的信。 */
     let residents = [] // [{uid,name}]
     let customers = [] // 这一轮要招待的 5 位真实镇民
     let myUid = ''
@@ -439,7 +439,7 @@ export default {
           log(ok ? '装盘好看到流泪！' : '摆歪了…')
           if (full) satisfied++
           try { window.sfx && window.sfx(full ? 'win' : 'fail') } catch (e) {}
-          /* 就算摆歪了也端过去（对方少拿一个光尘）——
+          /* 就算摆歪了也端过去（对方少拿一个像素币）——
              「做得好才送得出去」会让失败的这一轮完全白做，太打击人。 */
           const target2 = customers[customer - 1]
           if (!target2) return customerInfo(full, null)
@@ -458,7 +458,7 @@ export default {
       } else if (res.ok) {
         line =
   '<div class="hp-log"> 端到「' + esc(res.name) + '」门口了<br>' +
-          '他收到 <b>' + res.got.toThem + '</b> 个光尘，你也拿到 <b>' + res.got.toMe + '</b> 个</div>'
+          '他收到 <b>' + res.got.toThem + '</b> 个像素币，你也拿到 <b>' + res.got.toMe + '</b> 个</div>'
       } else {
         line = '<div class="hp-log">这道没能端出去：' + esc(res.error || '再试试') + '</div>'
       }
@@ -486,7 +486,7 @@ export default {
     $('hpArena').innerHTML =
       '<b style="color:var(--text)">给镇上的邻居做饭</b><br>' +
       '<span style="font-size:12px;color:var(--text-muted)">一轮五位客人，都是<b>真住在小镇的人</b>。<br>' +
-      '做好了菜会真的端到他门口，他的信箱里会多一封带光尘的信。</span><br>' +
+      '做好了菜会真的端到他门口，他的信箱里会多一封带像素币的信。</span><br>' +
       '<span style="font-size:11px;color:var(--text-faint)">餐品是站内自绘的像素图</span><br>' +
       '<button class="hp-btn primary" id="hpStart" style="margin-top:8px" disabled>正在看镇上都有谁…</button>'
     $('hpStart').onclick = () => { customer = 0; satisfied = 0; nextCustomer() }

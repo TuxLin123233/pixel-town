@@ -6,7 +6,7 @@ import { checkOrigin } from './_origin.js'
 //   POST {action:'del', id}              删除自己的评论（作者或作品作者）
 //   POST {action:'delwork', work}        作品没了时连带清评论（由 set.js 调用）
 //
-// 评论必须登录（和送光尘、发布一样：会消耗别人权益的互动都要有身份）。
+// 评论必须登录（和送像素币、发布一样：会消耗别人权益的互动都要有身份）。
 // 文本走和发布作品同一套敏感词过滤，但只提示、不静默丢弃。
 import { readActiveUser, readUser, BANNED_ERROR } from './_auth.js'
 import { hitWords } from './_lexicon.js'

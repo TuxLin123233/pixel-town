@@ -118,7 +118,7 @@ export async function recentHistory(
    同时把作品本身一起返回 —— 调用方要是拿这个 index 去
    readAllHistory() 的结果里反查，一定会取错：
    那个数组是从最老往后数的，方向正好相反
-   （「送过光尘的」列表因此显示成别的作品，就是这么来的）。 */
+   （「送过像素币的」列表因此显示成别的作品，就是这么来的）。 */
 export async function findIndexByTime(kv, time) {
   const meta = await ensureIndexed(kv)
   let idx = 0

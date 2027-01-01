@@ -1,4 +1,4 @@
-// 排名奖励：每日挑战榜 + 每周主题赛，发的是光尘
+// 排名奖励：每日挑战榜 + 每周主题赛，发的是像素币
 //
 // 为什么用「惰性结算」而不是定时任务：
 //   Cloudflare Pages Functions 没有 cron，而等到新一期开始时再结算上一期，
@@ -8,7 +8,7 @@
 // 为什么必须幂等：
 //   结算可能被触发很多次（每次刷榜都会检查）。用
 //   rwd:<kind>:<period>:<uid> 标记「这个用户在这一期领过」，
-//   保证光尘只发一次。已发的记录同时留档，便于对账。
+//   保证像素币只发一次。已发的记录同时留档，便于对账。
 //
 // 只发给有账号的作品（ownerUser）：认领码时代的老作品没有账号可入账，
 // 不能凭空建账本发币，那等于无中生有。
@@ -106,14 +106,14 @@ export async function settle(kv, kind, period, table, ranked) {
     await deliver(kv, uid, {
       id: 'reward-' + k + '-' + period + '-' + uid,
       claimId: 'reward-' + k + '-' + period,
-      // 光尘已直接入账，这封信只是通知，不再挂附件
+      // 像素币已直接入账，这封信只是通知，不再挂附件
       kind: 'text',
       icon: kind === 'daily' ? '🏅' : '🏆',
-      title: r.label + '！奖励 ' + r.dust + ' 个光尘',
+      title: r.label + '！奖励 ' + r.dust + ' 个像素币',
       body:
         (kind === 'daily' ? '每日挑战榜' : '每周主题赛') +
         '（' + period + '）第 ' + rank + ' 名，' +
-        r.dust + ' 个光尘已经放进你的账本。',
+        r.dust + ' 个像素币已经放进你的账本。',
       dust: 0, // 已直接入账，信件不再重复发附件
     })
 

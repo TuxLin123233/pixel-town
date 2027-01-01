@@ -8,6 +8,8 @@ const { createRouter, createWebHistory } = window.VueRouter
 // 视图懒加载工厂：首次访问时才下载对应视图代码
 const views = {
   paint: () => import('./views/paint.js'),
+  commission: () => import('./views/commission.js'),
+  workshop: () => import('./views/workshop.js'),
   gallery: () => import('./views/gallery.js'),
   settings: () => import('./views/settings.js'),
   changelog: () => import('./views/changelog.js'),
@@ -58,6 +60,7 @@ function loadScript(src) {
 const VIEW_DEPS = {
   gallery: ['/lw-anim.js', '/lw-fx.js', '/lw-deco.js'],
   mine: ['/lw-anim.js', '/lw-fx.js', '/lw-deco.js'],
+  workshop: ['/lw-anim.js', '/lw-fx.js', '/lw-deco.js'],
   achieve: ['/lw-anim.js', '/lw-fx.js'],
   paint: ['/omggif.js'],   // 导出 GIF 要用，画板挂载前备好，避免点了才报错
   settings: ['/lw-deco.js'],
@@ -187,7 +190,7 @@ function withAutoCleanup(comp) {
    有未完成的草稿 → 直接回画板接着画；
    否则按设置里选的启动页（画板/社区/我的/设置）。
    必须用函数式 redirect：写成静态 redirect 的话会在守卫之前就被解析掉。 */
-const ENTRANCE_PATHS = ['/paint', '/gallery', '/mine', '/settings']
+const ENTRANCE_PATHS = ['/paint', '/gallery', '/commission', '/workshop']
 function resolveEntrance() {
   let target = '/paint'
   try {
@@ -209,13 +212,18 @@ function resolveEntrance() {
 const routes = [
   { path: '/', redirect: resolveEntrance },
   { path: '/paint', component: () => loadView('paint') },
+  { path: '/commission', component: () => loadView('commission') },
   { path: '/gallery', component: () => loadView('gallery') },
-  { path: '/mine', component: () => loadView('mine') },
-  { path: '/stats', component: () => loadView('stats') },
-  // 「我的」的两个过滤页：只显示自己的东西，不混进社区
+  { path: '/workshop', component: () => loadView('workshop') },
+  // 旧路径兼容：/mine 系列重定向到工坊
+  { path: '/mine', redirect: '/workshop' },
+  { path: '/workshop/works', component: () => loadView('workshop') },
+  { path: '/workshop/gifted', component: () => loadView('workshop') },
+  { path: '/workshop/fav', component: () => loadView('workshop') },
   { path: '/mine/works', component: () => loadView('mine') },
   { path: '/mine/gifted', component: () => loadView('mine') },
   { path: '/mine/fav', component: () => loadView('mine') },
+  { path: '/stats', component: () => loadView('stats') },
   // 登录 / 注册（独立页面，不占底部导航位）
   { path: '/login', component: () => loadView('login') },
   { path: '/mail', component: () => loadView('mail') },
@@ -226,13 +234,6 @@ const routes = [
   { path: '/rank', component: () => loadView('rank') },
   { path: '/u', component: () => loadView('user') },
   { path: '/chat', component: () => loadView('chat') },
-  // 小镇地图 / 个人小屋（小屋是二级页，导航会自动收起来）
-  { path: '/town', component: () => loadView('town') },
-  { path: '/town/home', component: () => loadView('town') },
-  // 家具商店：二级页，导航会自动收起来
-  { path: '/town/bag', component: () => loadView('bag') },
-  { path: '/town/card', component: () => loadView('card') },
-  { path: '/town/hotpot', component: () => loadView('hotpot') },
   { path: '/avatar', component: () => loadView('avatar') },
   { path: '/intro', component: () => loadView('intro') },
   { path: '/settings', component: () => loadView('settings') },
@@ -255,10 +256,10 @@ const router = createRouter({
 /* ---------- 登录闸门 ----------
    没有登录凭证、或凭证已经过期时，直接把人送到 /login（登录 / 注册都在那一页）。
    公开页例外：条款、版权这些没人能看；画板 / 社区 / 数据 / 画师主页让游客直接进，
-   先看先画，只有发布、送光尘、评论、收藏这些写操作才要求登录（各视图自己拦）。
+   先看先画，只有发布、送像素币、评论、收藏这些写操作才要求登录（各视图自己拦）。
    凭证校验结果在内存里缓存 60 秒，避免每切一次页面都打一次 /api/auth；
    切回标签页时清掉缓存，重新确认一次。 */
-const PUBLIC_PATHS = ['/login', '/terms', '/copyright', '/faq', '/changelog', '/paint', '/gallery', '/stats', '/u']
+const PUBLIC_PATHS = ['/login', '/terms', '/copyright', '/faq', '/changelog', '/paint', '/gallery', '/commission', '/stats', '/u']
 const TOKEN_KEY = 'lw-token'
 const USER_KEY = 'lw-user'
 
@@ -377,24 +378,22 @@ router.afterEach((to) => {
 /* 尾部导航只放「一级页面」。
    设置不再占导航位了 —— 它是配置项，不是常去的地方，
    入口挪进「我的」页，把第四个位置让给更值得点开的板块。 */
-/* 底部导航。ico 里写 emoji 是给「像素图标没加载出来」时的兜底，
-   px 是自绘像素图标的名字 —— 站本身就是像素画站，导航用像素图标更合身，
-   而且 emoji 在各平台长得不一样、还动不了。 */
-/* 底部导航图标（Pixelarticons，单色 currentColor） */
-const NAV_SVG = {
-  brush: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/> <path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/> </svg>',
-  image: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zm-4 8h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2zm-8 0h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2z"/> <path d="M20 16h2v2h-2zM8 16h2v2H8zm-2 2h2v2H6zM8 6h2v2H8zM6 8h2v2H6zm2 2h2v2H8zm2-2h2v2h-2z"/> </svg>',
-  home: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 20h16v2H4zm16-10h2v10h-2zM2 10h2v10H2zm2-2h2v2H4zm2-2h2v2H6zm2-2h2v2H8zm2-2h4v2h-4zm4 2h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2zM8 14h2v6H8zm2-2h4v2h-4zm4 2h2v6h-2z"/> </svg>',
-  chart: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM7 11h2v6H7zm4-4h2v10h-2zm4 6h2v4h-2z"/> </svg>',
-  user: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M9 2h6v2H9zm0 8h6v2H9zm6-6h2v6h-2zM7 4h2v6H7zM4 18h2v4H4zm14 0h2v4h-2zM8 14h8v2H8zm-2 2h2v2H6zm10 0h2v2h-2z"/> </svg>',
+/* 游戏化外壳：顶部驻站工牌 + 底部四扇舱门（画室 / 委托 / 展厅 / 工坊）。
+   设计稿见 web/tools/design-language/mocks/nav-game.html，规范见 DESIGN.md。 */
+const NAV_ICO = {
+  studio: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M1 1h10v1h-10zM1 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM4 4h3v1h-3zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM6 6h2v1h-2zM10 6h1v1h-1zM1 7h1v1h-1zM5 7h4v1h-4zM10 7h1v1h-1zM1 8h10v1h-10zM5 9h2v1h-2zM4 10h4v1h-4zM2 11h2v1h-2zM5 11h2v1h-2zM8 11h2v1h-2z"/></svg>',
+  orders: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h6v1h-6zM2 1h1v1h-1zM9 1h1v1h-1zM2 2h1v1h-1zM4 2h4v1h-4zM9 2h1v1h-1zM2 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM4 4h4v1h-4zM9 4h1v1h-1zM2 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM9 6h1v1h-1zM2 7h1v1h-1zM9 7h1v1h-1zM2 8h1v1h-1zM5 8h3v1h-3zM9 8h1v1h-1zM2 9h1v1h-1zM9 9h1v1h-1zM2 10h8v1h-8z"/></svg>',
+  gallery: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h2v1h-2zM5 1h2v1h-2zM1 2h10v1h-10zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM1 8h1v1h-1zM5 8h5v1h-5zM11 8h1v1h-1zM1 9h10v1h-10z"/></svg>',
+  workshop: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M9 0h3v1h-3zM8 1h4v1h-4zM7 2h2v1h-2zM10 2h2v1h-2zM6 3h2v1h-2zM10 3h2v1h-2zM5 4h2v1h-2zM9 4h2v1h-2zM4 5h2v1h-2zM8 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM2 7h2v1h-2zM6 7h2v1h-2zM1 8h2v1h-2zM5 8h2v1h-2zM1 9h1v1h-1zM4 9h2v1h-2zM2 10h3v1h-3zM1 11h3v1h-3z"/></svg>',
+  coin: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h4v1h-4zM1 1h6v1h-6zM0 2h8v1h-8zM0 3h2v1h-2zM6 3h2v1h-2zM0 4h2v1h-2zM6 4h2v1h-2zM0 5h8v1h-8zM1 6h6v1h-6zM2 7h4v1h-4z"/></svg>',
+  gem: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h2v1h-2zM2 1h4v1h-4zM1 2h6v1h-6zM0 3h8v1h-8zM1 4h6v1h-6zM2 5h4v1h-4zM3 6h2v1h-2z"/></svg>',
 }
 
 const NAV_ITEMS = [
-  { path: '/paint', svg: NAV_SVG.brush, name: '画板' },
-  { path: '/gallery', svg: NAV_SVG.image, name: '社区' },
-  { path: '/town', svg: NAV_SVG.home, name: '小镇' },
-  { path: '/stats', svg: NAV_SVG.chart, name: '数据' },
-  { path: '/mine', svg: NAV_SVG.user, name: '我的' },
+  { path: '/paint', svg: NAV_ICO.studio, name: '画室', en: 'STUDIO' },
+  { path: '/commission', svg: NAV_ICO.orders, name: '委托', en: 'ORDERS' },
+  { path: '/gallery', svg: NAV_ICO.gallery, name: '展厅', en: 'GALLERY' },
+  { path: '/workshop', svg: NAV_ICO.workshop, name: '工坊', en: 'WORKSHOP' },
 ]
 function readLS(k, d) {
   try {
@@ -404,72 +403,150 @@ function readLS(k, d) {
     return d
   }
 }
-/** 按本机保存的顺序返回导航项；缺失的自动补到末尾 */
 function navOrder() {
-  let order = readLS('lw-nav-order', '')
-    .split(',')
-    .filter((x) => NAV_ITEMS.some((i) => i.path === x))
-  NAV_ITEMS.forEach((i) => {
-    if (!order.includes(i.path)) order.push(i.path)
-  })
-  return order.map((p) => NAV_ITEMS.find((i) => i.path === p)).filter(Boolean)
+  return NAV_ITEMS
 }
-function applyNavPosition() {
-  const pos = readLS('lw-nav-pos', 'bottom') === 'top' ? 'top' : 'bottom'
-  document.documentElement.setAttribute('data-nav-pos', pos)
+function applyNavPosition() {}
+
+/* 只在四个一级舱室显示工牌与舱门；其余页面都是二级页，左上角有返回。 */
+const NAV_PAGES = ['/paint', '/commission', '/gallery', '/workshop', '/mine', '/mine/works', '/mine/gifted', '/mine/fav', '/workshop/works', '/workshop/gifted', '/workshop/fav']
+function normPath(path) {
+  if (!path) return ''
+  if (path === '/mine' || path.indexOf('/mine/') === 0) return path.replace('/mine', '/workshop')
+  return path
 }
-
-/* 底部导航只在下面这几个「一级页面」出现。
-   其余都是二级页 —— 信箱、好友、排行、日任务、成就、用户主页、头像、
-   简介、更新日志、条款、常见问题…… 它们左上角本来就有返回按钮，
-   再挂一条导航栏既占屏幕又容易点错。
-   和好友聊天时（/chat?to=xxx）也在这个名单之外，所以一并隐掉了 ——
-   不然键盘弹起来时导航栏会压在输入框上。 */
-const NAV_PAGES = ['/paint', '/gallery', '/town', '/stats', '/mine']
-
 function hideNav(route) {
   if (!route) return false
-  return NAV_PAGES.indexOf(route.path) < 0
+  return NAV_PAGES.indexOf(normPath(route.path)) < 0
+}
+
+/* 工牌头像：按用户名哈希生成一张 8×8 的对称像素脸 */
+function drawCrewAvatar(canvas, name) {
+  if (!canvas || !canvas.getContext) return
+  let h = 2166136261
+  for (let i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0 }
+  const picks = [['#1f1c17', '#f0c9a0', '#c0563f'], ['#3b2a1e', '#e8d3b5', '#2e7d4f'], ['#1d3350', '#f2d3b3', '#d9901a'], ['#5a3b2e', '#f5dcc0', '#8b72d8']]
+  const pal = picks[h % picks.length]
+  const bg = '#2b3350'
+  canvas.width = 8; canvas.height = 8
+  const ctx = canvas.getContext('2d')
+  const R = (x, y, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1) }
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) R(x, y, bg)
+  // 头发 + 脸 + 眼睛 + 围巾，左右对称，按哈希改一两个像素
+  const hair = pal[0], skin = pal[1], scarf = pal[2]
+  for (let y = 1; y <= 2; y++) for (let x = 1; x <= 6; x++) R(x, y, hair)
+  for (let y = 3; y <= 5; y++) for (let x = 2; x <= 5; x++) R(x, y, skin)
+  R(2, 4, '#1f1c17'); R(5, 4, '#1f1c17')
+  for (let x = 1; x <= 6; x++) R(x, 6, scarf)
+  for (let x = 2; x <= 5; x++) R(x, 7, scarf)
+  if (h & 1) R(1, 1, hair)
+  if (h & 2) R(6, 2, hair)
 }
 
 const App = {
   data() {
     return {
       navItems: navOrder(),
-      showNav: !hideNav(this.$route),
-      // 导航图标尺寸。小屏用小一号，免得挤掉文字
-      pxIconSize: (typeof window !== 'undefined' && window.innerWidth < 360) ? 20 : 22,
+      showShell: !hideNav(this.$route),
+      userName: '访客',
+      lv: 1,
+      rankName: '见习画师',
+      star: 0,
+      pixel: 0,
+      hasAuth: false,
+      lampPct: 0,
+      icoCoin: NAV_ICO.coin,
+      icoGem: NAV_ICO.gem,
     }
+  },
+  computed: {
+    starText() { return this.hasAuth ? Number(this.star).toLocaleString('en-US') : '—' },
+    pixelText() { return this.hasAuth ? String(this.pixel) : '—' },
+    lampSegs() { return Math.round(this.lampPct / 10) },
+    stars() {
+      const n = Math.min(3, Math.max(1, Math.floor(this.lv / 2)))
+      return '★★★☆☆☆'.slice(0, n) + '☆☆☆'.slice(0, 3 - n)
+    },
   },
   watch: {
     $route(to) {
-      this.showNav = !hideNav(to)
+      this.showShell = !hideNav(to)
+      if (this.showShell) this.refreshCrew()
     },
+  },
+  methods: {
+    isActive(it) {
+      return normPath(this.$route.path).indexOf(it.path) === 0
+    },
+    readLamp() {
+      try {
+        const done = JSON.parse(localStorage.getItem('lw-comm-done') || '[]')
+        this.lampPct = Math.min(100, Array.isArray(done) ? done.length * 10 : 0)
+      } catch (e) { this.lampPct = 0 }
+    },
+    refreshCrew() {
+      const n = readLS('lw-user', '')
+      this.userName = n || '访客'
+      this.hasAuth = !!authToken()
+      const canvas = document.getElementById('crewAvCanvas')
+      drawCrewAvatar(canvas, this.userName)
+      this.readLamp()
+      if (!this.hasAuth) { this.star = 0; this.pixel = 0; return }
+      fetch('/api/coin', { headers: { Authorization: 'Bearer ' + authToken() }, cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (!d) return
+          if (d.loggedIn === false) return
+          if (typeof d.star === 'number') this.star = d.star
+          if (typeof d.pixel === 'number') this.pixel = d.pixel
+        })
+        .catch(() => {})
+    },
+    refreshLamp() { this.readLamp() },
   },
   mounted() {
     applyNavPosition()
-    // 设置页改完顺序/位置后调用即可立刻生效
-    window.setNavOrder = () => {
-      this.navItems = navOrder()
-    }
+    window.setNavOrder = () => { this.navItems = navOrder() }
     window.setNavPosition = applyNavPosition
-    // 导航栏样式：设置页切换时直接改根元素属性即可
-    window.setNavStyle = (v) => {
-      if (v === 'glass' || !v) document.documentElement.removeAttribute('data-nav-style')
-      else document.documentElement.setAttribute('data-nav-style', v)
-    }
+    window.setNavStyle = () => {}
+    this.refreshCrew()
+    const self = this
+    ;['lw-dust-changed', 'lw-wallet-changed', 'lw-auth-changed'].forEach((ev) => {
+      window.addEventListener(ev, function () { self.refreshCrew() })
+    })
+    window.addEventListener('lw-commission-changed', function () { self.readLamp() })
   },
   template: `
-    <div id="siteRoot">
-      <router-view :key="$route.fullPath" />
+    <div id="appShell">
+      <header class="crewbar" id="crewbar" v-show="showShell">
+        <div class="crew-main">
+          <div class="crew-avatar"><canvas id="crewAvCanvas" width="8" height="8"></canvas></div>
+          <div class="crew-who">
+            <div class="crew-name">{{ userName }} <span class="crew-lv">Lv.{{ lv }}</span></div>
+            <div class="crew-rank"><span class="stars">{{ stars }}</span> {{ rankName }} · 拾光号</div>
+          </div>
+          <div class="purse">
+            <span class="purse-chip" title="星币"><span class="pc-ico" v-html="icoCoin"></span><b>{{ starText }}</b></span>
+            <span class="purse-chip" title="像素币"><span class="pc-ico" v-html="icoGem"></span><b>{{ pixelText }}</b></span>
+          </div>
+        </div>
+        <div class="lamp-row">
+          <span class="lamp-lbl">主灯</span>
+          <span class="lamp-segs"><i v-for="n in 10" :key="n" :class="{ on: n <= lampSegs }"></i></span>
+          <span class="lamp-pct">{{ lampPct }}%</span>
+        </div>
+      </header>
+      <div id="siteRoot">
+        <router-view :key="$route.fullPath" />
+      </div>
+      <nav class="dock" id="appNav" v-show="showShell" aria-label="主导航">
+        <router-link v-for="it in navItems" :key="it.path" :to="it.path" class="dock-item" :class="{ on: isActive(it) }">
+          <span class="ico-wrap" v-html="it.svg" aria-hidden="true"></span>
+          <span class="lab">{{ it.name }}</span>
+          <span class="en">{{ it.en }}</span>
+        </router-link>
+      </nav>
     </div>
-    <nav class="bottom-nav" id="appNav" v-show="showNav">
-      <router-link v-for="it in navItems" :key="it.path" :to="it.path">
-        <span class="nav-icon nav-px" v-html="it.svg" aria-hidden="true"
-              :style="{ width: pxIconSize + 'px', height: pxIconSize + 'px' }"></span>
-        {{ it.name }}
-      </router-link>
-    </nav>
   `,
 }
 
@@ -487,6 +564,21 @@ document.addEventListener('pointerdown', (e) => {
 // 暴露给视图用：视图里有些入口是 JS 动态挂的，没法直接写 <router-link>，
 // 让它们能走 SPA 路由跳转，而不是 location.href 整页刷新
 window.__lwRouter = router
+
+/* 涂装解锁：供设置页判断某个主题是否还没解锁（价格与 /api/unlock 一致；已解锁列表由工坊同步到本地缓存） */
+window.LWThemePrice = {
+  sakura: { star: 200 }, sea: { star: 200 }, mint: { star: 240 }, sunset: { star: 280 },
+  milktea: { star: 280 }, lavender: { star: 320 }, matcha: { star: 360 }, oat: { star: 400 },
+  peach: { pixel: 4 }, mist: { pixel: 4 }, sepia: { pixel: 6 },
+  midnight: { pixel: 4 }, 'ocean-night': { pixel: 6 }, ink: { pixel: 6 },
+  'rose-night': { pixel: 8 }, 'forest-night': { pixel: 8 }, 'night-flight': { pixel: 10 }, charcoal: { pixel: 10 },
+}
+window.LWThemeLocked = function (id) {
+  if (!window.LWThemePrice[id]) return false
+  let owned = []
+  try { owned = JSON.parse(localStorage.getItem('lw-owned-themes') || '[]') } catch (e) {}
+  return !(Array.isArray(owned) && owned.indexOf(id) >= 0)
+}
 
 createApp(App).use(router).mount('#app')
 

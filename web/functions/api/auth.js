@@ -213,7 +213,7 @@ export async function onRequestPost(context) {
   }
 
   /* ---------------- 个人简介 ---------------- */
-  // 改一次 10 光尘。没有简介时首次填写同样收费，避免「先清空再写」绕过。
+  // 改一次 10 像素币。没有简介时首次填写同样收费，避免「先清空再写」绕过。
   if (action === 'bio') {
     const who = await readToken(env, pickToken(request, body), request.headers.get('authorization'))
     if (!who) return json({ error: '请先登录' }, 401)
@@ -235,7 +235,7 @@ export async function onRequestPost(context) {
     const book = await readBook(kv, who.uid)
     if (book.bal < BIO_COST) {
       return json(
-        { error: `修改简介需要 ${BIO_COST} 个光尘，你只有 ${book.bal} 个`, need: BIO_COST, book: publicView(book) },
+        { error: `修改简介需要 ${BIO_COST} 个像素币，你只有 ${book.bal} 个`, need: BIO_COST, book: publicView(book) },
         400
       )
     }

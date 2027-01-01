@@ -9,7 +9,7 @@
 
 export const galleryTemplate = `<div class="container pl-page">
       <header class="pl-bar">
-        <h1 class="pl-bar-title">社区</h1>
+        <h1 class="pl-bar-title">展厅</h1>
         <div id="count" class="pl-bar-sub">加载中…</div>
         <span class="pl-bar-spacer"></span>
         <router-link class="pl-icon-btn ig-bell" to="/notifications" aria-label="通知">
@@ -96,7 +96,7 @@ export const galleryTemplate = `<div class="container pl-page">
         <div class="daily-top" id="dailyTop"></div>
       </section>
 
-      <section class="contest" id="contestPanel" hidden>
+      <section class="contest" id="contestPanel" hidden style="display:none!important">
         <div class="contest-head">
           <span class="contest-title">本周大赛</span>
           <span class="contest-badge" id="contestBadge">进行中</span>
@@ -111,7 +111,7 @@ export const galleryTemplate = `<div class="container pl-page">
         <div class="contest-top" id="contestTop"></div>
       </section>
 
-      <section class="featured" id="featured" hidden>
+      <section class="featured" id="featured" hidden style="display:none!important">
         <div class="featured-head">
           <span>佳作展示</span>
           <div class="range-tabs" id="rangeTabs">
@@ -120,7 +120,7 @@ export const galleryTemplate = `<div class="container pl-page">
             <button type="button" data-range="week">本周</button>
           </div>
         </div>
-        <div class="featured-sub" id="featuredSub">按收到的光尘排名 Top 5</div>
+        <div class="featured-sub" id="featuredSub">按收到的像素币排名 Top 5</div>
         <div class="featured-row" id="featuredRow"></div>
       </section>
 
@@ -172,7 +172,7 @@ export const galleryTemplate = `<div class="container pl-page">
           <span id="previewTime" class="preview-time"></span>
         </div>
         <div class="preview-like">
-          <button class="like-btn" id="previewLike" type="button" title="送光尘给这幅画">送光尘 <span id="previewLikeCount">0</span></button>
+          <button class="like-btn" id="previewLike" type="button" title="送像素币给这幅画">送像素币 <span id="previewLikeCount">0</span></button>
           <button class="fav-btn" id="previewFav" type="button" title="收藏这幅画">收藏</button>
           <button class="vote-btn" id="previewVoteBtn" type="button" hidden>投一票</button>
           <button class="share-btn" id="previewShare" type="button">复制链接</button>

@@ -190,7 +190,7 @@ export default {
           <img class="al-mark" src="/icons/icon-192.png" alt="像素小镇">
         </div>
         <div class="auth-title" id="authTitle">欢迎回到小镇</div>
-        <div class="auth-sub" id="authSub">登录后，你的画、光尘和连续签到都跟着账号走，换台设备也在</div>
+        <div class="auth-sub" id="authSub">登录后，你的画、像素币和连续签到都跟着账号走，换台设备也在</div>
 
         <div class="auth-tabs">
           <button class="auth-tab on" id="tabLogin" type="button">登录</button>
@@ -213,7 +213,7 @@ export default {
                  autocomplete="new-password" placeholder="再输一次">
         </div>
         <div class="auth-field" id="inviteField" hidden>
-          <label class="auth-label" for="authInvite">邀请码 <span class="auth-label-tip">选填 · 填了立得 20 光尘</span></label>
+          <label class="auth-label" for="authInvite">邀请码 <span class="auth-label-tip">选填 · 填了立得 20 像素币</span></label>
           <input class="auth-input" id="authInvite" type="text" maxlength="7"
                  autocomplete="off" placeholder="好友的邀请码，没有可不填"
                  style="text-transform:uppercase;letter-spacing:2px">
@@ -225,12 +225,12 @@ export default {
         <div class="auth-hint" id="authHint">
           为什么要账号？<br />
           以前每台设备只有一串记不住的乱码，换设备就再也管不了自己发过的作品。<br />
-          换成账号后：作品归属跟着你走，签到和光尘跨设备同步。
+          换成账号后：作品归属跟着你走，签到和像素币跨设备同步。
         </div>
 
         <div class="auth-guest" id="authGuest">
           <router-link to="/paint">先画一幅 →</router-link>
-          <router-link to="/gallery">先逛逛社区 →</router-link>
+          <router-link to="/gallery">先逛逛展厅 →</router-link>
         </div>
       </div>
 
@@ -272,8 +272,8 @@ export default {
       $('inviteField').hidden = !reg
       $('authTitle').textContent = reg ? '创建账号' : '欢迎回到小镇'
       $('authSub').textContent = reg
-        ? '一个用户名一个身份，之后作品与光尘都归它'
-        : '登录后，你的画、光尘和连续签到都跟着账号走，换台设备也在'
+        ? '一个用户名一个身份，之后作品与像素币都归它'
+        : '登录后，你的画、像素币和连续签到都跟着账号走，换台设备也在'
       $('authGo').textContent = reg ? '注册并登录' : '登录'
       $('authPw').setAttribute('autocomplete', reg ? 'new-password' : 'current-password')
       say('')
@@ -284,7 +284,7 @@ export default {
         localStorage.setItem(TOKEN_KEY, token)
         localStorage.setItem(USER_KEY, username)
       } catch (e) {}
-      // 登录后光尘账本从本地切到服务端
+      // 登录后像素币账本从本地切到服务端
       if (window.dust) window.dust.refresh()
     }
     function clearSaved() {
@@ -292,7 +292,7 @@ export default {
         localStorage.removeItem(TOKEN_KEY)
         localStorage.removeItem(USER_KEY)
       } catch (e) {}
-      // 退出后光尘账本切回本地记录
+      // 退出后像素币账本切回本地记录
       if (window.dust) window.dust.refresh()
     }
     function readUser() {
@@ -354,7 +354,7 @@ export default {
         if (window.sfx) window.sfx('ok')
         const note =
           isRegister && r.data.inviteReward > 0
-  ? ' 邀请奖励 ' + r.data.inviteReward + ' 光尘已到账，去发布第一幅作品吧'
+  ? ' 邀请奖励 ' + r.data.inviteReward + ' 像素币已到账，去发布第一幅作品吧'
             : ''
         showLoggedIn(r.data.username || username, note)
         if (nextPath) {

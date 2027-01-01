@@ -1,12 +1,12 @@
-// 光尘账本 —— 由 index.html 的内联 <script> 拆分而来。
+// 像素币账本 —— 由 index.html 的内联 <script> 拆分而来。
 // 内容原样搬移（只去掉了首尾换行）。
 
-      /* ---------- 光尘账本（只走服务端） ----------
-         签到和送光尘都是互动行为，一律要求登录。
+      /* ---------- 像素币账本（只走服务端） ----------
+         签到和送像素币都是互动行为，一律要求登录。
          早期版本未登录时也存在本机记账，那样换个设备就清零，
          改 localStorage 还能凭空造余额，所以本机账本已整体移除。
          DUST_PER_SIGNIN：每次签到赠送的数量
-         DUST_COST：送一次光尘的消耗                    */
+         DUST_COST：送一次像素币的消耗                    */
       ;(function () {
         var KEY_TOKEN = 'lw-token'
         var DUST_PER_SIGNIN = 5
@@ -45,7 +45,7 @@
               listeners[i](server)
             } catch (e) {}
           }
-          /* 余额变了就把页面上显示光尘的地方弹一下。
+          /* 余额变了就把页面上显示像素币的地方弹一下。
              各页面用的类名不统一，所以列一组常见选择器一起找。
              金额没变（比如只是刷新了一次账本）就不弹，免得无意义的动效 */
           var nowBal = server ? server.bal : null
@@ -62,7 +62,7 @@
                 var el = els[ei]
                 if (seen.indexOf(el) >= 0) continue
                 seen.push(el)
-                /* 元素里只有纯数字才滚，带「光尘」这类前缀的只弹不滚
+                /* 元素里只有纯数字才滚，带「像素币」这类前缀的只弹不滚
                    （滚动会把自己写的文字覆盖掉） */
                 var raw = (el.textContent || '').trim()
                 if (/^-?\d+$/.test(raw)) {
@@ -105,7 +105,7 @@
           cost: DUST_COST,
           /* 服务端刚返回了一份新账本，直接喂进来。
              各页面拿到 d.book 后调一下这个，全局账本立刻就是新的。
-             以前有的地方只更新了自己页面里的局部变量（比如改头像扣光尘），
+             以前有的地方只更新了自己页面里的局部变量（比如改头像扣像素币），
              全局账本还是旧值，换个页面看余额就还是老的。 */
           take: function (book) {
             if (book && typeof book.bal === 'number') applyBook(book)
@@ -115,7 +115,7 @@
           isServer: function () {
             return server !== null
           },
-          /* 是否已登录：光尘的一切都以登录为前提 */
+          /* 是否已登录：像素币的一切都以登录为前提 */
           logged: function () {
             return !!token()
           },
@@ -224,7 +224,7 @@
               if (i >= 0) listeners.splice(i, 1)
             }
           },
-          /* 累计收到的光尘（别人送到自己作品上的） */
+          /* 累计收到的像素币（别人送到自己作品上的） */
           received: function () {
             return server ? Number(server.got) || 0 : 0
           },
@@ -248,15 +248,15 @@
           },
         }
         /* 余额被别人改了要立刻跟上。
-           以前只有「派发方」没有「接收方」：领每日任务、送光尘、领附件、
+           以前只有「派发方」没有「接收方」：领每日任务、送像素币、领附件、
            领成就奖励都会派发 lw-dust-changed，有的还带上了服务端返回的新账本，
            但账本模块自己根本没监听，server 一直拿着签到时的旧余额。
            加上切页缓存之后这个陈旧值还会一直留着 —— 领了任务回「我的」页
            数字还是老的。 */
-        /* 账本变化的统一入口：任何会改光尘的操作都该走这里。
+        /* 账本变化的统一入口：任何会改像素币的操作都该走这里。
            带上新账本就直接用（省一次请求），没带就重新拉一次。
            lw-mail-claimed 也接上 —— 领信箱附件走的是那个事件，这边以前没接，
-           于是领完光尘全局账本一直是旧值，余额怎么都不变。 */
+           于是领完像素币全局账本一直是旧值，余额怎么都不变。 */
         function onDustChanged(e) {
           var b = e && e.detail
           // 领附件带过来的是 { dust, title, book }，账本在 book 里
@@ -275,7 +275,7 @@
 
       /* ---------- 成就提示 ----------
          成就要在「做完事之后」就通知，而不是等用户特意去成就页才发现。
-         所以发布作品、送出光尘、签到之后都调 window.achSync()，
+         所以发布作品、送出像素币、签到之后都调 window.achSync()，
          它去服务端重新统计，有新解锁就弹提示。 */
       ;(function () {
         var KEY_TOKEN = 'lw-token'
@@ -344,7 +344,7 @@
               '<div class="lw-ach-t">成就达成</div>' +
               '<div class="lw-ach-n">' + esc(a.name) + '</div>' +
               '<div class="lw-ach-d">' + esc(a.desc || '') + '</div>' +
-              (a.reward ? '<div class="lw-ach-r">+' + a.reward + ' ✨ 光尘</div>' : '') +
+              (a.reward ? '<div class="lw-ach-r">+' + a.reward + ' ✨ 像素币</div>' : '') +
               '</div>'
             host.appendChild(el)
             setTimeout(function () {
@@ -359,7 +359,7 @@
               window.sfx('achieve')
             } catch (e) {}
           }
-          // 奖励光尘已由服务端加到账本上，通知余额刷新
+          // 奖励像素币已由服务端加到账本上，通知余额刷新
           if (reward) window.dispatchEvent(new CustomEvent('lw-dust-changed'))
           window.dispatchEvent(new CustomEvent('lw-achieve-changed', { detail: list }))
         }

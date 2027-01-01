@@ -29,7 +29,7 @@ function norm(e) {
     time: e.time || 0,
     likes: e.likes || 0,
     contestVotes: e.contestVotes || 0,
-    // 前端据此把相机作品的投票/送光尘按钮置灰
+    // 前端据此把相机作品的投票/送像素币按钮置灰
     fromImage: e.fromImage ? true : undefined,
     ownerUser: e.ownerUser || '',
     type: e.type,

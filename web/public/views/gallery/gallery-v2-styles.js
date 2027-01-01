@@ -336,7 +336,7 @@ export const galleryV2Styles = `
         box-sizing: border-box;
       }
 
-      /* 标题行：作品名 + 送光尘 + 评论 */
+      /* 标题行：作品名 + 送像素币 + 评论 */
       .pl-page .pl-masonry .card .card-meta {
         order: 2;
         display: flex;
@@ -374,7 +374,7 @@ export const galleryV2Styles = `
       .pl-page .pl-masonry .card .card-meta .like-btn.liked { color: var(--pl-gold); }
       .pl-page .pl-masonry .card .card-meta .like-btn.no-dust { opacity: 0.45; }
       .pl-page .pl-masonry .card .card-meta .like-btn span { font-family: var(--pl-font-pixel); font-size: var(--pl-fs-px-s); }
-      /* 光尘小图标：跟旧版同一个 mask，颜色跟 currentColor 走（未送灰色 / 已送金色） */
+      /* 像素币小图标：跟旧版同一个 mask，颜色跟 currentColor 走（未送灰色 / 已送金色） */
       .pl-page .pl-masonry .card .card-meta .like-btn::before {
         content: '';
         width: 12px;
@@ -691,7 +691,7 @@ export const galleryV2Styles = `
         font-size: 10px;
         color: var(--pl-text-3);
       }
-      /* 76px 宽放不下 作者 + 尺寸 + 光尘，尺寸省掉（预览里有） */
+      /* 76px 宽放不下 作者 + 尺寸 + 像素币，尺寸省掉（预览里有） */
       .pl-page .f-size { display: none; }
       .pl-page .f-like { flex: none; font-size: 10px; color: var(--pl-gold); }
 

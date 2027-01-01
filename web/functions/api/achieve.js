@@ -51,7 +51,7 @@ export async function onRequestGet(context) {
   const url = new URL(request.url)
   const who = await readActiveUser(env, '', request.headers.get('authorization'))
 
-  /* 看别人的成就墙：只读的公开信息，不给光尘余额和签到状态。
+  /* 看别人的成就墙：只读的公开信息，不给像素币余额和签到状态。
      别人的解锁记录和创作数据都是公开的（作品本身就在社区里），
      但不发奖、不给任何写操作。 */
   const wantUid = (url.searchParams.get('uid') || '').trim()

@@ -7,7 +7,7 @@
 //     表现为「改了但没变化」。代码正确性比离线速度重要。
 //   - 图标、图片：缓存优先（体积大、变动少）
 
-const VERSION = 'lw-v1.26.1'
+const VERSION = 'lw-v1.27.0'
 const SHELL_CACHE = 'lw-shell-' + VERSION
 
 /* 预缓存清单。
@@ -36,6 +36,8 @@ const SHELL = [
   '/lw-sfx.js',
   '/lw-dust.js',
   '/views/paint.js',
+  '/views/commission.js',
+  '/views/workshop.js',
   '/views/paint/paint-styles.js',
   '/views/paint/paint-template.js',
   '/views/paint/paint-constants.js',
@@ -68,6 +70,8 @@ const SHELL = [
   '/views/mine.js',
   '/views/mine/mine-styles.js',
   '/views/mine/mine-template.js',
+  '/views/mine/mine-workshop-styles.js',
+  '/views/mine/workshop-extras.js',
   '/views/user/user-template.js',
   '/views/user/user-styles.js',
   '/views/intro.js',

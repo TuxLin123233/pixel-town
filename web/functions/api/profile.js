@@ -103,7 +103,7 @@ export async function onRequestGet(context) {
     // 生日还有多久能改：只告诉本人
     birthdayLockLeft: isMe ? birthdayLockLeft(user) : 0,
     stats,
-    // 光尘余额与签到属于私密信息，不对外公开；只给「累计收到」这种汇总
+    // 像素币余额与签到属于私密信息，不对外公开；只给「累计收到」这种汇总
     received: Number(book.got) || 0,
   })
 }

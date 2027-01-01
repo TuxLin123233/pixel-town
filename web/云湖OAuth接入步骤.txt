@@ -1,0 +1,160 @@
+云湖 OAuth2 接入步骤（待定稿）
+================================
+
+状态：待确认，暂未改代码
+结论：可以接入。项目是 Cloudflare Pages Functions，能在后端安全保存 client_secret。
+范围：只做“云湖网页授权登录”，不做 APP 授权（第二版还没开放）。
+原则：保留现有用户名/密码登录，云湖只作为多一个登录入口。
+
+
+一、先准备（必须人工完成）
+--------------------------------
+1. 打开云湖 OAuth2 授权机器人：
+   https://yhfx.jwznb.com/share?key=2Zfa8aLUIpQw&ts=1773300327
+   机器人 ID：45781752
+
+2. 建议建两个应用：
+   测试应用：像素小镇测试
+             回调地址 http://127.0.0.1:9000/api/oauth/callback
+   正式应用：像素小镇
+             回调地址 https://light-field.pages.dev/api/oauth/callback
+
+   注意：回调地址是“完整地址精确匹配”。
+   http/https、端口、路径、末尾斜杠、查询参数都不能差。
+   生产必须 https；http 只允许 127.0.0.1、localhost 这类本机地址。
+
+3. 记下两个应用的 client_id 和 client_secret。
+
+
+二、配置密钥
+--------------------------------
+4. Cloudflare 控制台：
+   Pages 项目 → Settings → Environment variables，添加：
+   YH_CLIENT_ID=...
+   YH_CLIENT_SECRET=...
+   YH_REDIRECT_URI=https://light-field.pages.dev/api/oauth/callback
+
+   已有的 AUTH_SECRET 不动。
+
+5. 本地开发新建 web/.dev.vars：
+   AUTH_SECRET=...
+   YH_CLIENT_ID=...
+   YH_CLIENT_SECRET=...
+   YH_REDIRECT_URI=http://127.0.0.1:9000/api/oauth/callback
+
+   同时把 .dev.vars 加进 .gitignore（现在还没加）。
+
+
+三、新增后端文件（3 个）
+--------------------------------
+6. functions/api/_yh.js
+   放公共函数：
+   - 生成 state、code_verifier
+   - 计算 code_challenge = BASE64URL(SHA256(verifier))
+   - 调云湖令牌接口和 userinfo 接口
+   - 需要时加密保存 refresh token
+
+7. functions/api/oauth/start.js
+   GET /api/oauth/start
+   - 生成 state（32 字节随机）和 code_verifier（32 字节随机）
+   - 算 S256 challenge
+   - KV 写入 yh:pending:<state> = { verifier, next }，TTL 600 秒
+   - 302 跳转到：
+     https://oauth2.jwzhd.com/oauth/authorize
+     参数：response_type=code、client_id、redirect_uri、
+           scope=openid profile、state、code_challenge、
+           code_challenge_method=S256
+   - 可带 ?next=/mine，只允许站内路径
+
+8. functions/api/oauth/callback.js
+   GET /api/oauth/callback
+   - 取 query 里的 state、code、error
+   - 先校验 state 在 KV 里存在，不存在直接 400
+   - error=access_denied 时提示“已取消”，不换 token
+   - 用同一个 state 记录里的 verifier 去 POST /oauth/token
+   - 再调 GET /api/userinfo 拿 user_id、nickname、avatar_url
+   - 删除 yh:pending:<state>，防止重复处理
+   - 用 user_id 查 yh:uid:<user_id>：
+     有记录 → 取本地 uid
+     没记录 → 自动建本地账号（见“待定”）
+   - 用现有 issueToken() 发本站令牌
+   - 返回一个极简 HTML：把 token 写进 localStorage 后跳转
+     不要把 token 放 URL query
+
+
+四、KV 键名
+--------------------------------
+yh:pending:<state>   授权中的临时记录，TTL 600 秒
+yh:uid:<云湖user_id>  云湖 user_id 到本站 uid 的映射
+yh:tok:<本站uid>      可选，加密保存 refresh token（v1 可不做）
+
+
+五、前端改动
+--------------------------------
+9. public/views/login.js
+   在现有登录按钮下面加一个“用云湖账号登录”按钮：
+   点击跳转 /api/oauth/start?next=/mine
+   样式沿用 auth-btn，不要改现有 id/class。
+
+10. 可选：在 /terms 加一段说明
+    “选择云湖登录时，会跳转到云湖授权页面”。
+
+
+六、本地测试
+--------------------------------
+11. 启动：
+    npx wrangler pages dev public --port 9000 --kv LIGHTFIELD_KV
+    .dev.vars 会自动读取。
+
+12. 打开：
+    http://127.0.0.1:9000/login
+    点“用云湖账号登录”。
+
+13. 验证清单：
+    - 同意授权：回到本站并已登录
+    - 点拒绝：提示取消，不建号
+    - 手动改 state：返回 400
+    - 同一个 code 用第二次：失败
+    - 回调地址未登记：授权页报错，不跳回
+
+
+七、待你确认（定了再写代码）
+--------------------------------
+A. 首次云湖登录怎么建本站账号？
+   方案一（推荐 v1）：自动建号
+   用户名 = yh_ + user_id 前 8 位
+   昵称、头像存 user.yhNickname / user.yhAvatar，只做展示
+   好处：不用多做一个页面，先跑通流程
+
+   方案二：绑定已有账号
+   用户先用用户名密码登录，再去设置页点“绑定云湖”
+   好处：不产生新账号；坏处：新用户不能直接用云湖登录
+
+B. 要不要保存 refresh token？
+   v1 建议不保存：登录只取一次用户信息，过期就重新授权
+   以后要长期同步头像/昵称时，再用 AES-GCM 加密存 KV
+
+C. 生产域名是不是 light-field.pages.dev？
+   如果换成自定义域名，第 2、4 步的回调地址要一起改。
+
+
+八、注意事项
+--------------------------------
+- client_secret、access_token、refresh_token 只放后端，不进前端、不进日志。
+- 授权码 10 分钟内有效且只能换一次，收到就换。
+- 账号关联只认 user_id，昵称和头像会变，不能当主键。
+- 云湖是第三方服务，它挂了登录入口也会挂，所以别删用户名密码登录。
+- 第一版用户必须有云湖账号，且要先在云湖网页登录邮箱密码。
+
+
+九、涉及文件汇总
+--------------------------------
+新增：
+  functions/api/_yh.js
+  functions/api/oauth/start.js
+  functions/api/oauth/callback.js
+
+小改：
+  public/views/login.js   只加一个按钮
+  .gitignore              加 .dev.vars
+  public/views/terms.js   可选，加授权说明

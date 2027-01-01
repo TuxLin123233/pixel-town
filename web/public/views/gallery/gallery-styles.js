@@ -729,7 +729,7 @@ export const galleryStyles = `      /* hidden 属性兜底：避免类选择器�
 
       .like-btn:active { transform: scale(0.9); }
       .like-btn.liked { background: var(--like); color: #fff; border-color: var(--like); }
-      /* 相机作品不能收光尘/投票：置灰但仍可读，不能完全藏起来让人以为没人送过 */
+      /* 相机作品不能收像素币/投票：置灰但仍可读，不能完全藏起来让人以为没人送过 */
       .like-btn.no-dust, .like-btn.no-dust.liked,
       .vote-btn.no-vote, .vote-btn.no-vote.voted {
         opacity: 0.42; cursor: not-allowed; filter: grayscale(1);
@@ -1767,7 +1767,7 @@ export const galleryStyles = `      /* hidden 属性兜底：避免类选择器�
       /* ============ 详情页操作条：统一网格 ============
          原来 6 个按钮挤成一条：高度 24px、每个底色还不一样（红/蓝/透明），
          手机上换行后参差不齐。改成 4 列网格：
-         送光尘 / 收藏 各占两格（主操作），分享 / 投票 / 调色板 / 卡片 各占一格，
+         送像素币 / 收藏 各占两格（主操作），分享 / 投票 / 调色板 / 卡片 各占一格，
          举报单独占一行做次要操作。 */
       .preview-like {
         display: grid;
@@ -1816,7 +1816,7 @@ export const galleryStyles = `      /* hidden 属性兜底：避免类选择器�
 
       /* ============ 社区：单列大图流（Feed） ============
          页面观感参考「一屏一张、图大、装饰少」的信息流，但颜色和图标全部走站内令牌：
-         作者行用站内头像 + 名字，点赞位是「送光尘」。
+         作者行用站内头像 + 名字，点赞位是「送像素币」。
          appendCards 的 DOM 顺序是：图 → 色板 → 操作行 → 作者行 → 查看评论 → 标签，
          这里用 flex order 重排成：作者 → 图 → 色板 → 操作行 → 查看评论 → 标签。 */
       .gallery-grid {
@@ -1888,7 +1888,7 @@ export const galleryStyles = `      /* hidden 属性兜底：避免类选择器�
         border-radius: 0;
         display: block;
       }
-      /* 操作行：作品名（左）+ 送光尘 + 评论（右） */
+      /* 操作行：作品名（左）+ 送像素币 + 评论（右） */
       .gallery-grid .card .card-meta {
         order: 4;
         display: flex;
@@ -1988,7 +1988,7 @@ export const galleryStyles = `      /* hidden 属性兜底：避免类选择器�
         color: var(--like);
         font-size: 12.5px; font-weight: 700; line-height: 1;
       }
-      /* feed 里的送光尘没有内联图标，用 mask 补一个像素光尘，
+      /* feed 里的送像素币没有内联图标，用 mask 补一个像素像素币，
          颜色跟着 currentColor 走（已送 / 置灰都能自动变色） */
       .gallery-grid .card .like-btn::before {
         content: '';

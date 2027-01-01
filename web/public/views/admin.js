@@ -615,7 +615,7 @@ export default {
         btn.textContent = u.banned ? '解封该账号' : '封禁该账号'
         btn.addEventListener('click', async () => {
           const act = u.banned ? 'unban' : 'ban'
-          if (act === 'ban' && !(await lwConfirm('确定封禁「' + u.username + '」吗？\n\n对方将无法签到、送光尘和发布作品，直到解封。', { danger: true }))) return
+          if (act === 'ban' && !(await lwConfirm('确定封禁「' + u.username + '」吗？\n\n对方将无法签到、送像素币和发布作品，直到解封。', { danger: true }))) return
           btn.disabled = true
           try {
             const res = await fetch('/api/ban', {
@@ -765,7 +765,7 @@ export default {
         }
       }
 
-      /* ---------- 赠送光尘 ---------- */
+      /* ---------- 赠送像素币 ---------- */
       const grantBtn = document.getElementById('grantBtn')
       const grantName = document.getElementById('grantName')
       const grantAmt = document.getElementById('grantAmt')
@@ -787,8 +787,8 @@ export default {
             toast('数量要是非 0 的整数，正数增加、负数扣减')
             return
           }
-          if (amt > 0 && !(await lwConfirm('确定给「' + name + '」赠送 ' + amt + ' 个光尘吗？'))) return
-          if (amt < 0 && !(await lwConfirm('确定从「' + name + '」扣掉 ' + (-amt) + ' 个光尘吗？'))) return
+          if (amt > 0 && !(await lwConfirm('确定给「' + name + '」赠送 ' + amt + ' 个像素币吗？'))) return
+          if (amt < 0 && !(await lwConfirm('确定从「' + name + '」扣掉 ' + (-amt) + ' 个像素币吗？'))) return
           grantBtn.disabled = true
           const old = grantBtn.textContent
           grantBtn.textContent = '处理中'
@@ -804,11 +804,11 @@ export default {
               return
             }
             grantOut.textContent =
-  ' ' + d.user.username + '（' + d.user.uid + '）现在有 ' + d.book.bal + ' 个光尘' +
+  ' ' + d.user.username + '（' + d.user.uid + '）现在有 ' + d.book.bal + ' 个像素币' +
               (amt > 0 ? '，累计收到 ' + d.book.got + ' 个。' : '。')
             grantOut.className = ''
             if (window.sfx) window.sfx('ding')
-            toast(amt > 0 ? '已赠送 ' + amt + ' 个光尘' : '已扣减 ' + (-amt) + ' 个光尘')
+            toast(amt > 0 ? '已赠送 ' + amt + ' 个像素币' : '已扣减 ' + (-amt) + ' 个像素币')
           } catch (e) {
             toast('赠送失败：网络错误')
           } finally {
@@ -839,7 +839,7 @@ export default {
               '<div class="adm-mail-b">' +
               '<div class="adm-mail-t">' + esc(m.title) + '</div>' +
               '<div class="adm-mail-d">' + esc(formatTime(m.time)) +
-              (m.dust > 0 ? ' · <span class="adm-mail-dust">+' + m.dust + ' 光尘</span>' : ' · 纯公告') +
+              (m.dust > 0 ? ' · <span class="adm-mail-dust">+' + m.dust + ' 像素币</span>' : ' · 纯公告') +
               '</div></div>' +
               '<button class="adm-mail-x" type="button" data-revoke="' + esc(m.id) + '">撤回</button>' +
               '</div>'
@@ -917,7 +917,7 @@ export default {
             to: (mailTo.value || '').trim(),
           }
           const who = payload.to ? '「' + payload.to + '」' : '全体用户'
-          const kind = payload.dust > 0 ? '奖励（' + payload.dust + ' 光尘）' : '公告'
+          const kind = payload.dust > 0 ? '奖励（' + payload.dust + ' 像素币）' : '公告'
           if (!(await lwConfirm('确定把' + kind + '发给 ' + who + ' 吗？'))) return
           mailPubBtn.disabled = true
           const old = mailPubBtn.textContent

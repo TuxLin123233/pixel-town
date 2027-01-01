@@ -2,7 +2,7 @@ import { checkOrigin } from './_origin.js'
 // 信箱接口（登录用户）
 //
 //   GET                    取信箱列表与可领附件统计
-//   POST {action:'claim', id}  领取附件（光尘直接进账本）
+//   POST {action:'claim', id}  领取附件（像素币直接进账本）
 import { readActiveUser, pickToken, BANNED_ERROR } from './_auth.js'
 import { readBox, claim, clearBox, stats, ensureOffers, ensureAdminMails, ATTACH_DUST } from './_mail.js'
 import { readBook, writeBook, publicView, addLedger } from './_dust.js'
@@ -85,7 +85,7 @@ export async function onRequestPost(context) {
     return json({ error: msg, reason: r.reason }, 400)
   }
 
-  // 附件是光尘：直接加进账本，两步都在服务端
+  // 附件是像素币：直接加进账本，两步都在服务端
   let book = await readBook(kv, who.uid)
   if (r.mail.attachType === ATTACH_DUST || r.dust > 0) {
     book.bal += r.dust

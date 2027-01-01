@@ -61,9 +61,8 @@ export const ENTRANCE_KEY = 'lw-entrance'
 
 /** 7 行 */
 export const NAV_ITEMS = [
-        { path: '/paint', ico: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/> <path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/> </svg>', name: '画板' },
-  { path: '/gallery', ico: '', name: '社区' },
-        { path: '/town', ico: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 20h16v2H4zm16-10h2v10h-2zM2 10h2v10H2zm2-2h2v2H4zm2-2h2v2H6zm2-2h2v2H8zm2-2h4v2h-4zm4 2h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2zM8 14h2v6H8zm2-2h4v2h-4zm4 2h2v6h-2z"/> </svg>', name: '小镇' },
-        { path: '/stats', ico: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM7 11h2v6H7zm4-4h2v10h-2zm4 6h2v4h-2z"/> </svg>', name: '数据' },
-  { path: '/mine', ico: '', name: '我的' },
-      ]
+  { path: '/paint', ico: '', name: '画室' },
+  { path: '/commission', ico: '', name: '委托' },
+  { path: '/gallery', ico: '', name: '展厅' },
+  { path: '/workshop', ico: '', name: '工坊' },
+]

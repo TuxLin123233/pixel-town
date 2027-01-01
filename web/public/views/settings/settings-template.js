@@ -30,7 +30,7 @@ export const settingsTemplate = `<div class="container">
   <path d="M19 21H5v-2h14v2ZM5 19H3v-4h2v4Zm16 0h-2v-4h2v4ZM13 5h2v2h2v2h-4v8h-2V9H7V7h2V5h2V3h2v2Z"/>
 </svg></span>
               <b>发到社区</b>
-              <i>上传作品进社区广场，别人可以送你光尘、投你一票，还能生成朋友圈小卡片分享。</i>
+              <i>上传作品进社区广场，别人可以送你像素币、投你一票，还能生成朋友圈小卡片分享。</i>
             </div>
             <div class="g-item">
               <span class="g-ico"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
@@ -347,7 +347,7 @@ export const settingsTemplate = `<div class="container">
         <div class="group-title">邀请好友</div>
     <div class="credit-card" id="inviteCard" hidden>
       <div class="invite-rules">
-        好友用你的邀请码注册，他立得 <b>20</b> 光尘；好友发布第一幅作品，你立得 <b>100</b> 光尘。
+        好友用你的邀请码注册，他立得 <b>20</b> 像素币；好友发布第一幅作品，你立得 <b>100</b> 像素币。
       </div>
       <div class="invite-code-label">你的专属邀请码</div>
       <span class="invite-code" id="inviteCode">·······</span>

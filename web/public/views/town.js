@@ -87,7 +87,7 @@ export default {
     let dragOn = null // 正在拖的那件：{ i, dx, dy, ox, oy, moved }
     let wxTimer = null // 天气动画
     let dirty = false
-    /* 留言板与「送光尘给屋主」。liked 是「我给这间屋子送过没有」 */
+    /* 留言板与「送像素币给屋主」。liked 是「我给这间屋子送过没有」 */
     let msgs = []
     let liked = false
     let giftCost = 1
@@ -667,7 +667,7 @@ export default {
         '</div>' +
         '<div class="tw-entries">' +
         entryCard('twGoHome', 'home', '我的小屋', '摆家具、贴墙纸、挑窗外天气') +
-        entryCard('twGoBag', 'shop', '家具商店', '六百多件家具，光尘换') +
+        entryCard('twGoBag', 'shop', '家具商店', '六百多件家具，像素币换') +
         entryCard('twGoCard', 'cardgame', '卡牌屋', '十层小塔，三选一扩牌') +
         entryCard('twGoHotpot', 'cooking', '大锅饭', '给镇上的邻居做道菜端过去') +
         '</div>'
@@ -952,8 +952,8 @@ export default {
             '<button class="tw-btn' + (liked ? ' on' : '') + '" type="button" id="twGift"' +
             (liked ? ' disabled' : '') + '>' +
             (liked
- ? ' 已经给这间屋子送过光尘了'
- : ' 送 ' + giftCost + ' 个光尘给 ' + esc(woodName || '屋主')) +
+ ? ' 已经给这间屋子送过像素币了'
+ : ' 送 ' + giftCost + ' 个像素币给 ' + esc(woodName || '屋主')) +
             '</button></div>') +
         boardHtml() +
         (mine ? trayHtml() : '')
@@ -1195,7 +1195,7 @@ export default {
     async function buy(id, btn) {
       const f = findItem(id)
       if (!f || btn.disabled) return
-      if (!(await lwConfirm('花 ' + f.price + ' 个光尘买下「' + f.name + '」？买过就永久归你。'))) return
+      if (!(await lwConfirm('花 ' + f.price + ' 个像素币买下「' + f.name + '」？买过就永久归你。'))) return
       btn.disabled = true
       const d = await post({ action: 'buy', id })
       btn.disabled = false
@@ -1223,11 +1223,11 @@ export default {
       renderHome()
     }
 
-    /** 给这间屋子的主人送光尘。和「给作品送」是两套记录，各送各的 */
+    /** 给这间屋子的主人送像素币。和「给作品送」是两套记录，各送各的 */
     async function doGiftHome() {
       if (liked || mine) return
       const who = woodName || '屋主'
-      if (!(await lwConfirm('送 ' + giftCost + ' 个光尘给 ' + who + '？送出就从你账上扣掉了。'))) return
+      if (!(await lwConfirm('送 ' + giftCost + ' 个像素币给 ' + who + '？送出就从你账上扣掉了。'))) return
       const d = await post({ action: 'like', to: wantUid })
       if (!d || !d.ok) {
         msg((d && d.error) || '送不出去', true)
@@ -1236,13 +1236,13 @@ export default {
       liked = true
       if (d.book && window.dust && window.dust.take) window.dust.take(d.book)
       if (window.sfx) window.sfx('coin')
-      /* 送出后从「送光尘」按钮上飘一个 -N，给一个明确的「扣掉了」的反馈。
-         光尘账本那个数字本身也会跳一下（在 dust 组件里）。 */
+      /* 送出后从「送像素币」按钮上飘一个 -N，给一个明确的「扣掉了」的反馈。
+         像素币账本那个数字本身也会跳一下（在 dust 组件里）。 */
       if (window.LWDialog && window.LWDialog.floatText) {
         const btn = document.querySelector('[data-gifthome]') || document.querySelector('.tw-gift')
  window.LWDialog.floatText(btn || document.body, '-' + giftCost + ' ', { color: '#c0392b' })
       }
- msg('光尘送到了，' + who + ' 会看到的 ')
+ msg('像素币送到了，' + who + ' 会看到的 ')
       renderHome()
     }
 
@@ -1281,7 +1281,7 @@ export default {
     async function upgrade() {
       const nx = nextSizeOf()
       if (!nx) return
-      if (!(await lwConfirm('花 ' + nx.price + ' 个光尘，把屋子扩成' + nx.name + '（' + nx.size + '×' + nx.size + '）？\n家具原地不动，不用重新摆。'))) return
+      if (!(await lwConfirm('花 ' + nx.price + ' 个像素币，把屋子扩成' + nx.name + '（' + nx.size + '×' + nx.size + '）？\n家具原地不动，不用重新摆。'))) return
       const d = await post({ action: 'upgrade' })
       if (!d || !d.ok) {
         msg((d && d.error) || '扩建失败', true)

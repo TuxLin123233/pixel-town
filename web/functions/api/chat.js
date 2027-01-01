@@ -17,10 +17,10 @@ import { hitTrade, checkText } from './_illegal.js'
 //
 // 消息有 5 种：
 //   text    纯文字
-//   dust    送光尘（真的转账，不是贴图）
+//   dust    送像素币（真的转账，不是贴图）
 //   doodle  16×16 手绘涂鸦
 //   work    分享一幅自己的作品（只存引用，不复制像素）
-//   rps     猜拳，可以押光尘
+//   rps     猜拳，可以押像素币
 import { readActiveUser, readUser, isBanned, BANNED_ERROR } from './_auth.js'
 import { readBook, writeBook, addLedger } from './_dust.js'
 
@@ -56,7 +56,7 @@ const BOX_KEY = (a, b) => 'chat:' + [a, b].sort().join('|')
    B 明明一条没看过，只要 A 标记过，B 的未读就变成 0。 */
 const READ_KEY = (viewer, other) => 'chatread:' + viewer + ':' + other
 
-/* ---------- 送光尘 ---------- */
+/* ---------- 送像素币 ---------- */
 const MAX_GIFT = 500
 
 /* ---------- 猜拳 ---------- */
@@ -117,12 +117,12 @@ async function readUpTo(kv, a, b) {
 /** 每种消息在会话列表里显示成什么。不能直接读 text —— 礼物和涂鸦没有文字 */
 function preview(m) {
   const k = KINDS.indexOf(m.kind) >= 0 ? m.kind : 'text'
-  if (k === 'dust') return '🎁 送了你 ' + (Number(m.dust) || 0) + ' 个光尘'
+  if (k === 'dust') return '🎁 送了你 ' + (Number(m.dust) || 0) + ' 个像素币'
   if (k === 'doodle') return '🎨 画了一张涂鸦'
   if (k === 'work') return '🖼️ 分享了一幅作品：' + String((m.work && m.work.name) || '未命名')
   if (k === 'rps') {
     const w = Number(m.rps && m.rps.wager) || 0
-    return '🎲 猜拳' + (w > 0 ? '（押 ' + w + ' 个光尘）' : '')
+    return '🎲 猜拳' + (w > 0 ? '（押 ' + w + ' 个像素币）' : '')
   }
   return String(m.text || '')
 }
@@ -284,7 +284,7 @@ export async function onRequestGet(context) {
     me: who.uid,
     items: await decorate(kv, list, who.uid),
     total: list.length,
-    // 前端要按余额拦「送光尘 / 押注」，先给它，省得白跑一趟
+    // 前端要按余额拦「送像素币 / 押注」，先给它，省得白跑一趟
     bal: Number(myBook.bal) || 0,
     maxGift: MAX_GIFT,
     maxWager: MAX_WAGER,
@@ -371,11 +371,11 @@ export async function onRequestPost(context) {
       item.text = text
     } else if (kind === 'dust') {
       const amt = clampInt(body && body.dust, 1, MAX_GIFT, 0)
-      if (!amt) return json({ error: '要送多少光尘？' }, 400)
+      if (!amt) return json({ error: '要送多少像素币？' }, 400)
       const myBook = await readBook(kv, who.uid)
       const bal = Number(myBook.bal) || 0
       if (bal < amt) {
-        return json({ error: '光尘不够，你只有 ' + bal + ' 个', bal }, 400)
+        return json({ error: '像素币不够，你只有 ' + bal + ' 个', bal }, 400)
       }
       /* 先扣后加。万一加的那步失败，也只是这次没送成，
          绝不会出现「对方没收到、自己也没扣」之外的情况 —— 不会凭空造币。 */
@@ -419,7 +419,7 @@ export async function onRequestPost(context) {
       if (wager > 0) {
         const b = await readBook(kv, who.uid)
         if ((Number(b.bal) || 0) < wager) {
-          return json({ error: '押注要 ' + wager + ' 个光尘，你只有 ' + (Number(b.bal) || 0) + ' 个' }, 400)
+          return json({ error: '押注要 ' + wager + ' 个像素币，你只有 ' + (Number(b.bal) || 0) + ' 个' }, 400)
         }
       }
       /* 我出的拳存在这条消息里，但 decorate 在双方都出完之前不会把它发出去，

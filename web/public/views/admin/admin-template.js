@@ -81,18 +81,18 @@ export const adminTemplate = `<div class="page-head">
         </div>
         <div id="banTarget"></div>
         <div id="banList"><div class="empty">加载中…</div></div>
-        <p class="ban-hint">封禁会立即生效：对方已登录的设备上，签到、送光尘、发布作品都会被拒绝，直到解封。登录凭证本身不销毁，所以解封后无需重新登录。</p>
+        <p class="ban-hint">封禁会立即生效：对方已登录的设备上，签到、送像素币、发布作品都会被拒绝，直到解封。登录凭证本身不销毁，所以解封后无需重新登录。</p>
       </div>
 
       <div class="card">
-        <div class="card-title">赠送光尘</div>
+        <div class="card-title">赠送像素币</div>
         <div class="ban-lookup">
           <input id="grantName" type="text" placeholder="输入用户名" autocomplete="off">
           <input id="grantAmt" type="number" value="100" step="1" style="width:88px" aria-label="数量">
           <button id="grantBtn" type="button">赠送</button>
         </div>
         <div id="grantOut"></div>
-        <p class="ban-hint">按用户名直接加减光尘，正数增加、负数扣减，单次上限 10 万。正数会同时计入对方「累计收到」。这里不会代替对方发信，需要通知的话在下面举报/信件里说明。</p>
+        <p class="ban-hint">按用户名直接加减像素币，正数增加、负数扣减，单次上限 10 万。正数会同时计入对方「累计收到」。这里不会代替对方发信，需要通知的话在下面举报/信件里说明。</p>
       </div>
 
       <div class="card">
@@ -104,14 +104,14 @@ export const adminTemplate = `<div class="page-head">
           </div>
           <textarea id="mailBody" maxlength="300" rows="4" placeholder="正文，可以写多行" aria-label="正文"></textarea>
           <div class="mail-row">
-            <input id="mailDust" type="number" value="0" min="0" step="1" style="flex:0 0 88px" aria-label="光尘数量">
+            <input id="mailDust" type="number" value="0" min="0" step="1" style="flex:0 0 88px" aria-label="像素币数量">
             <input id="mailTo" type="text" placeholder="收件人用户名（留空 = 全体）" autocomplete="off" aria-label="收件人">
             <button id="mailPubBtn" type="button">发布</button>
           </div>
         </div>
         <div id="mailOut"></div>
         <div id="admMailList" class="adm-mail-list"><div class="empty">加载中…</div></div>
-        <p class="ban-hint">留空收件人就是<b>广播</b>：所有人下次打开信箱时收到，<b>之后注册的新号也会收到</b>，每人每封只收一次。填用户名则只投给那一个人。光尘填 0 是纯公告，填数字就是可领取的奖励。</p>
+        <p class="ban-hint">留空收件人就是<b>广播</b>：所有人下次打开信箱时收到，<b>之后注册的新号也会收到</b>，每人每封只收一次。填用户名则只投给那一个人。像素币填 0 是纯公告，填数字就是可领取的奖励。</p>
       </div>
 
       <div class="card">

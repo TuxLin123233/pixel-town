@@ -7,7 +7,7 @@ import { HOLD_MS, CMT_PAGE, EXTRA_DEFS, SORT_DEFS, RANGE_DEFS, SIZE_DEFS, METHOD
 
 export default {
   name: 'gallery',
-  title: '社区',
+  title: '展厅',
   // V2 样式接在后面：同权重时后出现的赢，覆盖旧皮肤
   css: galleryStyles + '\n' + galleryV2Styles,
   template: galleryTemplate,
@@ -22,7 +22,7 @@ export default {
          不是审核员的人，接口直接返回 isMod:false，按钮根本不会生成。 */
       let isMod = false
 
-      /* 游客也能逛社区，写操作（送光尘 / 收藏 / 评论）点下去才引导登录。
+      /* 游客也能逛社区，写操作（送像素币 / 收藏 / 评论）点下去才引导登录。
          带上 next 回到当前这页，登录完不用自己再找回刚才看的那幅画。 */
       function goLogin(msg) {
         toast(msg || '请先登录')
@@ -604,7 +604,7 @@ export default {
         ctx.fillText(label, gx, META_Y)
         ctx.textAlign = 'center'
 
-        // 右侧收到的光尘（有才画）
+        // 右侧收到的像素币（有才画）
         if (likes) {
           ctx.font = '700 22px ' + FONT
   const txt = ' ' + likes
@@ -713,7 +713,7 @@ export default {
         const count = document.createElement('span')
         count.textContent = rec.likes || 0
         btn.appendChild(count)
-        // 像素相机转图的作品不支持送光尘，按钮直接置灰并说明原因，
+        // 像素相机转图的作品不支持送像素币，按钮直接置灰并说明原因，
         // 免得点了才弹一句看不懂的拒绝
         if (rec.fromImage) {
           /* 置灰但**不要**加 disabled：
@@ -722,7 +722,7 @@ export default {
              保留可点，点了明确告诉他为什么不行。
              title 在手机上不显示，所以还把标识写进按钮文字里。 */
           btn.classList.add('no-dust')
-          btn.title = '像素相机转出来的作品不支持收光尘，请给手绘作品送光尘'
+          btn.title = '像素相机转出来的作品不支持收像素币，请给手绘作品送像素币'
           const sp0 = btn.querySelector('span')
   if (sp0) sp0.textContent = ' ' + (rec.likes || 0)
         }
@@ -730,7 +730,7 @@ export default {
         btn.addEventListener('click', (e) => {
           e.stopPropagation()
           if (btn.classList.contains('no-dust')) {
-  toast('这幅是用像素相机转出来的照片，不支持收光尘\n请给手绘作品送光尘 ')
+  toast('这幅是用像素相机转出来的照片，不支持收像素币\n请给手绘作品送像素币 ')
             if (window.sfx) window.sfx('no')
             return
           }
@@ -767,9 +767,9 @@ export default {
         }
       }
 
-      /* 赠送光尘：同一作品只能送一次，且要有余额。
+      /* 赠送像素币：同一作品只能送一次，且要有余额。
          登录用户走服务端：扣分与记账在同一次请求里完成，不会出现「扣了没记上」。 */
-      /* 赠送光尘：互动行为，必须登录。
+      /* 赠送像素币：互动行为，必须登录。
          扣分与记账在服务端同一次请求内完成，不会出现「扣了没记上」。 */
       async function like(rec, btn) {
         const key = String(rec.time)
@@ -777,16 +777,16 @@ export default {
 
         // 未登录：先引导登录，不做任何本地记账
         if (!window.dust.logged()) {
-          goLogin('登录后才能送光尘')
+          goLogin('登录后才能送像素币')
           return
         }
 
         if (window.dust.gave(key)) {
-          toast('你已经送过光尘给这幅画了')
+          toast('你已经送过像素币给这幅画了')
           return
         }
         if (window.dust.balance() < window.dust.cost) {
-          toast('光尘不够了，去「我的」签到领一些吧')
+          toast('像素币不够了，去「我的」签到领一些吧')
           return
         }
 
@@ -818,15 +818,15 @@ export default {
             // 送自己的画：服务端不再加计数，用它回传的值覆盖本地显示，
             // 免得本地先 +1 显示上去了、回头刷新又掉回去
             syncLikeEverywhere(rec.time, rec.likes, false)
-            toast(d.message || '这是你自己的画，不能自己送光尘给自己')
+            toast(d.message || '这是你自己的画，不能自己送像素币给自己')
             return
           }
           syncLikeEverywhere(rec.time, rec.likes, true)
           window.dispatchEvent(new CustomEvent('lw-dust-changed'))
           if (d.credited) {
-  toast('送出了 ' + window.dust.cost + ' 个光尘  对方也收到了，余额 ' + window.dust.balance())
+  toast('送出了 ' + window.dust.cost + ' 个像素币  对方也收到了，余额 ' + window.dust.balance())
           } else {
-  toast('送出了 ' + window.dust.cost + ' 个光尘  余额 ' + window.dust.balance())
+  toast('送出了 ' + window.dust.cost + ' 个像素币  余额 ' + window.dust.balance())
           }
         } catch (err) {
           toast('赠送失败：网络错误')
@@ -973,10 +973,10 @@ export default {
           const works = data.works || []
           featuredSub.textContent =
             featuredRange === 'today'
-              ? '按今日收到的光尘排名 Top 5'
+              ? '按今日收到的像素币排名 Top 5'
               : featuredRange === 'week'
-                ? '按本周收到的光尘排名 Top 5'
-                : '按总收到的光尘排名 Top 5'
+                ? '按本周收到的像素币排名 Top 5'
+                : '按总收到的像素币排名 Top 5'
           if (!works.length) {
             featured.hidden = true
             featuredRow.innerHTML = ''
@@ -1698,7 +1698,7 @@ export default {
           const s = d.stats || {}
           const bits = []
           if (s.works) bits.push(s.works + ' 件作品')
-          if (s.likes) bits.push(s.likes + ' 个光尘')
+          if (s.likes) bits.push(s.likes + ' 个像素币')
           if (s.cells) bits.push('绘制 ' + s.cells + ' 格')
           if (bits.length) authorCount.textContent = bits.join(' · ')
         } catch (e) { /* 资料拿不到就只显示名字，不报错 */ }
@@ -1738,7 +1738,7 @@ export default {
           const res = await fetch('/api/get?limit=60&author=' + encodeURIComponent(name))
           const data = await res.json()
           const list = data.history || []
-          // 资料接口会给更详细的统计（收到的光尘、绘制格数）；它先到就别被作品数盖掉
+          // 资料接口会给更详细的统计（收到的像素币、绘制格数）；它先到就别被作品数盖掉
           if (!authorCount.textContent) authorCount.textContent = list.length + ' 件作品'
           authorWorks.innerHTML = ''
           if (!list.length) {
@@ -2116,17 +2116,17 @@ export default {
         document.getElementById('previewTime').textContent = formatTime(rec.time)
         document.getElementById('previewLikeCount').textContent = rec.likes || 0
         const pvLike = document.getElementById('previewLike')
-        // 相机作品不给送光尘，预览里也要置灰
+        // 相机作品不给送像素币，预览里也要置灰
         if (rec.fromImage === true) {
           pvLike.disabled = false // 保持可点，点了给解释（见上面列表里的说明）
           pvLike.classList.add('no-dust')
-          pvLike.title = '像素相机转出来的作品不支持收光尘，请给手绘作品送光尘'
+          pvLike.title = '像素相机转出来的作品不支持收像素币，请给手绘作品送像素币'
           const pvSp = pvLike.querySelector('span')
   if (pvSp) pvSp.textContent = ' ' + (rec.likes || 0)
         } else {
           pvLike.disabled = false
           pvLike.classList.remove('no-dust')
-          pvLike.title = '送光尘给这幅画'
+          pvLike.title = '送像素币给这幅画'
         }
         updateLikedState(pvLike, rec.time)
         currentPreview = rec
@@ -2814,7 +2814,7 @@ export default {
         const btn = document.getElementById('previewLike')
         // 相机作品：按钮是灰的，但点了要说明原因，不能让人以为坏了
         if (btn.classList.contains('no-dust')) {
-  toast('这幅是用像素相机转出来的照片，不支持收光尘\n请给手绘作品送光尘 ')
+  toast('这幅是用像素相机转出来的照片，不支持收像素币\n请给手绘作品送像素币 ')
           if (window.sfx) window.sfx('no')
           return
         }

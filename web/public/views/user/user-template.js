@@ -7,7 +7,7 @@
  *
  * 说明：views/user.js 会按 id 取元素，模板里所有 id 必须保留：
  *   uBody / uHint / uRefresh / uMsg / uAv / uAvCanvas /
- *   uWorks / uMoreBtn / uChatBtn / uVisitBtn / uFollowBtn
+ *   uWorks / uMoreBtn / uChatBtn / uFollowBtn
  */
 
 export const userTemplate = `<div class="u-wrap">
@@ -47,7 +47,7 @@ export const userTemplate = `<div class="u-wrap">
       </div>
       <div class="pl-num">
         <span class="pl-num-v" id="uStatDust">—</span>
-        <span class="pl-num-l">收到的光尘</span>
+        <span class="pl-num-l">收到的像素币</span>
       </div>
       <div class="pl-num">
         <span class="pl-num-v" id="uStatDays">—</span>
@@ -56,9 +56,8 @@ export const userTemplate = `<div class="u-wrap">
     </section>
 
     <div class="pl-actions" id="uActions" hidden>
-      <button class="pl-btn pl-btn-primary u-act" id="uGiveBtn" type="button" hidden>送光尘</button>
+      <button class="pl-btn pl-btn-primary u-act" id="uGiveBtn" type="button" hidden>送像素币</button>
       <button class="pl-btn pl-btn-ghost u-act" id="uChatBtn" type="button" hidden>与他聊天</button>
-      <button class="pl-btn pl-btn-ghost u-act" id="uVisitBtn" type="button" hidden>逛他家</button>
       <button class="pl-btn pl-btn-ghost u-act u-follow" id="uFollowBtn" type="button" hidden>＋ 加好友</button>
     </div>
 
@@ -76,7 +75,7 @@ export const userTemplate = `<div class="u-wrap">
 
   </div>
 
-  <!-- 送光尘 / 关注 / 网络错误等一次性提示（浮在导航上方，不占版面） -->
+  <!-- 送像素币 / 关注 / 网络错误等一次性提示（浮在导航上方，不占版面） -->
   <div class="u-msg" id="uMsg" hidden></div>
 
 </div>`

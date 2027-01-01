@@ -1,12 +1,12 @@
 // 通知中心（与我相关）
 //
-// 谁给我的作品送了光尘、谁评论了我、谁关注了我，都进这里。
+// 谁给我的作品送了像素币、谁评论了我、谁关注了我，都进这里。
 // KV 无列表结构，每个收件人一个键存最近 N 条（读-改-写）。
 // 通知是低频行为，且偶发并发丢一条远好过引入复杂分块，故用单键数组。
 //
 //   ntf:<uid>  = [{ id, type, text, at, read, work?, from? }]
 //
-// type: like（收到光尘）/ comment（评论）/ follow（新粉丝）
+// type: like（收到像素币）/ comment（评论）/ follow（新粉丝）
 
 const KEY = (uid) => 'ntf:' + uid
 const MAX = 30

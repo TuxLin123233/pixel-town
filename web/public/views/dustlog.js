@@ -1,9 +1,9 @@
 import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
-// 光尘流水：每一笔收入和支出的来龙去脉。
+// 像素币流水：每一笔收入和支出的来龙去脉。
 // 数据就是 /api/dust 返回的 book.ledger（服务端已按最新在前排好）。
 export default {
   name: 'dustlog',
-  title: '光尘明细',
+  title: '像素币明细',
   css: `
       .dl-page {
         min-height: 100vh;
@@ -60,7 +60,7 @@ export default {
     <div class="dl-page">
       <div class="dl-head">
         <router-link class="dl-back" to="/mine">← 我的</router-link>
-        <div class="dl-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M6 2h14v2H6zm0 18h14v2H6zM20 4h2v16h-2zM4 4h2v16H4z"/> <path d="M2 7h6v2H2zm0 4h6v2H2zm0 4h6v2H2zM16 4h2v16h-2z"/> </svg>  光尘明细</div>
+        <div class="dl-title"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M6 2h14v2H6zm0 18h14v2H6zM20 4h2v16h-2zM4 4h2v16H4z"/> <path d="M2 7h6v2H2zm0 4h6v2H2zm0 4h6v2H2zM16 4h2v16h-2z"/> </svg>  像素币明细</div>
         <button class="lw-refresh" id="dlRefresh" type="button" data-label="刷新"></button>
       </div>
       <div class="dl-bal" id="dlBal">
@@ -91,7 +91,7 @@ export default {
       if (!t) {
         $('dlBalNum').textContent = '0'
         $('dlList').innerHTML =
-          '<div class="dl-empty">光尘账跟着账号走。<br /><a href="/login">去登录 / 注册</a></div>'
+          '<div class="dl-empty">像素币账跟着账号走。<br /><a href="/login">去登录 / 注册</a></div>'
         return
       }
       try {
@@ -110,7 +110,7 @@ export default {
         const ledger = Array.isArray(book.ledger) ? book.ledger : []
         if (!ledger.length) {
           $('dlList').innerHTML =
-            '<div class="dl-empty">还没有账目。<br />每天签到、发布作品都能赚到光尘</div>'
+            '<div class="dl-empty">还没有账目。<br />每天签到、发布作品都能赚到像素币</div>'
           return
         }
         $('dlList').innerHTML = ledger.map((x) => {
@@ -119,7 +119,7 @@ export default {
           const sign = n > 0 ? '+' : ''
           return (
             '<div class="dl-row">' +
-            '<div class="dl-reason">' + esc(x.r || '光尘变动') +
+            '<div class="dl-reason">' + esc(x.r || '像素币变动') +
             '<span class="dl-time">' + fmt(x.t) + '</span></div>' +
             '<div class="dl-amt ' + inOut + '">' + sign + n + '</div>' +
             '</div>'

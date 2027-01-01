@@ -136,7 +136,7 @@ import { EMOJI_MAP, swapEmoji } from './lw-pxicon/emoji.js'
      （一屏十几个东西都在动，反而看不出重点）。
 
      所以按用途分开：
-       idle   一直播 —— 只给「氛围型」的用（光尘星、天气太阳）
+       idle   一直播 —— 只给「氛围型」的用（像素币星、天气太阳）
        active 宿主带 .on/.active/aria-selected 时才播 —— 导航、工具、芯片
        hover  鼠标悬停才播 —— 桌面上的删除、外链这类
        press  点一下播完整一轮就停 —— 成功对勾、发送

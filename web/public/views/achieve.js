@@ -379,12 +379,12 @@ export default {
         '<div class="ach-stats">' +
         '<div class="ach-stat"><b>' + fmt(m.works) + '</b><span>作品</span></div>' +
         '<div class="ach-stat"><b>' + fmt(m.cells) + '</b><span>格数</span></div>' +
-        '<div class="ach-stat"><b>' + fmt(m.likes) + '</b><span>收到光尘</span></div>' +
+        '<div class="ach-stat"><b>' + fmt(m.likes) + '</b><span>收到像素币</span></div>' +
         '<div class="ach-stat"><b>' + fmt(m.days) + '</b><span>创作天</span></div>' +
         '</div>' +
         '</div>' +
         '<div class="ach-wide">' +
-  '<span> 累计收到光尘</span><b>' + fmt(m.got) + '</b>' +
+  '<span> 累计收到像素币</span><b>' + fmt(m.got) + '</b>' +
         '</div>' +
         cats.map(groupHtml).join('')
     }
@@ -422,10 +422,10 @@ export default {
         if (d && d.ok) {
           AC.put('achieve', d)
           render(d)
-          // 新解锁的成就弹一次提示，并刷新光尘余额
+          // 新解锁的成就弹一次提示，并刷新像素币余额
           if (Array.isArray(d.fresh) && d.fresh.length) {
             if (window.sfx) window.sfx('achieve')
-  toast('新成就 ' + d.fresh.length + ' 个' + (d.reward ? '，获得 ' + d.reward + ' 个光尘 ' : '！'))
+  toast('新成就 ' + d.fresh.length + ' 个' + (d.reward ? '，获得 ' + d.reward + ' 个像素币 ' : '！'))
             /* 撒彩带庆祝。从屏幕中上方撒，撒完顺手把刚解锁那两个条目闪一下，
                让用户知道「是这几个亮了」。 */
             try {

@@ -114,15 +114,17 @@ node web/tools/test-gravity.cjs        # lw-gravity 物理逻辑测试
 - `3189615` 游客公开路由（`/paint /gallery /stats /u` 免登录，写操作登录带回跳）
 - `b5b5e37` 我的页 4×2 网格、V2 动效层、默认动画档位回 `std`、举报加「血腥暴力」
 
-**进行中 / 待办（按规范顺序）**
+**2027-01-01 游戏化改版第一轮（已做，待在线上复核）**
 
-1. **游戏外壳**：顶部驻站工牌 + 底部四扇舱门（画室 `/paint`、委托 `/commission`、展厅 `/gallery`、工坊 `/workshop`）；`小镇` 整块下线（含家具/背包/卡牌/大锅饭路由与页面）。设计稿 `web/tools/design-language/nav-game.html` / `nav-game-v1.png`，规范 `DESIGN.md`。
-2. **货币**：全站「光尘 → 像素币」改名，新增「星币」（1 像素币 = 100 星币，单向）。
-3. **展厅 / 工坊推倒重来**：展厅去「本周大赛」「佳作展示」；工坊 = 工具 / 涂装 / 成就 / 设置入口。
-4. **经济解锁**：工具分档解锁 + 20 套主题改为涂装解锁（2 免费 / 8 星币 / 10 像素币，可预览、账号绑定，价格见 `DESIGN.md`）。
-5. **委托内容**：任务文案按 `DESIGN.md` 口吻表重写并落成数据。
-6. 尚未做：Cloudflare Web Analytics 接入（等用户提供 token）、CX 3 件作品删除（需 `ADMIN_KEY`，用户自行在 `/admin` 操作或提供口令）、`lw-anim.js` 旧选择器清理、Vue 移除。
-7. **软件打包**（用户已定：**等游戏改版做完再打包**）：届时把像素小镇做成独立应用。现状已有 PWA（`manifest.webmanifest` + `sw.js` + `lw-dust.js` 的 `beforeinstallprompt`），但 manifest 的 `shortcuts` 还写着已不存在的 `/room`、文案还提「联机」，打包时一并修；候选方案 Windows/桌面 Electron（本机有 Node 无 Rust）或 Tauri（需装 Rust）、安卓 Capacitor/TWA（本机缺 Android SDK/Gradle）。
+1. **游戏外壳**：`app.js` 换成顶部驻站工牌（头像/名字/Lv/星币/像素币/主灯进度）+ 底部四扇舱门（画室 `/paint`、委托 `/commission`、展厅 `/gallery`、工坊 `/workshop`）；`/mine` 重定向 `/workshop`（另有 `views/workshop.js` 包装以便预载）；样式在 `pl-ui.css` 末尾「游戏外壳」。
+2. **小镇下线**：`/town*` 路由、底栏、设置快捷入口、画师主页「逛他家」按钮已移除（页面文件与 KV/接口数据保留作回滚，未删）。
+3. **委托**：`views/commission.js` 委托大厅（5 张口语化委托单、接取 → 画室 → 发布即交单）+ `functions/api/commission.js`（GET/POST accept/deliver；奖励走 `_wallet.js` 星币与 `_dust.js` 像素币）；`paint.js` 发布成功后自动交单并 toast。游客可看，交付需登录（本地 `lw-comm-done` 兜底）。
+4. **货币**：全站「光尘」文案改为「像素币」；新增星币（KV `star:<uid>`，`/api/coin` 返回两种余额给工牌）。
+5. **工坊**：`mine-template.js` 重写为工坊（工牌/钱包/创作账本/工具柜/舱室涂装/快捷入口/作品），保留全部旧 id；`mine-workshop-styles.js` + `workshop-extras.js`；工具与主题解锁走 `functions/api/unlock.js`（目录+价格+按账号 `unlocks:<uid>`，星币扣 `star:<uid>`、像素币扣 dust 账本；免费主题直接可用）。设置页主题选择加了未解锁提示。
+6. **展厅**：`gallery-template.js` 标题改「展厅」，本周大赛/佳作展示/投票按钮用 CSS 隐藏（模板节点与 JS 逻辑仍在，后续可删干净）。
+7. 尚未做/已知缺口：工具解锁目前只记录归属，尚未接进画板实际工具效果；主题解锁弹窗用原生 confirm（未做预览确认弹窗）；未删 town 源文件与 API。
+8. 尚未做：Cloudflare Web Analytics 接入（等用户提供 token）、CX 3 件作品删除（需 `ADMIN_KEY`，用户自行在 `/admin` 操作或提供口令）、`lw-anim.js` 旧选择器清理、Vue 移除。
+9. **软件打包**（用户已定：**等游戏改版做完再打包**）：届时把像素小镇做成独立应用。现状已有 PWA（`manifest.webmanifest` + `sw.js` + `lw-dust.js` 的 `beforeinstallprompt`），但 manifest 的 `shortcuts` 还写着已不存在的 `/room`、文案还提「联机」，打包时一并修；候选方案 Windows/桌面 Electron（本机有 Node 无 Rust）或 Tauri（需装 Rust）、安卓 Capacitor/TWA（本机缺 Android SDK/Gradle）。
 
 ## 8. 工作完成时怎么更新（交接模板）
 

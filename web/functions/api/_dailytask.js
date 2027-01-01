@@ -1,11 +1,11 @@
-// 每日任务：100 个任务，每天派 5 个，做完给光尘
+// 每日任务：100 个任务，每天派 5 个，做完给像素币
 //
 // 设计取舍：
 //   任务进度直接读已有的累计指标（和成就墙同一套 computeMetrics），
 //   不额外维护一套计数器。好处是永远不会出现「计数器忘了加」导致
 //   任务永远做不完的坏状态；代价是任务更像「达成某个状态」而不是
 //   「今天做了某件事」，所以文案都写成状态而不是动作。
-//   每个任务每天只能领一次，光尘直接进账本，同时寄一封信。
+//   每个任务每天只能领一次，像素币直接进账本，同时寄一封信。
 //
 // 派发规则：按东八区的天序号做确定性轮转，同一天所有人看到的
 // 5 个任务完全一样，第二天自动换一批。100 个任务 ÷ 每天 5 个
@@ -15,7 +15,7 @@ import { dayStamp } from './_dust.js'
 /** 每天派几个 */
 export const PER_DAY = 5
 
-/** 奖励区间（光尘） */
+/** 奖励区间（像素币） */
 const DUST_MIN = 3
 const DUST_MAX = 8
 
@@ -23,13 +23,13 @@ const DUST_MAX = 8
 const M = {
   works: '作品',
   cells: '绘制格数',
-  likes: '收到光尘',
+  likes: '收到像素币',
   days: '创作天数',
-  gifted: '送出光尘',
-  got: '累计收到光尘',
+  gifted: '送出像素币',
+  got: '累计收到像素币',
   signTotal: '累计签到',
   signStreak: '连续签到',
-  bestLikes: '单幅最多光尘',
+  bestLikes: '单幅最多像素币',
   maxColorsOne: '单幅最多颜色',
   colors: '用过的颜色',
   biggestSize: '最大画布',
@@ -60,7 +60,7 @@ const M = {
   g_only16: '只画 16×16',
 
   /* ---- 小镇 / 商店 / 社交 ----
-     这一批指标不在 computeMetrics 里（那里只认作品历史和光尘账本），
+     这一批指标不在 computeMetrics 里（那里只认作品历史和像素币账本），
      由 dailytask.js 的 metricsFor 单独读小屋、背包、关注、留言补上。
      加它们的理由：任务池原先 100 条全是画画行为，
      小镇、背包合成、串门留言、加好友这些功能一个指标都没有 ——
@@ -94,23 +94,23 @@ const POOL = [
   { metric: 'cells', target: 800, text: '累计画满 {n} 格', dust: 6 },
   { metric: 'cells', target: 1600, text: '累计画满 {n} 格', dust: 7 },
   { metric: 'cells', target: 3000, text: '累计画满 {n} 格', dust: 8 },
-  { metric: 'likes', target: 1, text: '收到 {n} 份光尘', dust: 3 },
-  { metric: 'likes', target: 3, text: '收到 {n} 份光尘', dust: 3 },
-  { metric: 'likes', target: 8, text: '收到 {n} 份光尘', dust: 4 },
-  { metric: 'likes', target: 20, text: '收到 {n} 份光尘', dust: 5 },
-  { metric: 'likes', target: 50, text: '收到 {n} 份光尘', dust: 6 },
-  { metric: 'likes', target: 120, text: '收到 {n} 份光尘', dust: 7 },
-  { metric: 'likes', target: 300, text: '收到 {n} 份光尘', dust: 8 },
-  { metric: 'gifted', target: 1, text: '送出 {n} 份光尘', dust: 3 },
-  { metric: 'gifted', target: 3, text: '送出 {n} 份光尘', dust: 4 },
-  { metric: 'gifted', target: 10, text: '送出 {n} 份光尘', dust: 5 },
-  { metric: 'gifted', target: 30, text: '送出 {n} 份光尘', dust: 6 },
-  { metric: 'gifted', target: 80, text: '送出 {n} 份光尘', dust: 7 },
-  { metric: 'got', target: 20, text: '累计收到 {n} 个光尘', dust: 3 },
-  { metric: 'got', target: 60, text: '累计收到 {n} 个光尘', dust: 4 },
-  { metric: 'got', target: 150, text: '累计收到 {n} 个光尘', dust: 5 },
-  { metric: 'got', target: 400, text: '累计收到 {n} 个光尘', dust: 6 },
-  { metric: 'got', target: 900, text: '累计收到 {n} 个光尘', dust: 7 },
+  { metric: 'likes', target: 1, text: '收到 {n} 份像素币', dust: 3 },
+  { metric: 'likes', target: 3, text: '收到 {n} 份像素币', dust: 3 },
+  { metric: 'likes', target: 8, text: '收到 {n} 份像素币', dust: 4 },
+  { metric: 'likes', target: 20, text: '收到 {n} 份像素币', dust: 5 },
+  { metric: 'likes', target: 50, text: '收到 {n} 份像素币', dust: 6 },
+  { metric: 'likes', target: 120, text: '收到 {n} 份像素币', dust: 7 },
+  { metric: 'likes', target: 300, text: '收到 {n} 份像素币', dust: 8 },
+  { metric: 'gifted', target: 1, text: '送出 {n} 份像素币', dust: 3 },
+  { metric: 'gifted', target: 3, text: '送出 {n} 份像素币', dust: 4 },
+  { metric: 'gifted', target: 10, text: '送出 {n} 份像素币', dust: 5 },
+  { metric: 'gifted', target: 30, text: '送出 {n} 份像素币', dust: 6 },
+  { metric: 'gifted', target: 80, text: '送出 {n} 份像素币', dust: 7 },
+  { metric: 'got', target: 20, text: '累计收到 {n} 个像素币', dust: 3 },
+  { metric: 'got', target: 60, text: '累计收到 {n} 个像素币', dust: 4 },
+  { metric: 'got', target: 150, text: '累计收到 {n} 个像素币', dust: 5 },
+  { metric: 'got', target: 400, text: '累计收到 {n} 个像素币', dust: 6 },
+  { metric: 'got', target: 900, text: '累计收到 {n} 个像素币', dust: 7 },
   { metric: 'signTotal', target: 1, text: '签到 {n} 天', dust: 3 },
   { metric: 'signTotal', target: 3, text: '累计签到 {n} 天', dust: 3 },
   { metric: 'signTotal', target: 7, text: '累计签到 {n} 天', dust: 4 },
@@ -177,11 +177,11 @@ const POOL = [
   { metric: 'contestCount', target: 6, text: '参加 {n} 次主题赛', dust: 6 },
   { metric: 'contestCount', target: 12, text: '参加 {n} 次主题赛', dust: 7 },
   { metric: 'contestCount', target: 20, text: '参加 {n} 次主题赛', dust: 8 },
-  { metric: 'bestLikes', target: 1, text: '有 {n} 幅作品收到过光尘', dust: 3 },
-  { metric: 'bestLikes', target: 3, text: '有 {n} 幅作品各收到过光尘', dust: 4 },
-  { metric: 'bestLikes', target: 8, text: '有 {n} 幅作品各收到过光尘', dust: 5 },
-  { metric: 'bestLikes', target: 20, text: '有 {n} 幅作品各收到过光尘', dust: 6 },
-  { metric: 'bestLikes', target: 50, text: '有 {n} 幅作品各收到过光尘', dust: 7 },
+  { metric: 'bestLikes', target: 1, text: '有 {n} 幅作品收到过像素币', dust: 3 },
+  { metric: 'bestLikes', target: 3, text: '有 {n} 幅作品各收到过像素币', dust: 4 },
+  { metric: 'bestLikes', target: 8, text: '有 {n} 幅作品各收到过像素币', dust: 5 },
+  { metric: 'bestLikes', target: 20, text: '有 {n} 幅作品各收到过像素币', dust: 6 },
+  { metric: 'bestLikes', target: 50, text: '有 {n} 幅作品各收到过像素币', dust: 7 },
   { metric: 'colors', target: 8, text: '用过 {n} 种以上颜色', dust: 3 },
   { metric: 'colors', target: 20, text: '用过 {n} 种以上颜色', dust: 4 },
   { metric: 'colors', target: 50, text: '用过 {n} 种以上颜色', dust: 5 },
@@ -213,7 +213,7 @@ const POOL = [
 
   /* ---- 小镇 / 商店 / 社交 ----
      每类都从易到难给几档，和上面一样。dust 比同类画画任务略高一点：
-     家具、合成、串门这些是有成本的（要花光尘、要跑几趟采集），
+     家具、合成、串门这些是有成本的（要花像素币、要跑几趟采集），
      给太薄没人愿意做。 */
   { metric: 'furnOwned', target: 1, text: '收藏 {n} 件家具', dust: 3 },
   { metric: 'furnOwned', target: 5, text: '收藏 {n} 件家具', dust: 5 },

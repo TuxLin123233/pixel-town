@@ -185,7 +185,7 @@ export async function onRequestGet(context) {
   if (Number.isFinite(locateParam) && locateParam > 0) {
     const loc = await findIndexByTime(env.LIGHTFIELD_KV, locateParam)
     /* 除了索引，把作品本身也带回去。
-       「我的」页的「送过光尘的」就是靠这个接口取作品的
+       「我的」页的「送过像素币的」就是靠这个接口取作品的
        （fetch('/api/get?single=1&locate=' + 时间) 然后读 d.work.pixels），
        而这里以前只返回 {found,index,total}，取不到任何像素，
        于是每一件都进不了列表，页面只能显示「可能已被作者删除」——
@@ -195,7 +195,7 @@ export async function onRequestGet(context) {
     // 用 findIndexByTime 直接带回来的那条。
     // 以前写的是 readAllHistory(...).entries[loc.index] —— 方向搞反了，
     // 那个数组从最老往后数，loc.index 从最新往前数，取到的是另一幅画，
-    // 于是「送过光尘的」列表显示的全是别的作品。
+    // 于是「送过像素币的」列表显示的全是别的作品。
     const e = loc.entry
     return json({
       found: true,

@@ -264,7 +264,7 @@ export async function onRequestPost(context) {
   entry.ownerName = who.username
   /* fromImage 以前完全由客户端声明（`if (body.fromImage === true)`），
      只要不发这个字段就能冒充原创：拿发布奖励、算绘制格数成就、
-     收光尘收票全都通吃。改成服务端自己判断（_camera.js），
+     收像素币收票全都通吃。改成服务端自己判断（_camera.js），
      客户端说的只当参考。判为相机作品就把标记锁死，改几个格子也去不掉。 */
   const art = inspectArtwork(pixels, size, body && body.fromImage)
   if (art.verdict === 'camera') {
@@ -313,7 +313,7 @@ export async function onRequestPost(context) {
   }
 
   /* 邀请奖励（阶段二）：这是该作者第一次发布作品、且他是被人邀请来的，
-     给邀请人发一笔大额光尘。内部有一次性标记，重复发布不会再发。
+     给邀请人发一笔大额像素币。内部有一次性标记，重复发布不会再发。
      任何异常都不能影响发布本身。 */
   let inviteReward = 0
   try {
@@ -321,14 +321,14 @@ export async function onRequestPost(context) {
     if (ir.ok) inviteReward = ir.amount
   } catch (e) {}
 
-  /* 发布奖励：每发一幅得 1 个光尘，每天最多靠发布拿 10 个。
+  /* 发布奖励：每发一幅得 1 个像素币，每天最多靠发布拿 10 个。
      计数存在 pub:<uid>:<东八区天序号>，天然按天分开，过期自动清掉。
      上限 10 是防刷：一幅画 1 个，10 幅封顶，多发也不加。 */
   let dust = 0
   let dustCapped = false
   let dustTotal = 0
   // 像素相机转图的作品不给发布奖励：导入图片不算创作，
-  // 每天白拿 10 个光尘不是我们想鼓励的行为
+  // 每天白拿 10 个像素币不是我们想鼓励的行为
   if (who && entry.ownerUser && !entry.fromImage) {
     const kv = env.LIGHTFIELD_KV
     const period = 'D' + dayStamp()
@@ -363,7 +363,7 @@ export async function onRequestPost(context) {
   })
 }
 
-/** 发布一幅作品给多少光尘 */
+/** 发布一幅作品给多少像素币 */
 export const PUBLISH_DUST_PER_WORK = 1
-/** 每天靠发布最多能拿多少光尘 */
+/** 每天靠发布最多能拿多少像素币 */
 export const PUBLISH_DUST_DAILY_CAP = 10

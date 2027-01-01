@@ -495,7 +495,7 @@ export default {
       const items = d.items || []
 
       /* 重新拉一次这段对话并重画。
-         送光尘、应战猜拳、贴表情之后都要用 —— 这些动作会改动消息本身
+         送像素币、应战猜拳、贴表情之后都要用 —— 这些动作会改动消息本身
          （比如猜拳的结果是服务端算的），只改本地数组会跟服务端对不上。 */
       async function reloadThread() {
         try {
@@ -558,7 +558,7 @@ export default {
          理由同上面那四个：被提升的函数会用到它。 */
       const previewOf = (m) => {
         const k = m.kind || 'text'
-        if (k === 'dust') return '🎁 ' + (m.dust || 0) + ' 个光尘'
+        if (k === 'dust') return '🎁 ' + (m.dust || 0) + ' 个像素币'
         if (k === 'doodle') return '🎨 一张涂鸦'
         if (k === 'work') return '🖼️ ' + ((m.work && m.work.name) || '一幅作品')
         if (k === 'rps') return '🎲 猜拳'
@@ -579,17 +579,17 @@ export default {
             '<div class="ch-rps-row"><span>' + (RPS_TXT[myPick] || '?') + '</span><b>VS</b>' +
             '<span>' + (RPS_TXT[hisPick] || '?') + '</span></div>' +
             '<div class="ch-rps-res' + (draw ? '' : iWin ? ' win' : ' lose') + '">' +
-            (draw ? '平局，谁也没掏钱' : iWin ? '你赢了 ' + r.moved + ' 光尘 🎉' : '你输了 ' + r.moved + ' 光尘') +
+            (draw ? '平局，谁也没掏钱' : iWin ? '你赢了 ' + r.moved + ' 像素币 🎉' : '你输了 ' + r.moved + ' 像素币') +
             '</div></div>'
           )
         }
         if (r.mine) return '<div class="ch-rps">你出了 ' + (RPS_TXT[r.mine] || '?') + '，等对方出拳…</div>'
         if (m.mine) {
-          return '<div class="ch-rps">你发起了猜拳' + (r.wager ? '，押 ' + r.wager + ' 光尘' : '') + '<br />等对方应战…</div>'
+          return '<div class="ch-rps">你发起了猜拳' + (r.wager ? '，押 ' + r.wager + ' 像素币' : '') + '<br />等对方应战…</div>'
         }
         return (
           '<div class="ch-rps">' +
-          '<div class="ch-rps-h"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 4h16v2H4zm0 14h16v2H4zM2 6h2v12H2zm18 0h2v12h-2zM8 9h2v6H8z"/> <path d="M6 11h6v2H6zm8-2h2v2h-2zm2 4h2v2h-2z"/> </svg>  对方发起猜拳' + (r.wager ? '（押 ' + r.wager + ' 光尘）' : '') + '</div>' +
+          '<div class="ch-rps-h"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 4h16v2H4zm0 14h16v2H4zM2 6h2v12H2zm18 0h2v12h-2zM8 9h2v6H8z"/> <path d="M6 11h6v2H6zm8-2h2v2h-2zm2 4h2v2h-2z"/> </svg>  对方发起猜拳' + (r.wager ? '（押 ' + r.wager + ' 像素币）' : '') + '</div>' +
           '<div class="ch-rps-btns">' +
           ['rock', 'scissors', 'paper']
             .map((k) => '<button class="ch-rps-b" type="button" data-rps="' + k +
@@ -607,7 +607,7 @@ export default {
           : ''
         if (k === 'dust') {
           return quote + '<div class="ch-gift"><span class="ch-gift-ico"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 6h16v2H4zM2 8h2v4H2zm2 4h16v2H4zm16-4h2v4h-2zM6 4h2v2H6zm2-2h3v2H8zm3 2h2v2h-2zm2-2h3v2h-3zm3 2h2v2h-2zM4 14h2v6H4zm2 6h12v2H6zm12-6h2v6h-2zm-7-6h2v4h-2zm0 6h2v6h-2z"/> </svg> </span>' +
-            '<span class="ch-gift-amt">' + (m.dust || 0) + ' 光尘</span></div>' +
+            '<span class="ch-gift-amt">' + (m.dust || 0) + ' 像素币</span></div>' +
             (m.text ? '<div class="ch-gift-note">' + esc(m.text) + '</div>' : '')
         }
         if (k === 'doodle') {
@@ -648,14 +648,14 @@ export default {
         '</div>' +
         '<div class="ch-plus" id="chPlus" hidden>' +
         '<div class="ch-plus-grid" id="chPlusGrid">' +
-        '<button class="ch-plus-i" type="button" data-pane="gift"><span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 6h16v2H4zM2 8h2v4H2zm2 4h16v2H4zm16-4h2v4h-2zM6 4h2v2H6zm2-2h3v2H8zm3 2h2v2h-2zm2-2h3v2h-3zm3 2h2v2h-2zM4 14h2v6H4zm2 6h12v2H6zm12-6h2v6h-2zm-7-6h2v4h-2zm0 6h2v6h-2z"/> </svg> </span><span>送光尘</span></button>' +
+        '<button class="ch-plus-i" type="button" data-pane="gift"><span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 6h16v2H4zM2 8h2v4H2zm2 4h16v2H4zm16-4h2v4h-2zM6 4h2v2H6zm2-2h3v2H8zm3 2h2v2h-2zm2-2h3v2h-3zm3 2h2v2h-2zM4 14h2v6H4zm2 6h12v2H6zm12-6h2v6h-2zm-7-6h2v4h-2zm0 6h2v6h-2z"/> </svg> </span><span>送像素币</span></button>' +
         '<button class="ch-plus-i" type="button" data-pane="doodle"><span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/> <path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/> </svg> </span><span>涂鸦</span></button>' +
         '<button class="ch-plus-i" type="button" data-pane="work"><span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zm-4 8h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2zm-8 0h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2z"/> <path d="M20 16h2v2h-2zM8 16h2v2H8zm-2 2h2v2H6zM8 6h2v2H8zM6 8h2v2H6zm2 2h2v2H8zm2-2h2v2h-2z"/> </svg> </span><span>画作</span></button>' +
         '<button class="ch-plus-i" type="button" data-pane="rps"><span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M4 4h16v2H4zm0 14h16v2H4zM2 6h2v12H2zm18 0h2v12h-2zM8 9h2v6H8z"/> <path d="M6 11h6v2H6zm8-2h2v2h-2zm2 4h2v2h-2z"/> </svg> </span><span>猜拳</span></button>' +
         '</div>' +
-        // ---- 送光尘 ----
+        // ---- 送像素币 ----
         '<div class="ch-pane" id="chPaneGift" hidden>' +
-        '<div class="ch-pane-h">送多少光尘？</div>' +
+        '<div class="ch-pane-h">送多少像素币？</div>' +
         '<div class="ch-chips" id="chGiftChips"></div>' +
         '<div class="ch-pane-tip" id="chGiftTip"></div>' +
         '<div class="ch-pane-act">' +
@@ -683,7 +683,7 @@ export default {
         '<div class="ch-pane" id="chPaneRps" hidden>' +
         '<div class="ch-pane-h">出什么？</div>' +
         '<div class="ch-chips" id="chRpsChips"></div>' +
-        '<div class="ch-pane-h" style="margin-top:10px">押多少光尘（可选）</div>' +
+        '<div class="ch-pane-h" style="margin-top:10px">押多少像素币（可选）</div>' +
         '<div class="ch-chips" id="chRpsWager"></div>' +
         '<div class="ch-pane-tip" id="chRpsTip"></div>' +
         '<div class="ch-pane-act">' +
@@ -767,11 +767,11 @@ export default {
         if (name === 'work') loadWorks()
         if (name === 'gift') {
           const tip = $('chGiftTip')
-          if (tip) tip.textContent = '你现在有 ' + (Number(d.bal) || 0) + ' 个光尘。送出去就真的到对方账上了。'
+          if (tip) tip.textContent = '你现在有 ' + (Number(d.bal) || 0) + ' 个像素币。送出去就真的到对方账上了。'
         }
       }
 
-      /* ---- 🎁 送光尘 ---- */
+      /* ---- 🎁 送像素币 ---- */
       function paintGiftChips() {
         const box = $('chGiftChips')
         if (!box) return
@@ -784,7 +784,7 @@ export default {
       }
       async function doGift() {
         if (!(giftAmt > 0)) return
-        if (!(await lwConfirm('送出 ' + giftAmt + ' 个光尘？送出就从你账上扣掉了。'))) return
+        if (!(await lwConfirm('送出 ' + giftAmt + ' 个像素币？送出就从你账上扣掉了。'))) return
         const r = await sendMsg({ kind: 'dust', dust: giftAmt, text: inp ? inp.value.trim() : '' })
         if (!r) return
         if (inp) inp.value = ''
@@ -968,7 +968,7 @@ export default {
         }
         if (tip) {
           tip.textContent = '你先出拳，发出去之后对方看不到你出的是什么。' +
-            (rpsWager ? '赢了对方付你 ' + rpsWager + ' 个光尘，输了从你账上扣。' : '')
+            (rpsWager ? '赢了对方付你 ' + rpsWager + ' 个像素币，输了从你账上扣。' : '')
         }
       }
       async function doRps() {
@@ -1315,7 +1315,7 @@ export default {
           const go = b.getAttribute('data-go')
           if (go === 'gift') doGift()
           else if (go === 'gift-reset') {
-            const v = await lwPrompt('要送多少光尘？（最多 ' + (Number(d.maxGift) || 500) + '）', String(giftAmt))
+            const v = await lwPrompt('要送多少像素币？（最多 ' + (Number(d.maxGift) || 500) + '）', String(giftAmt))
             const num = Math.floor(Number(v))
             if (Number.isFinite(num) && num >= 1) {
               giftAmt = Math.min(Number(d.maxGift) || 500, num)

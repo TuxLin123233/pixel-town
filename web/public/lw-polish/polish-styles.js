@@ -38,7 +38,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
-/* 数字等宽：倒计时、光尘、天数这类数字变化时不会左右抖 */
+/* 数字等宽：倒计时、像素币、天数这类数字变化时不会左右抖 */
 .num, .lwp-num, .in-num, .ml-num, .mc-dust, .dust-bal,
 [data-lwa-count], .tk-num, .aw-num {
   font-variant-numeric: tabular-nums;

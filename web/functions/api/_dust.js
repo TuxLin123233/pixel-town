@@ -1,8 +1,8 @@
-// 服务端光尘账本（登录用户）
+// 服务端像素币账本（登录用户）
 //
 // 为什么放服务端：
-//   本地记账换个设备就清零，而且改 localStorage 就能凭空造出一亿光尘。
-//   送光尘会真实消耗余额，必须由服务端裁决。
+//   本地记账换个设备就清零，而且改 localStorage 就能凭空造出一亿像素币。
+//   送像素币会真实消耗余额，必须由服务端裁决。
 //
 // 键设计：
 //   dust:<uid>      账本本体：余额、签到连续/累计、最后签到日、送出记录
@@ -28,7 +28,7 @@ export function addLedger(book, delta, reason) {
   const n = Math.floor(Number(delta) || 0)
   if (!n) return book
   const ledg = Array.isArray(book.ledger) ? book.ledger.slice() : []
-  ledg.push({ t: Date.now(), d: n, r: String(reason || '光尘变动').slice(0, 12) })
+  ledg.push({ t: Date.now(), d: n, r: String(reason || '像素币变动').slice(0, 12) })
   book.ledger = ledg.slice(-LEDGER_MAX)
   return book
 }
@@ -39,8 +39,8 @@ export function dayStamp(ms = Date.now()) {
 }
 
 function emptyBook() {
-  /* gifted 是「送过光尘的作品」（按作品时间戳记），
-     homes 是「送过光尘的小屋」（按屋主 uid 记）。
+  /* gifted 是「送过像素币的作品」（按作品时间戳记），
+     homes 是「送过像素币的小屋」（按屋主 uid 记）。
      两套分开记：同一个人可能既送过你的画，也想给你的屋子送一份。 */
   return { bal: 0, streak: 0, total: 0, last: 0, gifted: [], homes: [], got: 0, ledger: [] }
 }
@@ -114,14 +114,14 @@ export async function signIn(kv, uid) {
 }
 
 /**
- * 给某个账号加光尘（别人送光尘到他的作品、信箱附件发放都走这里）。
+ * 给某个账号加像素币（别人送像素币到他的作品、信箱附件发放都走这里）。
  * amount 为负数表示扣除，但不会让余额变负。
  */
 /**
- * 给某个人的小屋送光尘。
+ * 给某个人的小屋送像素币。
  * 和「给作品送」是两套记录：作品按时间戳记，小屋按屋主 uid 记，
  * 所以同一幅画和同一间屋子可以各送一次，互不影响。
- * 给自己送不算（不然可以凭空刷光尘）。
+ * 给自己送不算（不然可以凭空刷像素币）。
  */
 export async function giveHome(kv, uid, hostUid) {
   const to = String(hostUid || '')
@@ -134,14 +134,14 @@ export async function giveHome(kv, uid, hostUid) {
 
   book.bal -= DUST_COST
   book.homes = (book.homes || []).concat([to]).slice(-MAX_GIFTED)
-  addLedger(book, -DUST_COST, '送光尘·小屋')
+  addLedger(book, -DUST_COST, '送像素币·小屋')
   const saved = await writeBook(kv, uid, book)
 
-  const got = await creditDust(kv, to, DUST_COST, '收到光尘·小屋')
+  const got = await creditDust(kv, to, DUST_COST, '收到像素币·小屋')
   return { ok: true, book: saved, credited: got ? DUST_COST : 0 }
 }
 
-export async function creditDust(kv, uid, amount, reason = '光尘收入') {
+export async function creditDust(kv, uid, amount, reason = '像素币收入') {
   const n = Math.floor(Number(amount) || 0)
   if (!uid || n === 0) return null
   const book = await readBook(kv, uid)
@@ -156,8 +156,8 @@ export async function creditDust(kv, uid, amount, reason = '光尘收入') {
 }
 
 /**
- * 送光尘。余额不足、同一作品重复送都返回 false，不扣分。
- * recipientUid 是作品作者的账号；给了就把这份光尘转给他。
+ * 送像素币。余额不足、同一作品重复送都返回 false，不扣分。
+ * recipientUid 是作品作者的账号；给了就把这份像素币转给他。
  * 调用方负责随后给作品加赞。
  */
 export async function giveDust(kv, uid, time, recipientUid) {
@@ -170,14 +170,14 @@ export async function giveDust(kv, uid, time, recipientUid) {
 
   book.bal -= DUST_COST
   book.gifted.push(key)
-  addLedger(book, -DUST_COST, '送光尘·作品')
+  addLedger(book, -DUST_COST, '送像素币·作品')
   const saved = await writeBook(kv, uid, book)
 
-  // 转给作品作者。自己给自己的作品送不算，否则可以凭空刷光尘。
+  // 转给作品作者。自己给自己的作品送不算，否则可以凭空刷像素币。
   let credited = 0
   const to = String(recipientUid || '')
   if (to && to !== uid) {
-    const got = await creditDust(kv, to, DUST_COST, '收到光尘·作品')
+    const got = await creditDust(kv, to, DUST_COST, '收到像素币·作品')
     if (got) credited = DUST_COST
   }
 

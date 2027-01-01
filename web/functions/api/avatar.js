@@ -4,7 +4,7 @@ import { checkOrigin } from './_origin.js'
 //   GET  ?uids=a,b,c   批量取头像（画社区列表时一次拿完，避免 N 次请求）
 //       不带 uids 时取自己的，并附上当前头像与两种画法的价格
 //   POST {action:'save', pixels, mode}  保存自绘头像（每次都扣费：像素画 20 / 喷漆 30）
-//   POST {action:'reset'}               恢复默认头像（不退还已花的光尘）
+//   POST {action:'reset'}               恢复默认头像（不退还已花的像素币）
 import { readActiveUser, BANNED_ERROR } from './_auth.js'
 import { readBook, writeBook, publicView, addLedger } from './_dust.js'
 import {
@@ -151,7 +151,7 @@ export async function onRequestPost(context) {
   if (book.bal < cost) {
     return json(
       {
-        error: `${mode === 'spray' ? '像素喷漆' : '像素画'}需要 ${cost} 个光尘，你只有 ${book.bal} 个`,
+        error: `${mode === 'spray' ? '像素喷漆' : '像素画'}需要 ${cost} 个像素币，你只有 ${book.bal} 个`,
         need: cost,
         short: cost - book.bal,
         book: publicView(book),

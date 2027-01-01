@@ -1,5 +1,5 @@
 import '../pl-v2-ensure.js'  /* 设计语言 V2 样式自愈：旧 HTML 缺 V2 的 link 时补上 */
-// 信箱：系统消息 + 可领取的光尘附件
+// 信箱：系统消息 + 可领取的像素币附件
 // 与账号绑定，服务端保存；同一封活动信不会重复塞进箱子，附件也只会发一次。
 export default {
   name: 'mail',
@@ -220,12 +220,12 @@ export default {
       if (!mails.length) {
         $('mailSum').textContent = ''
         $('mailList').innerHTML =
-          '<div class="mail-empty">信箱空空的。<br />以后有活动消息和光尘附件都会送到这里</div>'
+          '<div class="mail-empty">信箱空空的。<br />以后有活动消息和像素币附件都会送到这里</div>'
         return
       }
 
       $('mailSum').innerHTML = d.claimable
-        ? '共 ' + d.total + ' 封信，<b>' + d.claimable + '</b> 个附件待领取，合计 <b>' + d.dust + '</b> 个光尘'
+        ? '共 ' + d.total + ' 封信，<b>' + d.claimable + '</b> 个附件待领取，合计 <b>' + d.dust + '</b> 个像素币'
         : '共 ' + d.total + ' 封信，暂时没有待领取的附件'
       // 信箱空了就没什么可清，按钮置灰
       const clearBtn = $('mailClear')
@@ -247,7 +247,7 @@ export default {
             '<div class="mail-time">' + esc(fmtTime(m.time)) + '</div>' +
             (m.body ? '<div class="mail-text">' + esc(m.body) + '</div>' : '') +
             (can
-              ? '<div class="mail-act"><span class="mail-attach"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4zM5 13h4v2H5zm14 0h-4v2h4zm0-12h2v6h-2z"/> <path d="M17 3h6v2h-6zM3 17h2v2H3zm-2 2h2v2H1zm2 2h2v2H3zm2-2h2v2H5z"/> </svg>  附件 ' + m.dust + ' 个光尘</span>' +
+              ? '<div class="mail-act"><span class="mail-attach"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"> <path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4zM5 13h4v2H5zm14 0h-4v2h4zm0-12h2v6h-2z"/> <path d="M17 3h6v2h-6zM3 17h2v2H3zm-2 2h2v2H1zm2 2h2v2H3zm2-2h2v2H5z"/> </svg>  附件 ' + m.dust + ' 个像素币</span>' +
                 '<button class="mail-btn" type="button" data-claim="' + esc(m.id) + '">领取</button></div>'
               : '') +
             '</div></div>' +
@@ -298,7 +298,7 @@ export default {
         }
         const pendingN = document.querySelectorAll('.mail-item.claimable').length
         const tip = pendingN
-          ? '会清掉 ' + pendingN + ' 封还没领取的附件，这些光尘就收不到了。确定清空吗？'
+          ? '会清掉 ' + pendingN + ' 封还没领取的附件，这些像素币就收不到了。确定清空吗？'
           : '确定清空全部信件吗？'
         if (!(await lwConfirm(tip))) return
         clearBtn.disabled = true
@@ -320,7 +320,7 @@ export default {
           if (window.sfx) window.sfx('close')
           if (d.kept && d.kept.length) {
             const dust = d.kept.reduce((a, k) => a + (Number(k.dust) || 0), 0)
-            toast('清掉 ' + d.removed + ' 封，' + d.kept.length + ' 封未领取的附件留着（' + dust + ' 个光尘）')
+            toast('清掉 ' + d.removed + ' 封，' + d.kept.length + ' 封未领取的附件留着（' + dust + ' 个像素币）')
           } else {
             toast('已清空 ' + d.removed + ' 封信')
           }
@@ -353,10 +353,10 @@ export default {
         const d = await res.json().catch(() => ({}))
         if (d && d.ok) {
           if (window.sfx) window.sfx('coin')
-  toast('收到 ' + d.dust + ' 个光尘 ')
+  toast('收到 ' + d.dust + ' 个像素币 ')
           /* 账本变了：必须派发 lw-dust-changed 并带上服务端返回的新账本，
              全局账本和所有页面才会跟着更新。以前这里发的是 lw-mail-claimed，
-             而账本模块只认 lw-dust-changed —— 这就是「领了光尘余额却不变」的根因。
+             而账本模块只认 lw-dust-changed —— 这就是「领了像素币余额却不变」的根因。
              lw-mail-claimed 继续发：「我的」页靠它重算「待领附件」的角标。 */
           window.dispatchEvent(new CustomEvent('lw-dust-changed', { detail: d.book || null }))
           window.dispatchEvent(new CustomEvent('lw-mail-claimed', { detail: d }))

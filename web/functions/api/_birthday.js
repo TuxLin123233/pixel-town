@@ -1,4 +1,4 @@
-// 生日礼物：生日当天送 100 光尘 + 一封贺信，一年只送一次。
+// 生日礼物：生日当天送 100 像素币 + 一封贺信，一年只送一次。
 //
 // 这里没有定时任务，也不需要 —— 客户端每次打开网站都会拉一次账本，
 // 趁着那次请求顺手判断就行（见 api/dust.js 的 onRequestGet）。
@@ -13,7 +13,7 @@ function bjYear(now) {
 
 /**
  * 该发就把生日礼发了。
- * 返回本次发放的光尘数：0 表示今天不是他的生日，或者今年已经发过了。
+ * 返回本次发放的像素币数：0 表示今天不是他的生日，或者今年已经发过了。
  */
 export async function maybeBirthdayGift(kv, user, now) {
   if (!kv || !user || !user.uid) return 0
@@ -24,7 +24,7 @@ export async function maybeBirthdayGift(kv, user, now) {
 
   const uid = user.uid
 
-  // 光尘直接进账本，不用再去信箱点一次「领取」
+  // 像素币直接进账本，不用再去信箱点一次「领取」
   const book = await readBook(kv, uid)
   addLedger(book, BIRTHDAY_GIFT, '生日礼物')
   await writeBook(kv, uid, book)
@@ -35,11 +35,11 @@ export async function maybeBirthdayGift(kv, user, now) {
     claimId: 'bday-' + year,
     kind: 'text',
     icon: '🎂',
-    title: '生日快乐！小镇给你留了 ' + BIRTHDAY_GIFT + ' 个光尘',
+    title: '生日快乐！小镇给你留了 ' + BIRTHDAY_GIFT + ' 个像素币',
     body:
       '今天是你填的生日，小镇记着呢。\n' +
       BIRTHDAY_GIFT +
-      ' 个光尘已经直接进你的账本了，不用点领取。\n' +
+      ' 个像素币已经直接进你的账本了，不用点领取。\n' +
       '去画一幅，或者给喜欢的作品送一份心意吧。\n' +
       '（生日一年只能改一次，所以这份礼物一年也只有一次）',
     dust: 0,
